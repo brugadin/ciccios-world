@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#faf7e9">
+  <meta name="description" content="La isla de Ciccio para pintar, construir y jugar con dinosaurios.">
+  <title>Ciccio's Dino World</title>
+  <style>/*__CSS__*/</style>
+</head>
+<body>
+<main id="app">
+  <header>
+    <button class="brand" id="home" data-label="home"><span class="brand-dino" data-icon="brand"></span><span class="wordmark"><b>Ciccio’s</b><strong>DINO WORLD</strong></span></button>
+    <nav id="modes" aria-label="Modos"></nav>
+    <div class="utilities">
+      <button id="sound" class="utility" data-label="sound" data-icon="sound"></button>
+      <button id="full" class="utility" data-label="full" data-icon="fullscreen"></button>
+      <button id="settings" class="utility" data-label="settings" data-icon="settings"></button>
+    </div>
+  </header>
+  <section id="stage" aria-label="Isla de dinosaurios">
+    <canvas id="scene" tabindex="0" data-label="canvas"></canvas>
+    <div class="stage-top">
+      <div class="name-tag"><span class="tag-stamp" data-icon="footprint"></span><h1 id="actor-name"></h1></div>
+      <button class="stage-home" id="home2" data-label="home" data-icon="home"></button>
+    </div>
+    <div id="tools" class="tool-rack" role="toolbar"></div>
+    <div id="welcome" class="speech" hidden><span id="speech-text"></span><button id="greet" data-icon="sound" data-label="replay"></button></div>
+    <div id="hint" class="action-hint" role="status" hidden></div>
+    <div class="stage-bottom">
+      <div id="history" class="history">
+        <button id="undo" data-icon="undo" data-label="undo"></button><button id="redo" data-icon="redo" data-label="redo"></button>
+      </div>
+      <div class="orbit"><button id="turn-l" data-label="left" data-icon="left"></button><button id="turn-mode" data-icon="rotate" aria-pressed="false"></button><button id="turn-r" data-label="right" data-icon="right"></button></div>
+      <button id="action" class="heart-button"><span data-icon="heart"></span><span id="action-text"></span></button>
+    </div>
+    <output id="stats" hidden></output>
+    <div id="gpu-error" hidden></div>
+  </section>
+  <footer id="shelf">
+    <section class="shelf-side" id="colour-shelf"><div class="shelf-head"><h2 id="left-title"></h2><span id="chosen-colour"></span></div><div class="items palette" id="left-items"></div></section>
+    <div class="divide"></div>
+    <section class="shelf-side" id="dino-shelf"><div class="shelf-head"><h2 id="right-title"></h2><button id="album" class="album-link"><span data-icon="album"></span><span id="album-name"></span></button></div><div class="items friends" id="right-items"></div></section>
+  </footer>
+</main>
+<dialog id="dialog"><div class="modal-head"><h2 id="dialog-title"></h2><button id="close" class="utility" data-label="close" data-icon="close"></button></div><div id="dialog-content"></div></dialog>
+<noscript>Activa JavaScript para jugar con Ciccio.</noscript>
+<script>/*__JS__*/</script>
+</body></html>

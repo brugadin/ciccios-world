@@ -1,0 +1,9 @@
+{
+  "name": "ciccios-dino-world",
+  "private": true,
+  "scripts": {
+    "test": "node tests/qa.cjs && node tests/reopen.cjs",
+    "benchmark": "node tests/benchmark.cjs"
+  },
+  "devDependencies": {"playwright-core": "1.60.0"}
+}
