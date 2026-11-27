@@ -1,0 +1,61 @@
+name: Build and publish game
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the hosted and offline HTML
+        run: |
+          python build.py
+          cmp dist/index.html dist/Ciccios-Dino-World.html
+      - name: Validate terrain, waterways and saved worlds
+        run: node tests/landscape.cjs
+      - name: Install browser test dependency
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Smoke-test the published build in Chrome
+        run: node tests/pages.cjs
+      - name: Package the tested site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publish the game
+        id: publish
+        uses: actions/deploy-pages@v4

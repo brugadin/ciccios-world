@@ -235,9 +235,10 @@
     undo: () => { tone(510,.13,.12,'sine',350); },
     select: () => { tone(640,.085,.09,'sine',680); },
     step: () => { tone(102,.09,.055,'sine',73); },
+    splash: () => { tone(590,.125,.12,'sine',225); tone(820,.085,.07,'sine',390,.085); },
   };
   const intervals = {paint:105,rainbow:180,block:110,select:70,step:280,pet:340,
-    heart:380,feed:280,ride:300,hatch:380,undo:100};
+    heart:380,feed:280,ride:300,hatch:380,undo:100,splash:160};
   function play(kind) {
     if (!audible() || !Object.hasOwn(sound,kind) || !context) return;
     const time = now();

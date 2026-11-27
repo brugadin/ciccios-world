@@ -23,16 +23,18 @@
     <canvas id="scene" tabindex="0" data-label="canvas"></canvas>
     <div class="stage-top">
       <div class="name-tag"><span class="tag-stamp" data-icon="footprint"></span><h1 id="actor-name"></h1></div>
-      <button class="stage-home" id="home2" data-label="home" data-icon="home"></button>
+      <div class="stage-shortcuts"><button id="island-map" class="race-flag meadow-button" data-label="islandMap" hidden><i data-icon="islandMap"></i><span data-copy="islandMap"></span></button><button id="meadow" class="race-flag meadow-button" data-label="meadow" hidden><i data-icon="meadow"></i><span data-copy="meadow"></span></button><button id="race-flag" class="race-flag" hidden></button><button id="erase-piece" class="race-flag erase-button" data-label="erasePiece" hidden><i data-icon="erasePiece"></i><span data-copy="erasePiece"></span></button><button class="stage-home" id="home2" data-label="home" data-icon="home"></button></div>
     </div>
     <div id="tools" class="tool-rack" role="toolbar"></div>
     <div id="welcome" class="speech" hidden><span id="speech-text"></span><button id="greet" data-icon="sound" data-label="replay"></button></div>
     <div id="hint" class="action-hint" role="status" hidden></div>
+    <div id="finish-banner" role="status" hidden></div>
     <div class="stage-bottom">
       <div id="history" class="history">
         <button id="undo" data-icon="undo" data-label="undo"></button><button id="redo" data-icon="redo" data-label="redo"></button>
       </div>
       <div class="orbit"><button id="turn-l" data-label="left" data-icon="left"></button><button id="turn-mode" data-icon="rotate" aria-pressed="false"></button><button id="turn-r" data-label="right" data-icon="right"></button></div>
+      <div id="steering" class="steering" hidden><button id="steer-l" data-label="steerL" data-icon="left"></button><button id="steer-r" data-label="steerR" data-icon="right"></button></div>
       <button id="action" class="heart-button"><span data-icon="heart"></span><span id="action-text"></span></button>
     </div>
     <output id="stats" hidden></output>

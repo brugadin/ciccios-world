@@ -192,6 +192,25 @@
     p('M2 26 5 15l5-6 3-4h8l6 9 3 12z','#a1ab9f') +
     p('m9 26 2-9 4-5h4l4 6 1 8z','#435f62')+line('m5 18 5-1 2-5m8-5 2 5 3 1',1.4,'#d9ddbc')+
     p('m21 27-1-4 2-4 2 4-1 4z',lilac,ink,1.1);
+  draw.race = line('M7 28V5',2.7,ink)+p('M8 5q5-3 10 0t10-1v14q-5 3-10 0t-10 1z',paper)+
+    p('M9 6l5-1v4l-5 1zm5 3 5 1v4l-5-1zm5-3 5 1v4l-5-1zm5 5 4-1v4l-4 1zM9 14l5-1v4l-5 1z','#45665e','none');
+  draw.arch = p('M4 27V6h24v21h-4V12H8v15z',lagoon)+p('M3 5h26v7H3z',cream)+p('M5 6h4v3H5zm4 3h4v3H9zm4-3h4v3h-4zm4 3h4v3h-4zm4-3h4v3h-4z',ink,'none');
+  draw.flag = line('M8 28V5',2.7,wood)+p('M9 5q5-2 10 0l8 2-7 5-11-1z',coral)+p('m6 27 2-3 3 3z',grass);
+  draw.islands = p('M2 23q6-4 11-1t17-1l-3 5H5z',lagoon)+p('m4 21 7-4 8 3-2 3H5z',mango)+line('m13 17 2-9',2.2,wood)+p('m15 9-6 3 2-5 4 1 3-4 4 3-6 3 4 3-6-1z',grass)+p('m22 13 4-4 4 4z',lilac);
+  draw.camp=draw.house;draw.trackBuild=draw.arch;draw.myTrack=draw.race;
+  draw.starter=p('M11 7h10a9 9 0 0 1 0 18H11a9 9 0 0 1 0-18z',mango)+p('M11 12h10a4 4 0 0 1 0 8H11a4 4 0 0 1 0-8z',grass)+line('m16 7 0 5',2.3,paper);
+  draw.meadow=p('m2 21 10-7 18 3-10 9z',grass)+p('m2 21 18 5v3L2 24z',forest)+line('M14 19v-7',1.6,forest)+p('m11 12 2-2 1-3 2 3 3 1-2 3h-4z',mango);
+  draw.erasePiece=p('M8 10h16l-1 17H9z',coral)+p('M5 7h22v4H5z',cream)+p('M12 4h8v3h-8z',mango)+line('m13 14 .4 9m5-9-.4 9',1.6,paper);
+  draw.clearTrack=draw.erasePiece;draw.trackHere=draw.arch;draw.editTrack=draw.arch;draw.newTrack=draw.arch;
+  draw.restoreTrack=draw.redo;draw.overview=p('m3 7 8-3 10 3 8-3v21l-8 3-10-3-8 3z',mint)+line('m11 5 0 18m10-15 0 18',1.4,forest)+p('m12 16 7-6-2 8z',coral);
+  draw.islandMap=draw.overview;draw.spring=draw.falls;draw.field=draw.race;
+  draw.upperLake=p('M2 21 11 7l5 7 5-10 10 17z',forest)+p('m16 14 5-10 4 8-3-1-2 3-2-2z',cream)+p('M2 22q7-4 14-1t14 0l-3 6H6z',lagoon)+line('m9 24 5 1m4-1 5-1',1.4,paper);
+  draw.lagoon=p('M2 23q6-3 14-1t14 0l-2 5H5z',lagoon)+p('M5 16q4 4 10 2l2-5q-2-6 3-7 7-2 8 5 0 4-5 5-1 8-10 8-8 0-8-8z',mango)+p('m25 11 5 2-5 2z',coral)+p('m21 9 2 0 0 2h-2z',ink,'none')+line('m10 19 5 1',1.3,wood);
+  draw.pinwheels=line('M16 15v14',2.8,wood)+p('m16 15-2-12 6 2 1 5z',coral)+p('m16 15 12-2-2 7-5 1z',mango)+p('m16 15 2 12-7-2-1-5z',mint)+p('m16 15-12 2 2-7 5-1z',lilac)+p('m14 14 4-1 1 4-4 1z',cream);
+  const compass=angle=>'<g transform="rotate('+angle+' 16 16)">'+p('M4 12h12V6l12 10-12 10v-6H4z',lagoon)+'</g>';
+  draw.islandWest=compass(180);draw.islandNorth=compass(-90);draw.islandSouth=compass(90);draw.homePort=draw.home;
+  draw.pause=p('M6 5h7v22H6zm13 0h7v22h-7z',mango);draw.again=draw.redo;
+  draw.go=p('m9 5 17 11-17 11z',grass);draw.startLap=draw.go;draw.exitRace=draw.explore;
   function svg(name, size = 24) {
     const edge = Number.isFinite(size) && size > 0 ? size : 24;
     const picture = Object.hasOwn(draw, name) ? draw[name] : draw.footprint;

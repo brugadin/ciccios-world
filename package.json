@@ -2,7 +2,7 @@
   "name": "ciccios-dino-world",
   "private": true,
   "scripts": {
-    "test": "node tests/qa.cjs && node tests/reopen.cjs",
+    "test": "node tests/landscape.cjs && node tests/qa.cjs && node tests/reopen.cjs && node tests/track-editor.cjs && node tests/scenery.cjs && node tests/race-world.cjs",
     "benchmark": "node tests/benchmark.cjs"
   },
   "devDependencies": {"playwright-core": "1.60.0"}

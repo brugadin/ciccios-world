@@ -441,5 +441,25 @@
     eggs.push({x:caveX+.14,y:walkHeight(caveX+.14,caveZ+.84),z:caveZ+.84});
     return {surfaces,props,heightAt:walkHeight,eggs,spawn:[1.7,walkHeight(1.7,2.8),2.8],bounds:{...limits}};
   }
-  globalThis.IslandArt=Object.freeze({create,makePlant});
+  function wildPlant(kind,x,y,z,s,seed){
+    const out=[],put=(dx,dy,dz,w,h,d,c,motion='')=>out.push(makeBox(x+dx*s,y+dy*s,z+dz*s,w*s,h*s,d*s,c,kind,0,motion));
+    if(kind==='stones')stones(out,x,y,z,kind,s,seed);
+    else if(kind==='shrubs'){banana(out,x,y,z,kind,s,seed);garden(out,x+.45*s,y,z+.2*s,kind,s,seed);}
+    else if(kind==='fern'){
+      put(0,.92,0,.32,1.84,.37,'#9f805b');put(0,1.78,0,.53,.25,.50,'#c5a876');
+      for(let j=0;j<6;j++){const a=Math.PI*j/3+(seed%5)*.18,dx=Math.cos(a),dz=Math.sin(a);
+        for(let k=0;k<3;k++){const r=.36+.43*k;
+          put(r*dx,2.04+.17*(k===1)-.11*k,r*dz,.45+Math.abs(dx)*.30,.18,.45+Math.abs(dz)*.30,
+            ['#3d9e81','#59b38a','#8ccb82'][k],k===2?'leaf':'');}}
+      put(.05,2.28,0,.27,.39,.27,'#b5d37f');
+    }else{
+      canopyTree(out,x,y,z,kind,s*1.52,seed);
+      if(kind==='blossom'){const tones=seed%2?['#ae98c4','#c7a5d3','#dfbedb','#f0cfde']:['#cd947c','#e7a78f','#f2bc9f','#f8d3ae'];
+        for(let j=3;j<out.length;j++)out[j].color=tones[(j-3)%4];
+        put(.66,3.50,.50,.38,.24,.34,tones[3],'leaf');put(-.71,3.2,.53,.32,.24,.30,tones[2],'leaf');}
+      else put(-.56,3.22,.46,.46,.35,.40,'#86c383','leaf');
+    }
+    return out;
+  }
+  globalThis.IslandArt=Object.freeze({create,makePlant,wildPlant});
 })();

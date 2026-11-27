@@ -44,3 +44,31 @@ dialog{width:min(550px,93vw);max-height:88dvh;overflow:auto;color:var(--ink);bac
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.speech.dismiss{transition:none}}
 #turn-mode svg{width:28px;height:28px}#turn-mode[aria-pressed=true]{background:var(--gold)}
 @media(max-width:470px){.orbit button{width:31px}#turn-mode svg{width:22px;height:22px}}
+.stage-shortcuts{display:flex;align-items:center;gap:8px}
+.race-flag{height:46px;padding:0 13px 0 9px;gap:5px;border:1.5px solid #bf984b;background:#ffdd85;border-radius:15px;box-shadow:0 3px 0 #99744655;font-weight:850;color:#354e43}
+.race-flag svg{width:29px;height:29px}
+#stage[data-racing=true] :is(.orbit,#history,#tools){display:none}
+#stage[data-racing=true] .stage-bottom{justify-content:space-between}
+.steering{display:flex;gap:8px}.steering button{width:60px;height:54px;border-radius:18px;border:2px solid #c6b47e;background:#fff1bc;box-shadow:0 3px 0 #70663e4a;touch-action:manipulation}
+.steering button:active{background:#ffda76;transform:translateY(2px)}
+#finish-banner{position:absolute;top:17%;left:50%;transform:translateX(-50%) rotate(-2deg);border:2px solid #dbaf5d;border-radius:18px;background:#fff1b7;color:#355449;padding:9px 17px;display:flex;align-items:center;gap:8px;font-size:clamp(16px,2.1vw,27px);font-weight:900;white-space:nowrap;pointer-events:none}
+@media(max-width:710px){.race-flag{height:44px;padding:0 7px}.steering button{height:48px;width:50px}.stage-shortcuts{gap:4px}}
+@media(max-width:470px){.race-flag span{display:none}.race-flag{width:44px}.friends{overflow-x:auto}.dino-card{min-width:43px}}
+.mode-tab[data-mode=race][aria-pressed=true]{background:#f7c8a9;box-shadow:inset 0 0 0 1.5px #d99a77,0 2px 0 #c8aa92}
+.erase-button,.shelf-tool[data-shelf=clearTrack]{background:#f8d3bf;border-color:#cb977f}.meadow-button{background:#dceac3;border-color:#9cba85}
+.stage-shortcuts i{display:flex}.tool[data-tool=remove][aria-pressed=true]{background:#fac8ab;border-color:#c78d70}
+#stage[data-racing=true] #action{margin-left:auto}.pieces{overflow-x:auto;justify-content:flex-start;gap:5px;scrollbar-width:thin;padding-bottom:3px}
+.piece-button{flex:0 0 51px;height:52px;gap:1px;border:1.5px solid #cbcbb5;border-bottom:4px solid var(--flag-colour,#73afa5);background:#fff8de;border-radius:11px;font-weight:850}
+.piece-button svg{width:25px;height:25px}.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}
+.course-card{display:flex;flex-direction:column;border:1.5px solid #afc39d;border-radius:15px;background:#e9efd4;font-weight:800;padding:6px}.course-card canvas{width:100%;max-width:140px}
+@media(max-width:710px){.stage-top .name-tag{max-width:45%}.name-tag h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.piece-button{height:44px;flex-basis:47px}}
+@media(max-width:420px){.brand .wordmark{display:none}.stage-top .name-tag{max-width:42%}#modes .mode-tab{width:43px;height:43px}}
+.island-chart{position:relative;isolation:isolate;background:#b2d398;border:2px solid #95af83;border-radius:20px;overflow:hidden}
+dialog:has(.island-chart){width:min(740px,94vw)}
+.island-chart canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+.chart-pin{position:absolute;transform:translate(-50%,-100%);width:46px;height:46px;border:2px solid #779477;border-radius:50% 50% 50% 9px;background:#fff3cc;box-shadow:0 3px 0 #61795f70;z-index:1}
+.chart-pin svg{width:32px;height:32px}.chart-pin[data-stop=spring]{background:#d3f2eb}.chart-pin[data-stop=pinwheels]{background:#f8d9d1}
+.chart-pin[data-stop=upperLake]{background:#d7edf1}.chart-pin[data-stop=lagoon]{background:#ffebba}
+button.chart-pin:active:not(:disabled){transform:translate(-50%,calc(-100% + 2px))}
+.chart-pin span{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);padding:2px 5px;border-radius:7px;background:#fff9dfef;white-space:nowrap;font-size:11px;font-weight:800;color:#355548;pointer-events:none}
+@media(max-width:530px){.chart-pin span{display:none}}

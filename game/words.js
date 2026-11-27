@@ -1,5 +1,14 @@
 /* The controls use icons first. These labels also serve speech and screen readers. */
 globalThis.DinoWords=(()=>{
+  const languages={es:'Español',en:'English',nl:'Nederlands',pl:'Polski'};
+  function preferredLanguage(browser){
+    for(const tag of [...(browser?.languages||[]),browser?.language]){
+      if(typeof tag!=='string')continue;
+      const language=tag.trim().toLowerCase().split(/[-_]/,1)[0];
+      if(Object.hasOwn(languages,language))return language;
+    }
+    return 'es';
+  }
   const keys='paint build explore home sound mute full settings canvas replay undo redo left right close brush bucket eraser rainbow colors dinosaurs album heart gallery block remove tree garden house castle bridge shelter hand food ride follow egg template island builder savedEmpty pickFriend tipBrush tipBucket tipEraser tipRainbow tipBlock tipRemove tipTree tipGarden tipBuildPaint tipTemplate tipExplore tipHand tipFood tipRide tipFollow hatched hatchTip riding walking following alive newFriend fed petted cap storage language graphics music volume overlay reset confirm cancel solve resetDone fullscreenFail fullHint voiceHint pets invite nearEgg terrainLimit buildLimit localHint greet offride back next touch welcomeAudio'.split(' ');
   const row=(s)=>s.split('|');
   const translations={
@@ -16,5 +25,35 @@ globalThis.DinoWords=(()=>{
     nl:{places:'Plekken',beach:'Strand',falls:'Waterval',volcano:'Vulkaan',cave:'Grot',travel:'Op ontdekking!',controls:'Sleep de lucht om te draaien. Beweeg twee vingers uit elkaar om in te zoomen. Sleep in Bouwen de grond om te verplaatsen.'},
     pl:{places:'Miejsca',beach:'Plaża',falls:'Wodospad',volcano:'Wulkan',cave:'Jaskinia',travel:'Chodźmy odkrywać!',controls:'Przesuń niebo, aby obrócić widok. Rozsuń lub zsuń dwa palce, aby zmienić powiększenie. W trybie budowania przesuń ziemię, aby się poruszać.'}
   };
-  return {text:(lang,k)=>more[lang]?.[k]||translations[lang]?.[keys.indexOf(k)]||translations.es[keys.indexOf(k)]||k,names,colours:(lang)=>colours[lang].split(' '),keys,translations};
+  const raceKeys='race raceTitle driver arch flag trackBuild islands camp starter myTrack pause go again exitRace finish tipArch tipFlag needFlags farFlag fullTrack newIsland steerL steerR'.split(' ');
+  const raceWords={
+    es:'Carrera|La carrera de Ciccio|Pilotos|Salida|Bandera|Crear pista|Otra isla|Mi taller|Cascada|Mi pista|Pausa|¡Vamos!|Otra vuelta|Explorar|¡Llegamos juntos!|Toca el suelo para poner la salida.|Pon dos banderas o más por donde quieras pasar.|Primero pon la salida y dos banderas.|Pon la bandera más cerca de la salida.|¡Tu pista está lista!|¡Tierra a la vista!|Hacia la izquierda|Hacia la derecha',
+    en:'Race|Ciccio’s race|Racers|Start arch|Flag|Build a track|Next island|My workshop|Waterfall|My track|Pause|Let’s go!|Race again|Explore|We made it together!|Tap the ground to place the start arch.|Place two or more flags where you want to go.|Place a start arch and two flags first.|Put the flag closer to the start arch.|Your course is ready!|Land ahoy!|Steer left|Steer right',
+    nl:'Race|Ciccio’s race|Racers|Startboog|Vlag|Baan bouwen|Volgend eiland|Mijn werkplaats|Waterval|Mijn baan|Pauze|Kom mee!|Nog een rondje|Ontdekken|Samen gefinisht!|Tik op de grond voor de startboog.|Zet twee of meer vlaggen langs de route.|Zet eerst een startboog en twee vlaggen.|Zet de vlag dichter bij de start.|Je baan is klaar!|Land in zicht!|Stuur naar links|Stuur naar rechts',
+    pl:'Wyścig|Wyścig Ciccia|Zawodnicy|Brama startowa|Flaga|Zbuduj tor|Kolejna wyspa|Mój warsztat|Wodospad|Mój tor|Pauza|Jedziemy!|Jeszcze raz|Odkrywaj|Razem na mecie!|Dotknij ziemi, aby postawić bramę.|Postaw co najmniej dwie flagi na trasie.|Najpierw postaw bramę i dwie flagi.|Postaw flagę bliżej startu.|Twój tor jest gotowy!|Ziemia na horyzoncie!|Skręć w lewo|Skręć w prawo'
+  };
+  for(const lang of Object.keys(raceWords)){names[lang].push({es:'Dragón',en:'Dragon',nl:'Draak',pl:'Smok'}[lang]);
+    raceWords[lang].split('|').forEach((v,i)=>more[lang][raceKeys[i]]=v);}
+  const compass={es:['Oeste','Norte','Sur','Isla de casa'],en:['West','North','South','Home island'],nl:['West','Noord','Zuid','Thuiseiland'],pl:['Zachód','Północ','Południe','Domowa wyspa']};
+  for(const [lang,labels] of Object.entries(compass))['islandWest','islandNorth','islandSouth','homePort'].forEach((k,i)=>more[lang][k]=labels[i]);
+  const editorKeys='starter courses pieces editTrack erasePiece clearTrack restoreTrack newTrack trackHere overview meadow startLap removeFlag'.split(' ');
+  const editorWords={
+    es:'Óvalo de las palmas|Pistas|Piezas|Editar pista|Quitar pieza|Borrar pista|Recuperar óvalo|Nueva pista|Pista aquí|Ver pista|Pradera|¡A correr!|Toca una bandera, el arco o una loseta para quitarla. También puedes tocar su ficha.',
+    en:'Palm Meadow Oval|Courses|Pieces|Edit track|Delete piece|Delete track|Restore oval|New track|Track here|Track view|Meadow|Let’s race!|Tap a flag, the arch or a road tile to remove it. You can also tap its card.',
+    nl:'Palmweidebaan|Banen|Onderdelen|Baan bewerken|Haal stuk weg|Wis baan|Herstel ovaal|Nieuwe baan|Baan hier|Overzicht|Weide|Racen maar!|Tik op een vlag, de boog of een baantegel om die weg te halen. Je kunt ook op het kaartje tikken.',
+    pl:'Owal na łące|Tory|Elementy|Edytuj tor|Usuń element|Usuń tor|Przywróć owal|Nowy tor|Tor tutaj|Widok toru|Łąka|Start!|Dotknij flagi, bramy lub płytki toru, aby ją usunąć. Możesz też dotknąć jej karty.'
+  };
+  for(const [lang,row] of Object.entries(editorWords))row.split('|').forEach((label,i)=>more[lang][editorKeys[i]]=label);
+  const places={es:['Mapa','Cascada de jade','Los molinillos','¡Ganaste, Ciccio!'],en:['Map','Jade Falls','Pinwheel Grove','You won, Ciccio!'],
+    nl:['Kaart','Jadewaterval','Windmolentjes','Je hebt gewonnen, Ciccio!'],pl:['Mapa','Jadeitowy wodospad','Wiatraczki','Wygrałeś, Ciccio!']};
+  for(const [lang,row] of Object.entries(places))['islandMap','spring','pinwheels','win'].forEach((k,i)=>more[lang][k]=row[i]);
+  const lakes={es:['Lago de la nube','Laguna de los patitos','Patitos'],en:['Cloud Lake','Duckling Lagoon','Ducklings'],
+    nl:['Wolkenmeer','Eendenplas','Eendjes'],pl:['Jezioro Chmur','Laguna Kaczątek','Kaczątka']};
+  for(const [lang,[upperLake,lagoon,ducklings]] of Object.entries(lakes))Object.assign(more[lang],{upperLake,lagoon,ducklings});
+  const graphicsError={es:'Para jugar, activa la aceleración gráfica en Edge o Chrome y vuelve a abrir la isla.',
+    en:'To play, turn on graphics acceleration in Edge or Chrome and reopen the island.',
+    nl:'Zet grafische versnelling aan in Edge of Chrome en open het eiland opnieuw om te spelen.',
+    pl:'Aby zagrać, włącz przyspieszenie graficzne w Edge lub Chrome i ponownie otwórz wyspę.'};
+  for(const lang of Object.keys(graphicsError))more[lang].graphicsError=graphicsError[lang];
+  return {text:(lang,k)=>more[lang]?.[k]||translations[lang]?.[keys.indexOf(k)]||translations.es[keys.indexOf(k)]||k,languages,preferredLanguage,names,colours:(lang)=>colours[lang].split(' '),keys,translations};
 })();

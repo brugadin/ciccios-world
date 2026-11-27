@@ -1,22 +1,76 @@
 # Ciccio’s Dino World 🦖
 
-A little island for painting dinosaurs, building castles and exploring at your own pace. The first tap plays Ciccio’s Spanish welcome.
+Paint a dinosaur or a little winged dragon, tap the heart and go exploring together. Ciccio’s original tropical island is home. Footbridges and a hot-air balloon lead to more islands in every direction. Tap to hear the dinosaur greet Ciccio in the game’s language.
 
-## Play on Windows
+## Play in your browser
 
-Download **Ciccios-Dino-World.html** using GitHub’s **Download raw file** button. Double-click the downloaded file and open it in Chrome. The whole game, including its sounds, fits inside that file and works offline.
+Ciccio’s Dino World runs in a web browser with JavaScript and WebGL 2 enabled. It supports mouse and touch controls. The game was tested in Chrome on a Windows 11 Dell Inspiron with Intel Iris Xe graphics. Other devices with a compatible browser should also work.
+
+[Play in your browser](https://brugadin.github.io/ciccios-world/) · [Offline HTML](https://brugadin.github.io/ciccios-world/Ciccios-Dino-World.html)
+
+For offline play, right-click the offline HTML link and choose **Save link as**. Open the saved file in your browser. To keep an existing offline world, replace the old file in its original folder using the same filename and browser profile. The hosted game keeps a separate browser save.
 
 | Mode | Try this |
 | --- | --- |
-| 🎨 Pintar | Choose a colour and drag over the dinosaur. The brush paints individual blocks. The bucket fills a body part. Drag the sky to turn the dinosaur, or pinch to zoom. |
-| ❤️ ¡Dale vida! | Tap the heart to send your painted friend onto the island. Find it again in **Álbum**. |
-| 🧱 Construir | Tap to place blocks, plant a palm or build a shelter. Tap the curved arrow to undo. |
-| 🦖 Explorar | Tap the ground to walk. Choose the hand, fruit or saddle, then tap a dinosaur. Look for eggs near the cave. |
+| 🎨 Pintar | Choose a colour and drag over the dinosaur. The brush paints individual blocks. The bucket fills a body part. Drag the sky to turn the dinosaur, or pinch to zoom. Tap the heart to bring it to life. |
+| 🧱 Construir | Choose **Pradera** for a level building spot beside the circuit. Tap to place blocks, plant a palm or build a shelter. |
+| 🦖 Explorar | Tap the ground to walk. Choose the hand, fruit or saddle, then tap a dinosaur. Tap the duck marked **Patitos** to visit the lagoon. **Mapa** shows the lakes, falls, pinwheels and racecourse. Look for eggs near the cave. |
+| 🏁 Carrera | Choose a racer at the starting grid and tap **¡A correr!**. |
 
-Creations save automatically in the browser. Reopen the same file from the same folder and browser profile. Clearing browser data can erase the island.
+### Race together 🏁
 
-The gear opens language, music, volume and graphics settings. Spanish, English, Dutch and Polish are included. Eco is the default. **Ver rendimiento** displays frame times. Resetting the island requires answering a parent challenge.
+Tap the **Carrera** tab beside **Explorar**. The **Óvalo de las palmas** is a 412-block loop on a level grass meadow. Two long straights and broad bends make it easy to follow. The T-rex runs, the dragon glides, and the five other dinosaurs drive karts. Every racer wears the colours Ciccio painted. The racers follow the road automatically. Ciccio’s racer is a little faster. When Ciccio crosses the finish line, the flag says **¡Ganaste, Ciccio!** His friends follow him home. Use the big arrows to change lanes. Bring the T-rex alongside a friend to see him turn his head, open his mouth and make a playful air-chomp. Tap **Otra vuelta** for another lap.
+
+- **Remove a piece.** Tap the trash can marked **Quitar pieza**, then tap a flag, the starting arch or one square of road. You can also tap the matching arch or numbered flag below the track. Removing a flag reroutes the road. Removing the arch keeps the flags for later. The curved arrows undo and redo your changes.
+- **Clear the entire circuit.** Open **Editar pista** and tap **Borrar pista**. The ground stays clear when you reopen the game. Tap **Recuperar óvalo** whenever you want the original oval back.
+- **Make your own.** Choose **Nueva pista** in Carrera. In Construir, **Pista aquí** starts a course where you are, or opens the one beside you. Tap the ground for an arch, then tap at least two different spots for flags. The road joins the flags in order and loops back to the arch. Drag the ground to pan and pinch or use the mouse wheel to zoom. Tap **¡A correr!** to try your course. Find your saved circuits under **Mi pista**.
+
+### Explore past the beach 🎈
+
+The home island spans 640 by 588 blocks. The oval and its building meadow are flat. Beyond them, grass terraces lead into flowering groves and tree ferns.
+
+**Explorar → Patitos** takes Ciccio to a little wooden dock. Look for the green-headed duck with two yellow ducklings. Tap the water to hear a plop and watch rings spread. Reeds, floating lilies and willows grow along the banks. In **Construir**, the first block placed on a lake sits at the waterline, so Ciccio can extend the dock or build a bridge.
+
+![Ciccio and a dinosaur watching the ducklings from the dock](docs/duckling-lagoon.jpg)
+
+Open **Mapa** to see the river in blue. On a fresh home island it runs from **Lago de la nube**, down **Cascada de jade**, through **Laguna de los patitos** and out to sea. Tap a lake pin to land on its dock. The pinwheel visits **Los molinillos**, and the checkered flag visits the starting arch. Clearing the starter course leaves a meadow marker there.
+
+Walk or ride across the wooden piers, or tap **Otra isla** for a balloon trip. On the outer islands the arrows take you west, north or south, and **Otra isla** takes you east. Look for a rainbow arch, a stone dinosaur, giant mushrooms or sunflowers. Switch to **Construir** wherever you land. **Mi taller** takes you back to your most recent build. The house button always returns to painting on the home island.
+
+Creations save automatically in this browser. To update an existing copy, replace the old HTML in the same folder, keep its filename, and reopen it in the same browser profile. Existing paintings, friends, custom courses and builds carry over, including those on older outer islands. The water upgrade preserves the ground under earlier builds and tracks. If someone already built in the proposed lake basin, the game looks for another place for the waterways. The game recreates distant terrain from its coordinates and stores your edits locally. The amount you can save depends on the browser’s available storage. Clearing browser data can erase your creations.
+
+On a first visit, the game starts with **Beautiful** graphics. It checks your browser’s language preferences in order and picks the first match for Spanish, English, Dutch or Polish. If none match, it welcomes Ciccio in Spanish. The play guide above uses the Spanish button names.
+
+The gear opens language, music, volume and graphics settings. The game remembers those choices with your world. You can select **Balanced** or **Eco** there, and every preset automatically adjusts rendering resolution when play slows down. **Ver rendimiento** displays frame times. Resetting the island requires answering a parent challenge.
+
+<details>
+<summary>Performance on the Dell</summary>
+
+These measurements used the offline game in headless Chrome 158 on a Dell Inspiron 7506 2-in-1 with a Core i7-1165G7 and Intel Iris Xe graphics. Eco held a 1280 × 720 internal canvas for every activity in the table.
+
+| Activity | Duration | Average FPS | 95th-percentile frame interval |
+| --- | ---: | ---: | ---: |
+| Painting by dragging | 13.0 s | 59.94 | 18.1 ms |
+| Building and undoing | 10.5 s | 60.03 | 17.7 ms |
+| Exploring with dinosaurs | 11.7 s | 60.02 | 17.7 ms |
+| Complete starter lap | 59.8 s | 60.02 | 17.3 ms |
+| Jade Falls | 5.1 s | 60.02 | 17.0 ms |
+| Pinwheel Grove | 5.1 s | 60.02 | 17.0 ms |
+| Cloud Lake dock | 5.1 s | 60.03 | 17.0 ms |
+| Duckling Lagoon dock | 5.1 s | 60.02 | 17.2 ms |
+| Balloon trips across three islands | 27.1 s | 60.02 | 17.3 ms |
+| Roaming on foot | 59.3 s | 59.99 | 17.8 ms |
+
+During the race the renderer used 13–27 draw calls and 9,713–22,091 triangles per frame. The longest frame took 31.9 ms on the oval and 28.3 ms during a balloon trip. An artificial slowdown reduced the canvas from 1280 × 720 to 1126 × 634. It recovered to 1216 × 684 on the next upward step. During a minute on foot, 99.92% of frames took under 34 ms. The slowest took 48.5 ms.
+
+After 294 mode changes the renderer held the same 9 textures, 253 buffers and 254 vertex arrays as after warmup. Live GPU resource counts also stayed stable across 56 racer swaps and repeated track removal and restoration.
+
+Browser checks used simulated touch, including a 390 × 844 portrait viewport. They exercised lake travel, splashing, construction above high water, reopening older hillside builds, painting, the track editor, the T-rex’s chomp and the order at the finish. The frame measurements above are from Chrome.
+
+</details>
 
 ## Working on the game
 
-Edit the modules in `game/`, run `python build.py`, then open the rebuilt HTML. Python is only needed to rebuild. For browser checks, install Node.js and Chrome, run `npm install`, then `npm test`. Run `npm run benchmark` for the hardware performance checks. Agent handoff instructions are in `AGENTS.md`.
+Edit the modules in `game/` and run `python build.py`. Open `dist/index.html` to play the local build. Pull requests run build and gameplay checks. Successful pushes to `main` publish the game to GitHub Pages.
+
+[Build, test and deploy](docs/deployment.md) · [Agent handoff](AGENTS.md)

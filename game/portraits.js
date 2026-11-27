@@ -5,7 +5,7 @@ globalThis.DinoPortrait = (() => {
   const cameras = {
     rex: [.51,.38,.90], trike: [.71,.48,.85], stego: [.39,.41,.95],
     brachio: [.47,.33,.92], anky: [.53,.55,.90], ptera: [.70,.81,.78],
-    kid: [.92,.35,.55], rider: [.92,.35,.55]
+    dragon: [.64,.49,.91], kid: [.92,.35,.55], rider: [.92,.35,.55]
   };
   // Counterclockwise cube corners for the three visible face directions.
   const faces = [

@@ -2,7 +2,7 @@
 globalThis.DinoArt = (() => {
   'use strict';
 
-  const names = ['rex', 'trike', 'stego', 'brachio', 'anky', 'ptera'];
+  const names = ['rex', 'trike', 'stego', 'brachio', 'anky', 'ptera', 'dragon'];
   const cream = '#fff3cb';
   const white = '#fff8d9';
   const pupil = '#263d3c';
@@ -379,6 +379,70 @@ globalThis.DinoArt = (() => {
     return a.finish();
   }
 
+  function dragon() {
+    const a = new Sculpture();
+    const jade = ['#479d99', '#73c9b7', '#ffe2a3'];
+    a.loft(-13, [[6,6,0],[5,6,0],[4,6,1],[4,5,1],[4,6,1],[4,6,1],[4,7,2],[4,7,2]], 'tail', jade);
+    a.loft(-6, [[3,7,2],[3,8,2],[3,9,3],[3,9,3],[3,10,3],[4,10,3],[4,10,3],[5,10,2],[6,10,2]], 'body', jade);
+    a.loft(0, [[7,10,2],[7,11,2],[8,12,2],[8,12,2],[9,12,2]], 'neck', jade);
+    a.loft(3, [[9,13,2],[9,14,3],[9,14,3],[9,14,3],[9,13,3],[9,12,2]], 'head', jade);
+    a.loft(7, [[8,11,2],[8,11,2],[8,10,2],[8,10,1],[9,10,1]], 'muzzle', ['#81cbb3','#a1dec1','#ffe7ae']);
+    for (const side of [-1,1]) {
+      const suffix = sideName(side);
+      sole(a,-4,side*2,4,0,'#448c91',horn,'legBack'+suffix);
+      sole(a,1,side*2,5,0,'#55a497',horn,'legFront'+suffix);
+      // Swept bat wings, with two scallops and a contrasting leading spar.
+      const spans = [[-4,0,8],[-5,0,8],[-6,0,9],[-7,0,10],[-6,-1,11],[-5,-1,12],
+        [-7,-2,12],[-8,-3,13],[-7,-4,13],[-8,-5,14],[-9,-7,14],[-10,-8,15]];
+      spans.forEach(([back,front,y],i)=>{
+        const z=(i+2)*side, part='wing'+suffix;
+        for(let x=back;x<=front;x++){
+          const c=x===front?'#527d98':x===back?'#dd95bd':(x-front+i)%4===0?'#b58bc0':'#e5a8cb';
+          a.put(x,y,z,part,c);
+          if(i&&spans[i-1][2]<y)a.put(x,y-1,z,part,c);
+        }
+      });
+      for(const [x,y] of [[4,13],[3,14],[3,15],[2,15],[2,16],[1,16]])a.put(x,y,side*2,'horns',y<15?'#dcae68':'#ffe6a0');
+      a.put(6,12,side*3,'detailEye',white);
+      a.put(5,12,side*3,'detailEye',pupil);
+      a.put(5,11,side*3,'detailEye',pupil);
+      a.put(4,12,side*3,'detailEye',white);
+      a.put(4,10,side*3,'detailCheek','#f2a68d');
+      a.put(9,10,side*2,'detailNose','#477b74');
+      a.put(8,9,side*2,'detailSmile','#648b78');
+    }
+    for(const [x,y] of [[-12,6],[-9,6],[-6,7],[-4,9],[-2,10],[0,10],[2,12]]) {
+      a.put(x,y+1,0,'crest','#f2ad68');a.put(x-1,y+1,0,'crest','#e58b63');
+    }
+    a.put(-13,7,0,'crest','#f9c777');a.put(-14,7,0,'crest','#ed996b');
+    return a.finish();
+  }
+
+  function kart() {
+    const a = new Sculpture();
+    a.box(-7,7,1,2,-4,4,'chassis','#459b9c');
+    a.box(-6,7,3,3,-4,4,'chassis','#efb85e');
+    a.box(4,7,4,4,-3,3,'hood','#f8c761');
+    a.box(5,7,4,4,-1,0,'stripe','#f9f0ce');
+    a.box(-8,-7,3,3,-4,4,'bumper','#dc8c63');
+    a.box(7,8,2,2,-4,4,'bumper','#f8edc5');
+    for (const side of [-1,1]) {
+      a.box(-6,2,4,4,side*4,side*4,'rim','#62c3b8');
+      a.put(7,3,side*3,'lamp','#fff0a0');
+      for (const cx of [-5,5]) {
+        const part=cx>0?'wheelFront':'wheelBack';
+        for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++){
+          if(Math.abs(dx)+Math.abs(dy)>3)continue;
+          a.put(cx+dx,2+dy,side*5,part,'#444c51');
+          const hub=Math.abs(dx)+Math.abs(dy)<=1;
+          a.put(cx+dx,2+dy,side*6,part,hub?(dx===1?'#c47c42':'#ffd276'):'#3d5458');
+        }
+      }
+    }
+    a.box(-6,-5,4,5,-2,2,'seat','#b47459');
+    return a.finish();
+  }
+
   function explorer(seated) {
     const a = new Sculpture();
     const skin = '#dba077', sunSkin = '#e9b287', hair = '#744c42';
@@ -439,7 +503,18 @@ globalThis.DinoArt = (() => {
     return a.finish();
   }
 
-  const factories = {rex, trike, stego, brachio, anky, ptera, kid: () => explorer(false), rider: () => explorer(true)};
+  function balloon(){
+    const a=new Sculpture();
+    for(const [y,r] of [[10,1],[11,2],[12,3],[13,4],[14,4],[15,4],[16,3],[17,2],[18,1]]){
+      for(let x=-r;x<=r;x++)for(let z=-r;z<=r;z++)if(Math.abs(x)+Math.abs(z)<=r+1)
+        a.put(x,y,z,'silk',(Math.abs(x+z)%4<2)?'#f49377':'#ffcf78');
+    }
+    a.box(-2,2,0,0,-2,2,'basket','#ad7956');
+    for(const s of [-1,1]){a.box(-2,2,1,2,s*2,s*2,'basket','#dba761');a.box(s*2,s*2,1,2,-2,2,'basket','#e4b979');
+      for(const z of [-2,2])a.box(s*2,s*2,3,10,z,z,'rope','#aa8067');}
+    return a.finish();
+  }
+  const factories = {rex, trike, stego, brachio, anky, ptera, dragon, kart, balloon, kid: () => explorer(false), rider: () => explorer(true)};
   const cache = Object.create(null);
   function get(species) {
     const id = Object.hasOwn(factories,species) ? species : 'rex';

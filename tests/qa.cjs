@@ -1,7 +1,7 @@
 const {chromium}=require('playwright-core');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
-const file=pathToFileURL(path.resolve('Ciccios-Dino-World.html')).href;
+const file=pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href;
 fs.mkdirSync('work',{recursive:true});
 function instrumentation(){
   let g;const qa=window.qa={frames:[],count:false,start:performance.now(),counts:{textures:0,buffers:0,vao:0}};
@@ -19,7 +19,7 @@ function instrumentation(){
 }
 async function main(){
  const browser=await chromium.launch({channel:process.env.DINO_BROWSER||'chrome',headless:true});
- const ctx=await browser.newContext({viewport:{width:1376,height:966},deviceScaleFactor:1,hasTouch:true,offline:true});
+ const ctx=await browser.newContext({locale:'es-DO',viewport:{width:1376,height:966},deviceScaleFactor:1,hasTouch:true,offline:true});
  const page=await ctx.newPage();page.setDefaultTimeout(6000);const cdp=await ctx.newCDPSession(page),errors=[],network=[];
  await page.addInitScript(instrumentation);page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url())});
  const wait=n=>page.waitForTimeout(n),click=sel=>page.locator(sel).first().click(),saved=async()=>{await wait(285);return page.evaluate(()=>JSON.parse(localStorage.getItem('ciccio.dino.world.v1')))};
@@ -27,7 +27,7 @@ async function main(){
  try{
  await page.goto(file);await page.waitForFunction(()=>window.qa?.actors?.length>0);
  const meta=await page.evaluate(()=>{const g=qa.r.gl,k=g.getExtension('WEBGL_debug_renderer_info');return {renderer:g.getParameter(k.UNMASKED_RENDERER_WEBGL),userAgent:navigator.userAgent,canvas:[scene.width,scene.height],firstFrameMs:Math.round(qa.first-qa.start),locals:document.documentElement.lang,species:document.querySelectorAll('.dino-card').length,preset:qa.budget.tier};});
- assert.equal(meta.species,6);assert.equal(meta.preset,0);assert.equal(meta.locals,'es');mark('Offline first launch',meta);
+ assert.equal(meta.species,7);assert.equal(meta.preset,2);assert.equal(meta.locals,'es');mark('Offline first launch',meta);
  async function line(){return page.evaluate(()=>{const r=qa.r,a=qa.actors[0],box=scene.getBoundingClientRect();let best=[];
    for(let j=0;j<35;j++){const ny=.24+.015*j,run=[];for(let i=0;i<76;i++){const nx=.21+.008*i,x=box.x+box.width*nx,y=box.y+box.height*ny;
      if(document.elementFromPoint(x,y)!==scene)continue;const h=r.pickDino(r.ray(nx,ny),a);if(h&&(!run.length||h.index!==run[run.length-1].id))run.push({x,y,id:h.index,part:a.model.cells[h.index].part});}
@@ -65,8 +65,8 @@ async function main(){
  let angle=await page.evaluate(()=>qa.cam.a);await click('#turn-r');await wait(450);assert(Math.abs(await page.evaluate(()=>qa.cam.a)-angle)>.4);
  await click('#turn-mode');angle=await page.evaluate(()=>qa.cam.a);await drag({x:800,y:460},{x:640,y:510});await wait(340);assert(Math.abs(await page.evaluate(()=>qa.cam.a)-angle)>.7);await click('#turn-mode');
  await click('#home');await wait(300);mark('Orbit arrows and drag rotation');
- for(const k of ['trike','stego','brachio','anky','ptera','rex']){await click('[data-species='+k+']');await page.waitForFunction(s=>qa.actors[0].kind===s,k);}
- mark('Six selectable paintable species');
+ for(const k of ['trike','stego','brachio','anky','ptera','dragon','rex']){await click('[data-species='+k+']');await page.waitForFunction(s=>qa.actors[0].kind===s,k);}
+ mark('Six dinosaurs and the paintable dragon');
  await page.reload();await page.waitForFunction(()=>qa.actors?.length);st=await saved();assert.deepEqual(st.drafts.rex,painted);
  await click('#action');await wait(370);st=await saved();assert.equal(st.friends.length,1);assert.deepEqual(st.friends[0].paint,painted);let friend=st.friends[0].id;mark('Local restore and bring to life',friend);
  const animate=await page.evaluate(id=>{const a=qa.actors.find(v=>v.id===id);return [a.phase,a.x,a.z]},friend);await wait(2450);
