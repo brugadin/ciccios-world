@@ -1,6 +1,8 @@
 # Ciccio’s Worlds
 
-The front door opens **Ciccio’s Crocodile** in Sunfall Lagoon. **Ciccio’s Dino World** is the dinosaur painting studio and island playground. Choose **Worlds** on the lagoon title or pause screen, or use the map button beside the Dino studio’s wordmark. Choose the other illustrated card to travel. Each game keeps its own progress in the same browser.
+Open [Ciccio’s Worlds](https://ciccios-world.brugadin.com/) and pick a picture. The T-rex opens **Ciccio’s Dino World** for painting, building and racing. The smiling crocodile opens **Ciccio’s Crocodile** for a swim in Sunfall Lagoon. Tap or click a card, use the arrow keys and Enter, or choose with an Xbox controller’s D-pad and A.
+
+Choose **Worlds** beside the Dino studio’s wordmark or on the lagoon’s title or pause screen to return home. Both games keep their own progress in the same browser.
 
 | World | Play online | Download for offline play |
 | --- | --- | --- |

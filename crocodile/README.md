@@ -6,13 +6,13 @@ Swim through **Sunfall Lagoon** as a baby crocodile. Follow the fish, nudge a fl
 
 Choose **Play** to start or **Continue** to return to a saved adventure. Keyboard, touch and standard-layout controllers all work. The standalone HTML contains the entire lagoon, including its artwork and audio.
 
-Choose **Worlds** on the title or pause screen to visit Dino World. Its map button opens the same menu for the return trip. [Play Ciccio’s Crocodile](https://ciccios-world.brugadin.com/crocodile/) · [Play Dino World](https://ciccios-world.brugadin.com/dino/)
+Choose **Worlds** on the title or pause screen to return to the illustrated home screen. Tap the T-rex there to visit Dino World. [Choose a world](https://ciccios-world.brugadin.com/) · [Play Ciccio’s Crocodile](https://ciccios-world.brugadin.com/crocodile/)
 
-![The shared Worlds menu in Sunfall Lagoon](../docs/worlds-menu.jpg)
+![The compact Worlds menu in the standalone lagoon download](../docs/worlds-menu.jpg)
 
 ### Play from a checkout
 
-Run `python crocodile/play-local.py` from the repository root. It builds both games on first use and opens the lagoon at `http://localhost:8765/`. After editing, run `python build.py` from the repository root and refresh. Python 3 and its standard library are sufficient. For offline travel, copy `dist/Ciccios-Crocodile.html` and `dist/Ciccios-Dino-World.html` into the same folder.
+Run `python crocodile/play-local.py` from the repository root. It builds both games on first use and opens the lagoon at `http://localhost:8765/crocodile/`. After editing, run `python build.py` from the repository root and refresh. Python 3 and its standard library are sufficient. For offline travel, copy `dist/Ciccios-Crocodile.html` and `dist/Ciccios-Dino-World.html` into the same folder.
 
 **For Ciccio.** Let him steer toward the little fish that matches the picture at the top. A pair of golden ripples marks a nearby snack. The crocodile turns, bites and swallows automatically. The four medallions along the bottom show the path from hatchling to king. If a bigger neighbour nudges him away, he can swim on. Earned growth stays with him.
 

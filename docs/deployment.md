@@ -7,7 +7,7 @@ python build.py
 python -m http.server 8000 --directory dist
 ```
 
-Open <http://localhost:8000/>. The root, `/crocodile/` and `/Ciccios-Crocodile.html` contain the lagoon. The studio is available at `/dino/` and the existing `/Ciccios-Dino-World.html` download. The shared menu builds relative links so it also works under the GitHub project prefix. On disk it uses the named files in the same folder. Git ignores `dist/`.
+Open <http://localhost:8000/> to choose a world. The chooser has its own portable HTML, which embeds the cover art and uses relative links that work on a custom domain and under a GitHub project prefix. The lagoon lives at `/crocodile/` and the studio at `/dino/`. Open `dist/index.html` directly to use the chooser offline with the complete build. The named downloads also work in a folder of their own and include a compact world switcher. Git ignores `dist/`.
 
 ## Tests
 

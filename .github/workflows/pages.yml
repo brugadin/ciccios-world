@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
+      home: ${{ steps.games.outputs.home }}
       croc: ${{ steps.games.outputs.croc }}
       dino: ${{ steps.games.outputs.dino }}
     steps:
@@ -30,10 +31,10 @@ jobs:
         id: games
         run: |
           python build.py
-          cmp dist/index.html dist/crocodile/index.html
-          cmp dist/index.html dist/Ciccios-Crocodile.html
+          cmp dist/crocodile/index.html dist/Ciccios-Crocodile.html
           cmp dist/dino/index.html dist/Ciccios-Dino-World.html
-          echo "croc=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "home=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "croc=$(sha256sum dist/crocodile/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "dino=$(sha256sum dist/dino/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Validate terrain, waterways and saved worlds
         run: node tests/landscape.cjs
@@ -74,9 +75,10 @@ jobs:
       - name: Publish the game
         id: publish
         uses: actions/deploy-pages@v4
-      - name: Verify both published games
+      - name: Verify the published home screen and both games
         env:
           PAGE_URL: ${{ steps.publish.outputs.page_url }}
+          CHOOSER: ${{ needs.build.outputs.home }}
           CROC: ${{ needs.build.outputs.croc }}
           DINO: ${{ needs.build.outputs.dino }}
         run: |
@@ -85,7 +87,7 @@ jobs:
           from urllib.error import URLError
           from urllib.request import urlopen
           base = os.environ["PAGE_URL"].rstrip("/") + "/"
-          routes = {"": "CROC", "crocodile/": "CROC", "dino/": "DINO",
+          routes = {"": "CHOOSER", "crocodile/": "CROC", "dino/": "DINO",
                     "Ciccios-Crocodile.html": "CROC", "Ciccios-Dino-World.html": "DINO"}
           for attempt in range(18):
               for path, game in list(routes.items()):

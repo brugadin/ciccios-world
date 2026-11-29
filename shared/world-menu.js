@@ -9,6 +9,9 @@
     pl: { worlds: 'Światy', current: 'Teraz grasz', close: 'Zamknij' }
   };
   const files = { crocodile: 'Ciccios-Crocodile.html', dino: 'Ciccios-Dino-World.html' };
+  const inWorldFolder = /\/(?:dino|crocodile)\/(?:index\.html)?$/i.test(location.pathname);
+  const base = new URL(inWorldFolder ? '../' : './', location.href);
+  const standalone = location.protocol === 'file:' && !inWorldFolder;
   const choices = Array.from(panel.querySelectorAll('[data-destination]'));
   const closeButton = panel.querySelector('.worlds-close');
   let opener = null;
@@ -16,10 +19,7 @@
   const picture = (name, size) => globalThis.ToyIcons.svg(name, size);
 
   function destination(world) {
-    const url = new URL(location.href);
-    const nested = /\/(?:dino|crocodile)\/(?:index\.html)?$/i.test(url.pathname);
-    const base = new URL(nested ? '../' : './', url);
-    return new URL(url.protocol === 'file:' ? files[world] : world + '/', base).href;
+    return new URL(standalone ? files[world] : world + '/', base).href;
   }
 
   function render() {
@@ -45,9 +45,11 @@
     document.querySelectorAll('[data-world-menu]').forEach(button => {
       button.setAttribute('aria-label', words.worlds);
       button.title = words.worlds;
-      button.setAttribute('aria-haspopup', 'dialog');
-      button.setAttribute('aria-controls', 'world-menu');
-      button.setAttribute('aria-expanded', String(panel.open));
+      if (standalone) {
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.setAttribute('aria-controls', 'world-menu');
+        button.setAttribute('aria-expanded', String(panel.open));
+      }
       const text = button.querySelector('[data-world-label]');
       if (text) text.textContent = words.worlds;
       const stamp = button.querySelector('[data-world-stamp]');
@@ -56,6 +58,10 @@
   }
 
   function open(button) {
+    if (!standalone) {
+      location.assign(new URL(location.protocol === 'file:' ? 'index.html' : './', base));
+      return;
+    }
     if (panel.open) return;
     opener = button;
     render();

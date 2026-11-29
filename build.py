@@ -3,7 +3,7 @@ from pathlib import Path
 from shutil import copyfile
 
 from crocodile.build import build as build_crocodile
-from shared.world_menu import add_world_menu
+from shared.world_menu import add_world_menu, build_home
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -22,8 +22,8 @@ def build():
     (DIST / "dino/index.html").write_bytes(dino)
     copyfile(DIST / "dino/index.html", DIST / "Ciccios-Dino-World.html")
     build_crocodile(DIST / "crocodile/index.html")
-    for entry in ("index.html", "Ciccios-Crocodile.html"):
-        copyfile(DIST / "crocodile/index.html", DIST / entry)
+    copyfile(DIST / "crocodile/index.html", DIST / "Ciccios-Crocodile.html")
+    (DIST / "index.html").write_bytes(build_home().encode("utf-8"))
 
 
 if __name__ == "__main__":

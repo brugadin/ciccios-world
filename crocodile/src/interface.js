@@ -64,7 +64,7 @@ class LagoonUI{
   renderPanel(){
     const q=this.words,m=this.mode,btn=(...a)=>this.button(...a);
     const has=this.api.hasSave(),o=this.api.options;let html='';
-    const worlds='<button class="btn world-trigger" type="button" data-act="worlds" data-world-menu aria-haspopup="dialog" aria-controls="world-menu"><span data-world-stamp>'+ToyIcons.svg('islandMap',26)+'</span><span data-world-label>'+CiccioWorldMenu.label()+'</span></button>';
+    const worlds='<button class="btn world-trigger" type="button" data-act="worlds" data-world-menu><span data-world-stamp>'+ToyIcons.svg('islandMap',26)+'</span><span data-world-label>'+CiccioWorldMenu.label()+'</span></button>';
     if(m==='title'){
       html='<div class="title-sign"><img class="title-mascot" src="'+ICON_ART.portrait+'" alt=""><div class="location">'+q.lagoon+'</div></div><h1>'+GAME_TITLE+'</h1><div class="menu-actions">'+
         btn('start','play',has?q.continue:q.play,true)+(has?btn('fresh','restart',q.fresh):'')+btn('options','gear',q.options)+worlds+'</div>'+

@@ -16,7 +16,7 @@ def main():
     handler = partial(SimpleHTTPRequestHandler, directory=str(root))
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
     with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
-        url = f"http://localhost:{server.server_port}/"
+        url = f"http://localhost:{server.server_port}/crocodile/"
         print(f"{GAME_TITLE} is ready at {url}", flush=True)
         print("Press Ctrl+C in this window to end the server.", flush=True)
         Timer(.4, webbrowser.open, args=(url,)).start()

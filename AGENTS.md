@@ -1,8 +1,8 @@
 # Working on Ciccio’s Worlds
 
-Build both games with `python build.py` from the repository root. The front door and `/crocodile/` serve Sunfall Lagoon. `/dino/` and the named Dino download open the original studio. Source lives in `game/` for Dino World and `crocodile/` for the lagoon. See the [deployment guide](docs/deployment.md).
+Build both games with `python build.py` from the repository root. The front door serves the illustrated world chooser. `/crocodile/` opens Sunfall Lagoon and `/dino/` opens the original studio. Source lives in `game/` for Dino World and `crocodile/` for the lagoon. See the [deployment guide](docs/deployment.md).
 
-The Dino studio is the visual reference for menus. The world selector in `shared/` supplies both games with the same markup, style, localization and links. Preserve the separate save keys, the named offline files and both canonical subpaths. Run `node tests/pages.cjs` after navigation or shell changes. It checks progress across a round trip, a mobile viewport, keyboard focus, browser history and offline links.
+The Dino studio is the visual reference for menus. The chooser in `shared/` shares its colours and icons with both games. It embeds the two WebP covers and loads a game only after selection. Worlds returns to the chooser online and in the complete offline build. The two named offline downloads also work as a pair using the compact Worlds dialog. Preserve the separate save keys and both canonical subpaths. Run `node tests/pages.cjs` after navigation changes to check saved progress, touch, keyboard, simulated gamepad, browser history and offline links.
 
 - For painting, construction, interaction or saves, read [.agents/skills/dino-gameplay/SKILL.md](.agents/skills/dino-gameplay/SKILL.md).
 - For rendering, animation, memory or hardware testing, read [.agents/skills/dino-performance/SKILL.md](.agents/skills/dino-performance/SKILL.md).
