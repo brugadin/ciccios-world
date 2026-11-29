@@ -110,9 +110,9 @@ async function main() {
     const home = page.locator('#home');
     assert.equal(await home.isVisible(), true);
     await home.click();
-    for (const width of [320,360,393]) {
+    for (const width of [320,350,360,361,375,393,711,720,768]) {
       await page.setViewportSize({width,height:740});
-      for (const id of ['#home','[data-world-menu]','#modes','#settings']) {
+      for (const id of ['#home','[data-world-menu]','#modes','.utilities']) {
         const box = await page.locator(id).boundingBox();
         assert.ok(box && box.x >= 0 && box.x + box.width <= width, id+' at '+width+'px');
       }
