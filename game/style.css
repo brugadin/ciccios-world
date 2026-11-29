@@ -3,7 +3,10 @@
 @media(max-width:1120px){.world-brand [data-world-label]{display:none}.world-brand .world-trigger{width:44px;padding:0}}
 @media(max-width:710px){.world-brand{gap:4px}.world-brand .world-trigger{flex-direction:column;gap:0;width:44px}.world-brand [data-world-label]{display:block;font:900 9px/1 var(--world-ui)}}
 @media(max-width:360px){#app header{gap:2px}#app #modes{gap:1px;padding:2px}#app #modes .mode-tab{width:37px;min-width:0}#app .utilities{gap:2px}}
-@media(min-width:711px) and (max-width:800px){.world-brand .wordmark{display:none}}
+@media(min-width:711px) and (max-width:900px){
+  #app header #modes .mode-tab{width:50px;padding:4px}
+  #app header #modes .mode-tab span{display:none}
+}
 @media(max-width:380px){
   body #app{grid-template-rows:94px minmax(80px,1fr) auto}
   #app header{grid-template-columns:1fr auto;grid-template-rows:46px 44px}
