@@ -107,6 +107,16 @@ async function main() {
     assert.equal(await page.evaluate(() => DinoWorldData.load().friends.length), 1);
     const bounds = await trigger.boundingBox();
     assert.ok(bounds.width >= 40 && bounds.x >= 0 && bounds.x + bounds.width <= 360);
+    const home = page.locator('#home');
+    assert.equal(await home.isVisible(), true);
+    await home.click();
+    for (const width of [320,360,393]) {
+      await page.setViewportSize({width,height:740});
+      for (const id of ['#home','[data-world-menu]','#modes','#settings']) {
+        const box = await page.locator(id).boundingBox();
+        assert.ok(box && box.x >= 0 && box.x + box.width <= width, id+' at '+width+'px');
+      }
+    }
     await visit('crocodile');
     await page.goBack();
     await trigger.waitFor();
