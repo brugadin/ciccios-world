@@ -1,15 +1,30 @@
-"""Assemble the offline game using Python's standard library."""
+"""Build both worlds as self-contained HTML for GitHub Pages and offline play."""
 from pathlib import Path
+from shutil import copyfile
 
-root = Path(__file__).resolve().parent
-src = root / "game"
-modules = "icons dinosaurs portraits island highlands waterways engine world archipelago race words audio game".split()
-scripts = ["/* " + name + ".js */\n" + (src / (name + ".js")).read_text(encoding="utf-8-sig") for name in modules]
-shell = (src / "shell.html").read_text(encoding="utf-8")
-styles = (src / "style.css").read_text(encoding="utf-8")
-html = shell.replace("/*__CSS__*/", styles).replace("/*__JS__*/", "\n;\n".join(scripts) + "\n;\n")
-output = root / "dist"
-output.mkdir(exist_ok=True)
-bundle = html.rstrip("\n").replace("\n", "\r\n").encode("utf-8")
-for filename in ("index.html", "Ciccios-Dino-World.html"):
-    (output / filename).write_bytes(bundle)
+from crocodile.build import build as build_crocodile
+from shared.world_menu import add_world_menu
+
+ROOT = Path(__file__).resolve().parent
+DIST = ROOT / "dist"
+
+
+def build():
+    source = ROOT / "game"
+    modules = "icons dinosaurs portraits island highlands waterways engine world archipelago race words audio game".split()
+    scripts = ["/* " + name + ".js */\n" + (source / (name + ".js")).read_text(encoding="utf-8-sig") for name in modules]
+    shell = (source / "shell.html").read_text(encoding="utf-8")
+    styles = (source / "style.css").read_text(encoding="utf-8")
+    dino = shell.replace("/*__CSS__*/", styles).replace("/*__JS__*/", "\n;\n".join(scripts) + "\n;\n")
+    dino = add_world_menu(dino, "dino").rstrip("\n").replace("\n", "\r\n").encode("utf-8")
+    for world in ("dino", "crocodile"):
+        (DIST / world).mkdir(parents=True, exist_ok=True)
+    (DIST / "dino/index.html").write_bytes(dino)
+    copyfile(DIST / "dino/index.html", DIST / "Ciccios-Dino-World.html")
+    build_crocodile(DIST / "crocodile/index.html")
+    for entry in ("index.html", "Ciccios-Crocodile.html"):
+        copyfile(DIST / "crocodile/index.html", DIST / entry)
+
+
+if __name__ == "__main__":
+    build()

@@ -1,12 +1,21 @@
-# Ciccio’s Dino World 🦖
+# Ciccio’s Worlds
+
+The front door opens **Ciccio’s Crocodile** in Sunfall Lagoon. **Ciccio’s Dino World** is the dinosaur painting studio and island playground. Choose **Worlds** on the lagoon title or pause screen, or use the map button beside the Dino studio’s wordmark. Choose the other illustrated card to travel. Each game keeps its own progress in the same browser.
+
+| World | Play online | Download for offline play |
+| --- | --- | --- |
+| Ciccio’s Crocodile | [Sunfall Lagoon](https://ciccios-world.brugadin.com/crocodile/) | [Ciccios-Crocodile.html](https://ciccios-world.brugadin.com/Ciccios-Crocodile.html) |
+| Ciccio’s Dino World | [Dino studio](https://ciccios-world.brugadin.com/dino/) | [Ciccios-Dino-World.html](https://ciccios-world.brugadin.com/Ciccios-Dino-World.html) |
+
+To switch worlds offline, download both HTML files into the same folder and keep their filenames. The previous named Dino download still opens the studio. The [lagoon guide](crocodile/README.md) covers swimming, growth, controller support and saves.
+
+## Ciccio’s Dino World 🦖
 
 Paint a dinosaur or a little winged dragon, tap the heart and go exploring together. Ciccio’s original tropical island is home. Footbridges and a hot-air balloon lead to more islands in every direction. Tap to hear the dinosaur greet Ciccio in the game’s language.
 
-## Play in your browser
+### Play in your browser
 
 Ciccio’s Dino World runs in a web browser with JavaScript and WebGL 2 enabled. It supports mouse and touch controls. The game was tested in Chrome on a Windows 11 Dell Inspiron with Intel Iris Xe graphics. Other devices with a compatible browser should also work.
-
-[Play in your browser](https://brugadin.github.io/ciccios-world/) · [Offline HTML](https://brugadin.github.io/ciccios-world/Ciccios-Dino-World.html)
 
 For offline play, right-click the offline HTML link and choose **Save link as**. Open the saved file in your browser. To keep an existing offline world, replace the old file in its original folder using the same filename and browser profile. The hosted game keeps a separate browser save.
 
@@ -71,6 +80,6 @@ Browser checks used simulated touch, including a 390 × 844 portrait viewport. T
 
 ## Working on the game
 
-Edit the modules in `game/` and run `python build.py`. Open `dist/index.html` to play the local build. Pull requests run build and gameplay checks. Successful pushes to `main` publish the game to GitHub Pages.
+Edit Dino World in `game/`, the lagoon in `crocodile/` and their common menu in `shared/`. From the repository root, run `python build.py` and open `dist/index.html`. Pull requests test the two games and travel between them. Successful pushes to `main` publish the site to GitHub Pages.
 
 [Build, test and deploy](docs/deployment.md) · [Agent handoff](AGENTS.md)

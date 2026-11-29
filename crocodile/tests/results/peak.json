@@ -1,0 +1,2082 @@
+{
+  "kind": "peak",
+  "sha256": "9b6ef055c5b45419f028b4f712e7d2528cc9a7732b49cf8a4c30bafe393d1a10",
+  "method": "Real frame cadence, standard-layout virtual controller, continuous pursuit plus RT",
+  "checks": [
+    {
+      "name": "Measured populated rendering for requested interval",
+      "passed": true
+    },
+    {
+      "name": "Steering, boosts and automatic captures were active",
+      "passed": true
+    },
+    {
+      "name": "No external requests or script errors",
+      "passed": true
+    }
+  ],
+  "hardware": {
+    "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "intervals": {
+    "seconds": 60.3702,
+    "frames": 3618,
+    "fps": 59.93023047795104,
+    "mean": 16.686069651741292,
+    "p95": 16.899999999999636,
+    "p99": 17,
+    "medianGpu": 4.886562
+  },
+  "milestones": [
+    {
+      "t": 2.6932666666666605,
+      "stage": 3,
+      "mode": "play",
+      "xp": 438,
+      "eaten": 2,
+      "crowned": false,
+      "contacts": {
+        "logPushes": 0,
+        "rockHits": 1,
+        "bankHits": 1,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.439635,
+      "triangles": 80450,
+      "draws": 35,
+      "animals": 18,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.2411111116409302,
+      "assist": 0.31538657196602105,
+      "swimmer": {
+        "x": 1.814937666614818,
+        "z": -0.8990255983030617,
+        "yaw": 1.1735841466661712
+      },
+      "heap": 10000000
+    }
+  ],
+  "heapBefore": {
+    "usedSize": 2785700,
+    "totalSize": 4788224,
+    "embedderHeapUsedSize": 1105168,
+    "backingStorageSize": 4796915
+  },
+  "heapAfter": {
+    "usedSize": 3629580,
+    "totalSize": 5836800,
+    "embedderHeapUsedSize": 1202992,
+    "backingStorageSize": 4932811
+  },
+  "firstMeal": 2.6932666666666605,
+  "completed": true,
+  "samples": [
+    {
+      "t": 2.6932666666666605,
+      "stage": 3,
+      "mode": "play",
+      "xp": 438,
+      "eaten": 2,
+      "crowned": false,
+      "contacts": {
+        "logPushes": 0,
+        "rockHits": 1,
+        "bankHits": 1,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.439635,
+      "triangles": 80450,
+      "draws": 35,
+      "animals": 18,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.2411111116409302,
+      "assist": 0.31538657196602105,
+      "swimmer": {
+        "x": 1.814937666614818,
+        "z": -0.8990255983030617,
+        "yaw": 1.1735841466661712
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 3.6105666666666574,
+      "stage": 3,
+      "mode": "play",
+      "xp": 438,
+      "eaten": 2,
+      "crowned": false,
+      "contacts": {
+        "logPushes": 0,
+        "rockHits": 2,
+        "bankHits": 1,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.463645,
+      "triangles": 80468,
+      "draws": 35,
+      "animals": 18,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.2411111116409302,
+      "assist": 0.2864316918021137,
+      "swimmer": {
+        "x": 2.0041812061112596,
+        "z": 0.20580808533191472,
+        "yaw": 1.162872120898704
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 4.511066666666681,
+      "stage": 3,
+      "mode": "play",
+      "xp": 438,
+      "eaten": 2,
+      "crowned": false,
+      "contacts": {
+        "logPushes": 0,
+        "rockHits": 3,
+        "bankHits": 1,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.376979,
+      "triangles": 80274,
+      "draws": 35,
+      "animals": 18,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.2044444446762403,
+      "assist": 0.2750993734331399,
+      "swimmer": {
+        "x": 1.6491933513696206,
+        "z": 0.427261780043603,
+        "yaw": 2.109877223627263
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 5.428266666666726,
+      "stage": 3,
+      "mode": "play",
+      "xp": 438,
+      "eaten": 2,
+      "crowned": false,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 3,
+        "bankHits": 1,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.778697,
+      "triangles": 80330,
+      "draws": 35,
+      "animals": 18,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.2044444446762403,
+      "assist": 0.2751129827765717,
+      "swimmer": {
+        "x": 0.34043513329535263,
+        "z": 0.5046458700711127,
+        "yaw": 4.190303159420157
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 6.345366666666772,
+      "stage": 3,
+      "mode": "play",
+      "xp": 451,
+      "eaten": 3,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 3,
+        "bankHits": 1,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.886562,
+      "triangles": 80426,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.17888888898822997,
+      "assist": 0.24713713209691374,
+      "swimmer": {
+        "x": -0.387049636702462,
+        "z": -1.4442865811343408,
+        "yaw": 5.877861113167322
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 7.262866666666818,
+      "stage": 3,
+      "mode": "play",
+      "xp": 457,
+      "eaten": 4,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 4,
+        "bankHits": 1,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 5.493697,
+      "triangles": 80394,
+      "draws": 35,
+      "animals": 16,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.2133333338631524,
+      "assist": 0.21388831320740265,
+      "swimmer": {
+        "x": 1.1218445905109444,
+        "z": -1.2320783768805892,
+        "yaw": 6.729208229137761
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 7.880066666666849,
+      "stage": 3,
+      "mode": "win",
+      "xp": 457,
+      "eaten": 4,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 4,
+        "bankHits": 1,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.12802,
+      "triangles": 80364,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.2133333338631524,
+      "assist": 0.198457539535108,
+      "swimmer": {
+        "x": 1.1272977467914622,
+        "z": -0.24261682549966287,
+        "yaw": 6.267736614378242
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 8.79746666666681,
+      "stage": 3,
+      "mode": "play",
+      "xp": 457,
+      "eaten": 4,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 4,
+        "bankHits": 1,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.157916,
+      "triangles": 80274,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.19999999950329464,
+      "assist": 0.18849467124906635,
+      "swimmer": {
+        "x": 1.927267803632012,
+        "z": 0.2051267431319374,
+        "yaw": 4.750767459667802
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 9.697866666666759,
+      "stage": 3,
+      "mode": "play",
+      "xp": 461,
+      "eaten": 5,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 5,
+        "bankHits": 1,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 6.094895,
+      "triangles": 80200,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.19999999950329464,
+      "assist": 0.15909948453245915,
+      "swimmer": {
+        "x": 1.7774387091391253,
+        "z": -0.07321109349732538,
+        "yaw": 3.358890992820169
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 10.631866666666706,
+      "stage": 3,
+      "mode": "play",
+      "xp": 461,
+      "eaten": 5,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 5,
+        "bankHits": 1,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.08927,
+      "triangles": 80218,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12777777761220932,
+      "assist": 0.14529066658145823,
+      "swimmer": {
+        "x": 0.8813078598175055,
+        "z": -0.5431187010490651,
+        "yaw": 5.125931040101185
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 11.548966666666654,
+      "stage": 3,
+      "mode": "play",
+      "xp": 463,
+      "eaten": 6,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 5,
+        "bankHits": 2,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.152239,
+      "triangles": 80144,
+      "draws": 35,
+      "animals": 16,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12666666722959943,
+      "assist": 0.1256065368761166,
+      "swimmer": {
+        "x": 2.530812929209814,
+        "z": -2.4442709363788353,
+        "yaw": 6.042160637915258
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 12.466066666666602,
+      "stage": 3,
+      "mode": "play",
+      "xp": 463,
+      "eaten": 6,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 5,
+        "bankHits": 3,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.281145,
+      "triangles": 80106,
+      "draws": 35,
+      "animals": 16,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12666666722959943,
+      "assist": 0.11052330154958714,
+      "swimmer": {
+        "x": 5.024551439146857,
+        "z": -1.8890887569518304,
+        "yaw": 6.950283441276233
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 13.38366666666655,
+      "stage": 3,
+      "mode": "play",
+      "xp": 472,
+      "eaten": 7,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 6,
+        "bankHits": 4,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.386406,
+      "triangles": 80088,
+      "draws": 35,
+      "animals": 15,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.11777777754598194,
+      "assist": 0.10286214009056116,
+      "swimmer": {
+        "x": 4.944974385731095,
+        "z": -0.22308809933272522,
+        "yaw": 8.825631350475263
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 14.300566666666498,
+      "stage": 3,
+      "mode": "play",
+      "xp": 472,
+      "eaten": 7,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 6,
+        "bankHits": 4,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.420572,
+      "triangles": 79954,
+      "draws": 35,
+      "animals": 15,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.11000000006622739,
+      "assist": 0.09513458120174421,
+      "swimmer": {
+        "x": 4.759781063932961,
+        "z": -0.23429926741199864,
+        "yaw": 8.295288264271766
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 15.217766666666448,
+      "stage": 3,
+      "mode": "play",
+      "xp": 480,
+      "eaten": 8,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 6,
+        "bankHits": 5,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.127916,
+      "triangles": 79880,
+      "draws": 35,
+      "animals": 14,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.11000000006622739,
+      "assist": 0.09001898979031962,
+      "swimmer": {
+        "x": 6.131135897225774,
+        "z": 1.8110038714841796,
+        "yaw": 7.896730767981205
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 16.135066666666397,
+      "stage": 3,
+      "mode": "play",
+      "xp": 480,
+      "eaten": 8,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 8,
+        "bankHits": 5,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 3.429687,
+      "triangles": 79794,
+      "draws": 35,
+      "animals": 14,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1255555553568734,
+      "assist": 0.08663250307890645,
+      "swimmer": {
+        "x": 5.286360378551371,
+        "z": 2.2028039961343984,
+        "yaw": 7.184520286903691
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 17.05216666666634,
+      "stage": 3,
+      "mode": "play",
+      "xp": 480,
+      "eaten": 8,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 8,
+        "bankHits": 5,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.271666,
+      "triangles": 79874,
+      "draws": 35,
+      "animals": 15,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1255555553568734,
+      "assist": 0.08439067191526702,
+      "swimmer": {
+        "x": 4.731583242928893,
+        "z": 1.0781912660579769,
+        "yaw": 6.3427189768270384
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 17.96946666666629,
+      "stage": 3,
+      "mode": "play",
+      "xp": 480,
+      "eaten": 8,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 8,
+        "bankHits": 5,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.91401,
+      "triangles": 79954,
+      "draws": 35,
+      "animals": 16,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.10888888869020674,
+      "assist": 0.0829065949368082,
+      "swimmer": {
+        "x": 5.9018366712200905,
+        "z": -0.90220313556726,
+        "yaw": 4.655714101122098
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 18.886666666666237,
+      "stage": 3,
+      "mode": "play",
+      "xp": 480,
+      "eaten": 8,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 8,
+        "bankHits": 6,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.35927,
+      "triangles": 80162,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.09666666686534882,
+      "assist": 0.08424063578244033,
+      "swimmer": {
+        "x": 4.272081278432539,
+        "z": -2.4107100475237004,
+        "yaw": 3.321260646016991
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 19.803966666666184,
+      "stage": 3,
+      "mode": "play",
+      "xp": 480,
+      "eaten": 8,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 9,
+        "bankHits": 7,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.745468,
+      "triangles": 80186,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.09666666686534882,
+      "assist": 0.09264258395668165,
+      "swimmer": {
+        "x": 2.0223829287773105,
+        "z": -1.8824045426351137,
+        "yaw": 2.914234054159078
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 20.704566666666135,
+      "stage": 3,
+      "mode": "play",
+      "xp": 484,
+      "eaten": 9,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 9,
+        "bankHits": 7,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.281979,
+      "triangles": 80192,
+      "draws": 35,
+      "animals": 16,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.16999999897347556,
+      "assist": 0.09434115093727903,
+      "swimmer": {
+        "x": -0.5060864021258995,
+        "z": -2.018467433152619,
+        "yaw": 2.810177637427804
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 21.621766666666087,
+      "stage": 3,
+      "mode": "play",
+      "xp": 486,
+      "eaten": 10,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 10,
+        "bankHits": 8,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.227604,
+      "triangles": 80088,
+      "draws": 35,
+      "animals": 15,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.16999999897347556,
+      "assist": 0.08949374435319504,
+      "swimmer": {
+        "x": -0.9516017453527389,
+        "z": -0.5954249021720693,
+        "yaw": 0.45039815919783777
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 22.53906666666603,
+      "stage": 3,
+      "mode": "play",
+      "xp": 497,
+      "eaten": 11,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 10,
+        "bankHits": 8,
+        "heavyPushes": 0
+      },
+      "profile": "Soft light",
+      "width": 1062,
+      "height": 598,
+      "gpu": 4.186197,
+      "triangles": 79904,
+      "draws": 35,
+      "animals": 14,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.10444444401396645,
+      "assist": 0.08628479417293712,
+      "swimmer": {
+        "x": 1.380260275020963,
+        "z": -0.8995304478414442,
+        "yaw": -0.6538632526732542
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 23.456266666665982,
+      "stage": 3,
+      "mode": "play",
+      "xp": 497,
+      "eaten": 11,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 11,
+        "bankHits": 9,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.583906,
+      "triangles": 80146,
+      "draws": 35,
+      "animals": 15,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12111111101177004,
+      "assist": 0.08416049098508663,
+      "swimmer": {
+        "x": 1.6612598317033251,
+        "z": -1.6041003636797275,
+        "yaw": -2.192801993894833
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 24.373366666665927,
+      "stage": 3,
+      "mode": "play",
+      "xp": 497,
+      "eaten": 11,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 11,
+        "bankHits": 9,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.511093,
+      "triangles": 80122,
+      "draws": 35,
+      "animals": 15,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12111111101177004,
+      "assist": 0.08275421672702085,
+      "swimmer": {
+        "x": 0.425296753637034,
+        "z": -1.330751738843754,
+        "yaw": -1.6571995946010853
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 25.290666666665874,
+      "stage": 3,
+      "mode": "play",
+      "xp": 501,
+      "eaten": 12,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 11,
+        "bankHits": 9,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.212916,
+      "triangles": 80128,
+      "draws": 35,
+      "animals": 14,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.11777777820825577,
+      "assist": 0.0818232727354999,
+      "swimmer": {
+        "x": 1.761294196415934,
+        "z": -2.3971505627389615,
+        "yaw": -0.12968415906528624
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 26.207766666665826,
+      "stage": 3,
+      "mode": "play",
+      "xp": 507,
+      "eaten": 13,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 12,
+        "bankHits": 10,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.915104,
+      "triangles": 80104,
+      "draws": 35,
+      "animals": 14,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.11777777820825577,
+      "assist": 0.08120699414661282,
+      "swimmer": {
+        "x": 3.1983636595436304,
+        "z": -2.4106758165639506,
+        "yaw": 0.2668062213370546
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 27.12496666666577,
+      "stage": 3,
+      "mode": "play",
+      "xp": 507,
+      "eaten": 13,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 12,
+        "bankHits": 10,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.631875,
+      "triangles": 80074,
+      "draws": 35,
+      "animals": 15,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12111111134290695,
+      "assist": 0.08079902191350337,
+      "swimmer": {
+        "x": 4.087464872505657,
+        "z": -2.1747948233474665,
+        "yaw": 0.4381127204296701
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 28.02566666666572,
+      "stage": 3,
+      "mode": "play",
+      "xp": 514,
+      "eaten": 14,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 12,
+        "bankHits": 10,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.187395,
+      "triangles": 80104,
+      "draws": 35,
+      "animals": 14,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.11888888974984486,
+      "assist": 0.08053093434607383,
+      "swimmer": {
+        "x": 5.912993258929262,
+        "z": -0.15807481493009679,
+        "yaw": 1.5562303902727745
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 28.94276666666567,
+      "stage": 3,
+      "mode": "play",
+      "xp": 514,
+      "eaten": 14,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 11,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.311093,
+      "triangles": 80042,
+      "draws": 35,
+      "animals": 14,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.11888888974984486,
+      "assist": 0.08035147492499035,
+      "swimmer": {
+        "x": 5.588039693744202,
+        "z": 1.5378475542613872,
+        "yaw": 1.9989603883199494
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 29.86016666666562,
+      "stage": 3,
+      "mode": "play",
+      "xp": 520,
+      "eaten": 15,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 11,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.411718,
+      "triangles": 79992,
+      "draws": 35,
+      "animals": 13,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.11777777903609805,
+      "assist": 0.08023267400915102,
+      "swimmer": {
+        "x": 5.0144043840226225,
+        "z": 3.134259171713824,
+        "yaw": 2.5076402951012273
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 30.777366666665564,
+      "stage": 3,
+      "mode": "play",
+      "xp": 520,
+      "eaten": 15,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 11,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.87927,
+      "triangles": 79090,
+      "draws": 34,
+      "animals": 14,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.11888888958427642,
+      "assist": 0.08015402861110477,
+      "swimmer": {
+        "x": 4.690295657123905,
+        "z": 3.7156248784071253,
+        "yaw": 3.0727466905954324
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 31.694466666665512,
+      "stage": 3,
+      "mode": "play",
+      "xp": 520,
+      "eaten": 15,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 12,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.06302,
+      "triangles": 78946,
+      "draws": 34,
+      "animals": 14,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.11888888958427642,
+      "assist": 0.08010196589264706,
+      "swimmer": {
+        "x": 4.7315110065214165,
+        "z": 3.712780469142977,
+        "yaw": 3.072744149393595
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 32.61176666666547,
+      "stage": 3,
+      "mode": "play",
+      "xp": 520,
+      "eaten": 15,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 12,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 3.758854,
+      "triangles": 78850,
+      "draws": 34,
+      "animals": 14,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1500000008278423,
+      "assist": 0.08124682590313974,
+      "swimmer": {
+        "x": 4.7320094437569535,
+        "z": 3.7127462952652617,
+        "yaw": 3.0727443643312147
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 33.512366666665415,
+      "stage": 3,
+      "mode": "play",
+      "xp": 520,
+      "eaten": 15,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 12,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.356197,
+      "triangles": 79834,
+      "draws": 35,
+      "animals": 15,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1500000008278423,
+      "assist": 0.088778006385688,
+      "swimmer": {
+        "x": 4.591743483339779,
+        "z": 3.722438833026452,
+        "yaw": 3.0727688895004266
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 34.42956666666536,
+      "stage": 3,
+      "mode": "play",
+      "xp": 520,
+      "eaten": 15,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 12,
+        "heavyPushes": 0
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.462187,
+      "triangles": 80010,
+      "draws": 35,
+      "animals": 16,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.14888888912068474,
+      "assist": 0.10156141148480732,
+      "swimmer": {
+        "x": 3.6154367058428316,
+        "z": 3.846060799700945,
+        "yaw": 2.9103437938900494
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 35.346666666665314,
+      "stage": 3,
+      "mode": "play",
+      "xp": 520,
+      "eaten": 15,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 13,
+        "heavyPushes": 1
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.581406,
+      "triangles": 80404,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.15111111087931528,
+      "assist": 0.11776992793346935,
+      "swimmer": {
+        "x": 1.2679172547554483,
+        "z": 3.790569070529428,
+        "yaw": 3.644026725942167
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 36.24736666666526,
+      "stage": 3,
+      "mode": "play",
+      "xp": 527,
+      "eaten": 16,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 13,
+        "heavyPushes": 1
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.503645,
+      "triangles": 80552,
+      "draws": 35,
+      "animals": 18,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.15111111087931528,
+      "assist": 0.1113319583971465,
+      "swimmer": {
+        "x": -0.08093098232465253,
+        "z": 2.087120273335073,
+        "yaw": 4.931713873060846
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 37.164466666665206,
+      "stage": 3,
+      "mode": "play",
+      "xp": 527,
+      "eaten": 16,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 13,
+        "heavyPushes": 1
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.578802,
+      "triangles": 80442,
+      "draws": 35,
+      "animals": 18,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1511111115415891,
+      "assist": 0.10074154329791118,
+      "swimmer": {
+        "x": 0.8531291449701773,
+        "z": 0.801108383556587,
+        "yaw": 4.995748257709288
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 38.06506666666515,
+      "stage": 3,
+      "mode": "play",
+      "xp": 538,
+      "eaten": 17,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 13,
+        "heavyPushes": 1
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.527708,
+      "triangles": 80392,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1511111115415891,
+      "assist": 0.09383412840112368,
+      "swimmer": {
+        "x": 0.8358970365364659,
+        "z": -1.924095994748789,
+        "yaw": 3.4339410571497497
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 38.9821666666651,
+      "stage": 3,
+      "mode": "play",
+      "xp": 538,
+      "eaten": 17,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 13,
+        "bankHits": 14,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.82802,
+      "triangles": 80330,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12555555519130496,
+      "assist": 0.08915809888369126,
+      "swimmer": {
+        "x": -1.2800066466822415,
+        "z": -1.4619894549348982,
+        "yaw": 2.002734341953926
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 39.89946666666505,
+      "stage": 3,
+      "mode": "play",
+      "xp": 538,
+      "eaten": 17,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 14,
+        "bankHits": 14,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 6.508437,
+      "triangles": 80306,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.20222222324874667,
+      "assist": 0.08606259915562552,
+      "swimmer": {
+        "x": -0.5590677232818495,
+        "z": 0.13167602228455963,
+        "yaw": -0.3812347969328239
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 40.816666666665,
+      "stage": 3,
+      "mode": "play",
+      "xp": 542,
+      "eaten": 18,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 14,
+        "bankHits": 14,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 6.504635,
+      "triangles": 80312,
+      "draws": 35,
+      "animals": 16,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.20222222324874667,
+      "assist": 0.0839983773315288,
+      "swimmer": {
+        "x": 1.5640097515689135,
+        "z": -1.5073943836644776,
+        "yaw": -0.49547241070582854
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 41.71726666666495,
+      "stage": 3,
+      "mode": "play",
+      "xp": 546,
+      "eaten": 19,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 16,
+        "bankHits": 15,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.803593,
+      "triangles": 80416,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.16444444474246767,
+      "assist": 0.08266682496119188,
+      "swimmer": {
+        "x": 3.8009392013521306,
+        "z": -2.2756180944585034,
+        "yaw": 0.3635542233132146
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 42.6177666666649,
+      "stage": 3,
+      "mode": "play",
+      "xp": 546,
+      "eaten": 19,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 16,
+        "bankHits": 16,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.644062,
+      "triangles": 80306,
+      "draws": 35,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.16444444474246767,
+      "assist": 0.08177871040773352,
+      "swimmer": {
+        "x": 5.246626452401579,
+        "z": -1.364127125529278,
+        "yaw": 0.873428291121377
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 43.55166666666484,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 16,
+        "bankHits": 17,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.320104,
+      "triangles": 80312,
+      "draws": 35,
+      "animals": 16,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.13222222261958652,
+      "assist": 0.0811686960167732,
+      "swimmer": {
+        "x": 6.113323480707537,
+        "z": 1.5602237474916971,
+        "yaw": 1.6284614716408121
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 44.46886666666479,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 18,
+        "bankHits": 17,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.223697,
+      "triangles": 80250,
+      "draws": 35,
+      "animals": 16,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12333333343267441,
+      "assist": 0.08077366881210347,
+      "swimmer": {
+        "x": 4.830036082527697,
+        "z": 3.433947584020051,
+        "yaw": 2.768495224450407
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 45.36956666666474,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 18,
+        "bankHits": 17,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.295937,
+      "triangles": 79490,
+      "draws": 34,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12333333343267441,
+      "assist": 0.08051601915695744,
+      "swimmer": {
+        "x": 4.6461407342023495,
+        "z": 3.7186727769948478,
+        "yaw": 3.0727503192161003
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 46.286666666664686,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 18,
+        "bankHits": 17,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.333854,
+      "triangles": 79346,
+      "draws": 34,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12888888816038768,
+      "assist": 0.08065637146888191,
+      "swimmer": {
+        "x": 4.6886757769496485,
+        "z": 3.71573758151867,
+        "yaw": 3.0727477742759306
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 47.18716666666464,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 18,
+        "bankHits": 17,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.337604,
+      "triangles": 79274,
+      "draws": 34,
+      "animals": 17,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12888888816038768,
+      "assist": 0.08644155170017712,
+      "swimmer": {
+        "x": 4.689985250690354,
+        "z": 3.7156466431241753,
+        "yaw": 3.0727469827990777
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 48.10436666666458,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 18,
+        "bankHits": 17,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.14,
+      "triangles": 79378,
+      "draws": 34,
+      "animals": 18,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12666666640175714,
+      "assist": 0.09804298802598581,
+      "swimmer": {
+        "x": 4.665689292741701,
+        "z": 3.7173234642798927,
+        "yaw": 3.0727486981988297
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 49.02166666666454,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 19,
+        "bankHits": 18,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.026145,
+      "triangles": 80298,
+      "draws": 35,
+      "animals": 18,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1488888896173901,
+      "assist": 0.11346904918801518,
+      "swimmer": {
+        "x": 4.922433437940254,
+        "z": 3.0760613044677334,
+        "yaw": 1.854396132880235
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 49.955566666664474,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 19,
+        "bankHits": 18,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.6375,
+      "triangles": 79626,
+      "draws": 34,
+      "animals": 19,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1488888896173901,
+      "assist": 0.13177108680049343,
+      "swimmer": {
+        "x": 4.927454734247464,
+        "z": 3.0605275643070047,
+        "yaw": 1.8527419371523597
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 50.856066666664425,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 19,
+        "bankHits": 18,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.387239,
+      "triangles": 80426,
+      "draws": 35,
+      "animals": 19,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1855555560853746,
+      "assist": 0.1510610071913022,
+      "swimmer": {
+        "x": 5.028057029568857,
+        "z": 2.7060682487169134,
+        "yaw": 1.7687640280889625
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 51.790366666664376,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 19,
+        "bankHits": 19,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.711197,
+      "triangles": 80426,
+      "draws": 35,
+      "animals": 19,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1600000007285012,
+      "assist": 0.17218945068231792,
+      "swimmer": {
+        "x": 5.468724251427627,
+        "z": 2.0560707310135395,
+        "yaw": 2.090271062576117
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 52.69066666666433,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 19,
+        "bankHits": 19,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.594739,
+      "triangles": 80676,
+      "draws": 35,
+      "animals": 20,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1600000007285012,
+      "assist": 0.19328268146897168,
+      "swimmer": {
+        "x": 5.272243771878747,
+        "z": 2.631211645987963,
+        "yaw": 2.252571841388291
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 53.60796666666427,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 19,
+        "bankHits": 19,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.648333,
+      "triangles": 79914,
+      "draws": 34,
+      "animals": 21,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1755555561847157,
+      "assist": 0.21524702451470093,
+      "swimmer": {
+        "x": 4.696650256236,
+        "z": 3.715200368757664,
+        "yaw": 3.0727613566354974
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 54.525066666664216,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 19,
+        "bankHits": 19,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.131302,
+      "triangles": 79842,
+      "draws": 34,
+      "animals": 21,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.1755555561847157,
+      "assist": 0.2377369712520178,
+      "swimmer": {
+        "x": 4.443707567467266,
+        "z": 3.7326452183472325,
+        "yaw": 3.0727727713316626
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 55.442366666664164,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 20,
+        "bankHits": 20,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.91677,
+      "triangles": 80642,
+      "draws": 35,
+      "animals": 21,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.13111111140913434,
+      "assist": 0.2602378584838255,
+      "swimmer": {
+        "x": 4.272350768131536,
+        "z": 3.6690570731216856,
+        "yaw": 2.542024301578644
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 56.35946666666411,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 20,
+        "bankHits": 20,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 6.277083,
+      "triangles": 79770,
+      "draws": 34,
+      "animals": 21,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12888888948493535,
+      "assist": 0.28287928199329126,
+      "swimmer": {
+        "x": 4.333420974535929,
+        "z": 3.6336324145185634,
+        "yaw": 2.5125084786207803
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 57.26016666666407,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 20,
+        "bankHits": 20,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 6.529322,
+      "triangles": 79746,
+      "draws": 34,
+      "animals": 21,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12888888948493535,
+      "assist": 0.3051997594092872,
+      "swimmer": {
+        "x": 4.467700095941289,
+        "z": 3.730998328313477,
+        "yaw": 3.0727824701567887
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 58.17726666666401,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 20,
+        "bankHits": 20,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 6.045625,
+      "triangles": 79698,
+      "draws": 34,
+      "animals": 21,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12777777827448314,
+      "assist": 0.3279948968331916,
+      "swimmer": {
+        "x": 4.511784516198353,
+        "z": 3.7279453723486204,
+        "yaw": 3.072762292658755
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 59.094466666663955,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 21,
+        "bankHits": 21,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.028802,
+      "triangles": 80546,
+      "draws": 35,
+      "animals": 21,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12777777827448314,
+      "assist": 0.35083111196795,
+      "swimmer": {
+        "x": 4.102155161561533,
+        "z": 3.75459794340908,
+        "yaw": 2.6109909985781177
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 60.01176666666391,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 21,
+        "bankHits": 21,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 5.046093,
+      "triangles": 80562,
+      "draws": 35,
+      "animals": 20,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.14444444477558135,
+      "assist": 0.37369452026782973,
+      "swimmer": {
+        "x": 4.806211893443297,
+        "z": 3.2170220237396885,
+        "yaw": 2.0823174757090572
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 60.91236666666386,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 21,
+        "bankHits": 21,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.125468,
+      "triangles": 80586,
+      "draws": 35,
+      "animals": 20,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12555555502573648,
+      "assist": 0.3961597834201537,
+      "swimmer": {
+        "x": 4.997014941595803,
+        "z": 2.8320660563391455,
+        "yaw": 1.8104279317629768
+      },
+      "heap": 10000000
+    },
+    {
+      "t": 61.829666666663805,
+      "stage": 3,
+      "mode": "play",
+      "xp": 553,
+      "eaten": 20,
+      "crowned": true,
+      "contacts": {
+        "logPushes": 1,
+        "rockHits": 21,
+        "bankHits": 22,
+        "heavyPushes": 2
+      },
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "gpu": 4.578125,
+      "triangles": 80812,
+      "draws": 35,
+      "animals": 21,
+      "tex": 30.12985610961914,
+      "physicsMs": 0.12555555502573648,
+      "assist": 0.4190529347011797,
+      "swimmer": {
+        "x": 5.099397206618071,
+        "z": 2.987943536849501,
+        "yaw": 2.415591200371172
+      },
+      "heap": 10000000
+    }
+  ],
+  "captures": [],
+  "records": {
+    "meter": {
+      "states": {
+        "float": 1,
+        "bite": 110,
+        "swallow": 130,
+        "hunt": 536,
+        "recovering": 166
+      },
+      "boosts": 12,
+      "first": 0.5919666666666672,
+      "stages": [
+        3
+      ],
+      "maxAnimals": 21,
+      "maxMarks": 16,
+      "maxEffects": 4
+    }
+  },
+  "errors": [],
+  "external": []
+}

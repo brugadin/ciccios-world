@@ -1,0 +1,117 @@
+{
+  "scenario": "fallback",
+  "sha256": "a6b2ff2b18246edba29a1d07975ec5af1b9f7e1e7d4531a50b09b0b5ac1de27f",
+  "checks": [
+    {
+      "label": "Standalone file initialized",
+      "passed": true
+    },
+    {
+      "label": "Earned a meal in this mode",
+      "passed": true
+    },
+    {
+      "label": "Software scene uses continuous steering",
+      "passed": true
+    },
+    {
+      "label": "No external game requests",
+      "passed": true
+    },
+    {
+      "label": "No browser script or console errors",
+      "passed": true
+    }
+  ],
+  "records": {
+    "start": {
+      "backend": "Canvas 2D",
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "fps": 5.626955366990029,
+      "avgMs": 177.716,
+      "p95Ms": 333.148,
+      "p99Ms": 333.148,
+      "gpuMs": null,
+      "gpuTimerSupported": false,
+      "calls": null,
+      "triangles": null,
+      "objects": 42,
+      "textureMiB": null,
+      "animals": 20,
+      "renderedFrames": 4,
+      "simTime": 0,
+      "physicsMs": 0,
+      "physicsTickHz": 120,
+      "shaderPrograms": [],
+      "mode": "title",
+      "device": "keyboard",
+      "controller": false,
+      "qualityChanges": [],
+      "contextLosses": 0,
+      "restores": 0,
+      "backendChanges": 1,
+      "lastError": "WebGL 2 context unavailable",
+      "initialResolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "contacts": [],
+      "recovery": "float",
+      "brace": 0,
+      "assist": 0.44,
+      "activeParticles": 0,
+      "ripples": 0,
+      "language": "en",
+      "storage": true,
+      "lab": false
+    },
+    "final": {
+      "backend": "Canvas 2D",
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "fps": 35.26681379257958,
+      "avgMs": 28.355269230769235,
+      "p95Ms": 46.59999999999991,
+      "p99Ms": 333.148,
+      "gpuMs": null,
+      "gpuTimerSupported": false,
+      "calls": null,
+      "triangles": null,
+      "objects": 41,
+      "textureMiB": null,
+      "animals": 19,
+      "renderedFrames": 105,
+      "simTime": 1.8583333333333292,
+      "physicsMs": 0.6022222232487466,
+      "physicsTickHz": 120,
+      "shaderPrograms": [],
+      "mode": "play",
+      "device": "keyboard",
+      "controller": false,
+      "qualityChanges": [],
+      "contextLosses": 0,
+      "restores": 0,
+      "backendChanges": 1,
+      "lastError": "WebGL 2 context unavailable",
+      "initialResolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "contacts": [],
+      "recovery": "hunt",
+      "brace": 0.11386674138752874,
+      "assist": 0.3416065878743549,
+      "activeParticles": 1,
+      "ripples": 9,
+      "language": "en",
+      "storage": true,
+      "lab": false
+    },
+    "links": []
+  },
+  "errors": [],
+  "requests": []
+}

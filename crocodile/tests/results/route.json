@@ -1,0 +1,223 @@
+{
+  "test": "Digital movement from reset. No strokes, mutations or teleportation.",
+  "physicsSHA256": "c8cae395e7fd75f41640f2f4145c222c3ecea6944168621d0be8402ddf0361cf",
+  "canonical": {
+    "hz": 60,
+    "upSeconds": 0.2,
+    "rightSeconds": 1.8,
+    "finishSeconds": 4.9583,
+    "wholeLogClearSeconds": 4.975,
+    "samplesAcrossAperture": 149,
+    "minimumEdgeClearance": 0.2775,
+    "xTravelAfterRelease": 3.2845,
+    "lastCrocLogContactSeconds": 2.0083,
+    "initialResponse": {
+      "xDisplacement": 0.3732,
+      "yawDegrees": 12.1135
+    }
+  },
+  "centerPush": {
+    "hz": 60,
+    "upSeconds": 0,
+    "rightSeconds": 1.8,
+    "finishSeconds": 7.775,
+    "wholeLogClearSeconds": 7.775,
+    "samplesAcrossAperture": 231,
+    "minimumEdgeClearance": 0.0142,
+    "xTravelAfterRelease": 2.9537,
+    "lastCrocLogContactSeconds": 7.775,
+    "initialResponse": {
+      "xDisplacement": 0.4544,
+      "yawDegrees": 2.3672
+    }
+  },
+  "cadenceRuns": [
+    {
+      "hz": 30,
+      "upSeconds": 0.2,
+      "rightSeconds": 1.8,
+      "finishSeconds": 4.9583,
+      "wholeLogClearSeconds": 4.9917,
+      "samplesAcrossAperture": 75,
+      "minimumEdgeClearance": 0.2775,
+      "xTravelAfterRelease": 3.2709,
+      "lastCrocLogContactSeconds": 1.9917,
+      "initialResponse": {
+        "xDisplacement": 0.4005,
+        "yawDegrees": 12.9481
+      }
+    },
+    {
+      "hz": 60,
+      "upSeconds": 0.2,
+      "rightSeconds": 1.8,
+      "finishSeconds": 4.9583,
+      "wholeLogClearSeconds": 4.975,
+      "samplesAcrossAperture": 149,
+      "minimumEdgeClearance": 0.2775,
+      "xTravelAfterRelease": 3.2845,
+      "lastCrocLogContactSeconds": 2.0083,
+      "initialResponse": {
+        "xDisplacement": 0.3732,
+        "yawDegrees": 12.1135
+      }
+    },
+    {
+      "hz": 120,
+      "upSeconds": 0.2,
+      "rightSeconds": 1.8,
+      "finishSeconds": 4.9583,
+      "wholeLogClearSeconds": 4.9667,
+      "samplesAcrossAperture": 298,
+      "minimumEdgeClearance": 0.2775,
+      "xTravelAfterRelease": 3.2914,
+      "lastCrocLogContactSeconds": 2.0083,
+      "initialResponse": {
+        "xDisplacement": 0.3732,
+        "yawDegrees": 12.1135
+      }
+    }
+  ],
+  "timingToleranceRuns": [
+    {
+      "hz": 60,
+      "upSeconds": 0.14,
+      "rightSeconds": 1.5,
+      "finishSeconds": 5.1083,
+      "wholeLogClearSeconds": 5.1083,
+      "samplesAcrossAperture": 155,
+      "minimumEdgeClearance": 0.0206,
+      "xTravelAfterRelease": 3.7022,
+      "lastCrocLogContactSeconds": 1.6417,
+      "initialResponse": {
+        "xDisplacement": 0.423,
+        "yawDegrees": 10.1244
+      }
+    },
+    {
+      "hz": 60,
+      "upSeconds": 0.14,
+      "rightSeconds": 1.8,
+      "finishSeconds": 4.3917,
+      "wholeLogClearSeconds": 4.3917,
+      "samplesAcrossAperture": 124,
+      "minimumEdgeClearance": 0.1123,
+      "xTravelAfterRelease": 3.0602,
+      "lastCrocLogContactSeconds": 1.9417,
+      "initialResponse": {
+        "xDisplacement": 0.423,
+        "yawDegrees": 10.1244
+      }
+    },
+    {
+      "hz": 60,
+      "upSeconds": 0.14,
+      "rightSeconds": 2.1,
+      "finishSeconds": 4.0417,
+      "wholeLogClearSeconds": 4.0583,
+      "samplesAcrossAperture": 106,
+      "minimumEdgeClearance": 0.0288,
+      "xTravelAfterRelease": 2.4625,
+      "lastCrocLogContactSeconds": 2.2417,
+      "initialResponse": {
+        "xDisplacement": 0.423,
+        "yawDegrees": 10.1244
+      }
+    },
+    {
+      "hz": 60,
+      "upSeconds": 0.2,
+      "rightSeconds": 1.5,
+      "finishSeconds": 5.4083,
+      "wholeLogClearSeconds": 5.425,
+      "samplesAcrossAperture": 167,
+      "minimumEdgeClearance": 0.3055,
+      "xTravelAfterRelease": 3.8312,
+      "lastCrocLogContactSeconds": 1.7083,
+      "initialResponse": {
+        "xDisplacement": 0.3732,
+        "yawDegrees": 12.1135
+      }
+    },
+    {
+      "hz": 60,
+      "upSeconds": 0.2,
+      "rightSeconds": 1.8,
+      "finishSeconds": 4.9583,
+      "wholeLogClearSeconds": 4.975,
+      "samplesAcrossAperture": 149,
+      "minimumEdgeClearance": 0.2775,
+      "xTravelAfterRelease": 3.2845,
+      "lastCrocLogContactSeconds": 2.0083,
+      "initialResponse": {
+        "xDisplacement": 0.3732,
+        "yawDegrees": 12.1135
+      }
+    },
+    {
+      "hz": 60,
+      "upSeconds": 0.2,
+      "rightSeconds": 2.1,
+      "finishSeconds": 4.8083,
+      "wholeLogClearSeconds": 4.825,
+      "samplesAcrossAperture": 142,
+      "minimumEdgeClearance": 0.2094,
+      "xTravelAfterRelease": 2.7827,
+      "lastCrocLogContactSeconds": 4.825,
+      "initialResponse": {
+        "xDisplacement": 0.3732,
+        "yawDegrees": 12.1135
+      }
+    },
+    {
+      "hz": 60,
+      "upSeconds": 0.27,
+      "rightSeconds": 1.5,
+      "finishSeconds": 5.9917,
+      "wholeLogClearSeconds": 6.0083,
+      "samplesAcrossAperture": 185,
+      "minimumEdgeClearance": 0.3904,
+      "xTravelAfterRelease": 3.9661,
+      "lastCrocLogContactSeconds": 1.775,
+      "initialResponse": {
+        "xDisplacement": 0.3442,
+        "yawDegrees": 13.8715
+      }
+    },
+    {
+      "hz": 60,
+      "upSeconds": 0.27,
+      "rightSeconds": 1.8,
+      "finishSeconds": 5.7083,
+      "wholeLogClearSeconds": 5.725,
+      "samplesAcrossAperture": 176,
+      "minimumEdgeClearance": 0.2495,
+      "xTravelAfterRelease": 3.4995,
+      "lastCrocLogContactSeconds": 5.725,
+      "initialResponse": {
+        "xDisplacement": 0.3442,
+        "yawDegrees": 13.8715
+      }
+    },
+    {
+      "hz": 60,
+      "upSeconds": 0.27,
+      "rightSeconds": 2.1,
+      "finishSeconds": 5.6583,
+      "wholeLogClearSeconds": 5.6583,
+      "samplesAcrossAperture": 174,
+      "minimumEdgeClearance": 0.2288,
+      "xTravelAfterRelease": 3.0771,
+      "lastCrocLogContactSeconds": 5.6583,
+      "initialResponse": {
+        "xDisplacement": 0.3442,
+        "yawDegrees": 13.8715
+      }
+    }
+  ],
+  "idle": {
+    "seconds": 60,
+    "completions": 0,
+    "logDisplacement": 0
+  }
+}

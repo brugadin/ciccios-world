@@ -1,0 +1,85 @@
+{
+  "evidence": "Synthetic frame-policy test using the production FrameDirector",
+  "timingSource": "Injected nominal callback timestamps. No CPU, GPU or display benchmark.",
+  "phases": [
+    {
+      "nominalHz": 60,
+      "startSeconds": 0,
+      "durationSeconds": 12,
+      "callbacks": 720
+    },
+    {
+      "nominalHz": 30,
+      "startSeconds": 12,
+      "durationSeconds": 66,
+      "callbacks": 1980
+    },
+    {
+      "nominalHz": 60,
+      "startSeconds": 78,
+      "durationSeconds": 135,
+      "callbacks": 8100
+    }
+  ],
+  "initialStable": {
+    "intervals": 719,
+    "seconds": 11.983,
+    "fps": 60,
+    "p95Ms": 16.667
+  },
+  "transitions": [
+    {
+      "atSeconds": 16.03,
+      "profile": "Soft light",
+      "reason": "sustained missed 60 Hz budget"
+    },
+    {
+      "atSeconds": 24.03,
+      "profile": "Light",
+      "reason": "sustained missed 60 Hz budget"
+    },
+    {
+      "atSeconds": 32.03,
+      "profile": "Steady 30",
+      "reason": "sustained missed 60 Hz budget"
+    },
+    {
+      "atSeconds": 100.03,
+      "profile": "Light",
+      "reason": "60 Hz recovery probe passed"
+    },
+    {
+      "atSeconds": 130.03,
+      "profile": "Soft light",
+      "reason": "sustained spare frame budget"
+    },
+    {
+      "atSeconds": 160.03,
+      "profile": "Balanced",
+      "reason": "sustained spare frame budget"
+    }
+  ],
+  "steady30With30HzCallbacks": {
+    "intervals": 1378,
+    "seconds": 45.933,
+    "fps": 30,
+    "p95Ms": 33.333
+  },
+  "steady30With60HzCallbacksBeforeProbe": {
+    "intervals": 600,
+    "seconds": 20,
+    "fps": 30,
+    "p95Ms": 33.333
+  },
+  "finalBalanced": {
+    "intervals": 3177,
+    "seconds": 52.95,
+    "fps": 60,
+    "p95Ms": 16.667
+  },
+  "transientCheck": {
+    "slowHz": 30,
+    "durationSeconds": 1,
+    "changes": 0
+  }
+}

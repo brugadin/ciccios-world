@@ -1,0 +1,90 @@
+{
+  "scenario": "family",
+  "sha256": "9b6ef055c5b45419f028b4f712e7d2528cc9a7732b49cf8a4c30bafe393d1a10",
+  "checks": [
+    {
+      "label": "Restored an earned King save from the normal simulation",
+      "passed": true
+    },
+    {
+      "label": "A real menu click produced a nonzero Web Audio waveform",
+      "passed": true
+    },
+    {
+      "label": "Four localized settings panels rendered",
+      "passed": true
+    },
+    {
+      "label": "Family audio, hint, language, vibration and effects settings persisted",
+      "passed": true
+    },
+    {
+      "label": "All nine discovered animals have loaded portraits and checkmarks",
+      "passed": true
+    },
+    {
+      "label": "No offline requests or console errors",
+      "passed": true
+    }
+  ],
+  "records": {
+    "audio": {
+      "peak": 0.057632215321063995,
+      "above": 13,
+      "state": "running"
+    },
+    "languages": [
+      [
+        "en",
+        "Settings"
+      ],
+      [
+        "es",
+        "Ajustes"
+      ],
+      [
+        "nl",
+        "Instellingen"
+      ],
+      [
+        "pl",
+        "Ustawienia"
+      ],
+      [
+        "en",
+        "Settings"
+      ]
+    ],
+    "photo": {
+      "state": "bite",
+      "stage": 3,
+      "profile": "Balanced",
+      "pose": {
+        "x": 3.0655801127308147,
+        "z": 0.8169214291363243,
+        "yaw": 0.07995513174086699,
+        "length": 3.843,
+        "radius": 0.4524660000000001,
+        "mass": 7.6,
+        "half": 1.469034,
+        "invMass": 0.13157894736842105,
+        "invI": 0.10129541042440185,
+        "vx": 4.138865004013122,
+        "vz": -0.0268166165586029,
+        "omega": -0.1515840974996356,
+        "phase": 3.9235849735195187,
+        "swim": 0.9978179628226221,
+        "brace": 0,
+        "turn": -0.045248984328249434,
+        "stroke": 0,
+        "contact": null,
+        "current": {
+          "x": 0.8797545489821126,
+          "z": 0.008725261095167542
+        }
+      }
+    }
+  },
+  "errors": [],
+  "requests": []
+}

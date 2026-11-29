@@ -13,6 +13,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      croc: ${{ steps.games.outputs.croc }}
+      dino: ${{ steps.games.outputs.dino }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -23,12 +26,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build the hosted and offline HTML
+      - name: Build both games and compare the hosted and offline copies
+        id: games
         run: |
           python build.py
-          cmp dist/index.html dist/Ciccios-Dino-World.html
+          cmp dist/index.html dist/crocodile/index.html
+          cmp dist/index.html dist/Ciccios-Crocodile.html
+          cmp dist/dino/index.html dist/Ciccios-Dino-World.html
+          echo "croc=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "dino=$(sha256sum dist/dino/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Validate terrain, waterways and saved worlds
         run: node tests/landscape.cjs
+      - name: Validate crocodile physics, animation and growth
+        run: |
+          node crocodile/tests/physics.cjs
+          node crocodile/tests/rig.cjs
+          node crocodile/tests/mechanics.cjs
+          node crocodile/tests/loop.cjs
+          node crocodile/tests/adaptation.cjs
       - name: Install browser test dependency
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Smoke-test the published build in Chrome
@@ -59,3 +74,32 @@ jobs:
       - name: Publish the game
         id: publish
         uses: actions/deploy-pages@v4
+      - name: Verify both published games
+        env:
+          PAGE_URL: ${{ steps.publish.outputs.page_url }}
+          CROC: ${{ needs.build.outputs.croc }}
+          DINO: ${{ needs.build.outputs.dino }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, time
+          from urllib.error import URLError
+          from urllib.request import urlopen
+          base = os.environ["PAGE_URL"].rstrip("/") + "/"
+          routes = {"": "CROC", "crocodile/": "CROC", "dino/": "DINO",
+                    "Ciccios-Crocodile.html": "CROC", "Ciccios-Dino-World.html": "DINO"}
+          for attempt in range(18):
+              for path, game in list(routes.items()):
+                  try:
+                      with urlopen(base + path + "?revision=" + os.environ["GITHUB_SHA"], timeout=10) as result:
+                          digest = hashlib.sha256(result.read()).hexdigest()
+                          if digest == os.environ[game]:
+                              print("Verified", result.geturl().split("?")[0], digest, flush=True)
+                              del routes[path]
+                  except (URLError, TimeoutError) as error:
+                      print(error, flush=True)
+              if not routes:
+                  break
+              time.sleep(5)
+          if routes:
+              raise SystemExit("Public HTML still differs for " + repr(list(routes)))
+          PY

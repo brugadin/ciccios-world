@@ -1,0 +1,224 @@
+{
+  "scenario": "restore",
+  "sha256": "9b6ef055c5b45419f028b4f712e7d2528cc9a7732b49cf8a4c30bafe393d1a10",
+  "checks": [
+    {
+      "label": "Standalone file initialized",
+      "passed": true
+    },
+    {
+      "label": "Earned a meal in this mode",
+      "passed": true
+    },
+    {
+      "label": "Real context loss preserves control and earned progress",
+      "passed": true
+    },
+    {
+      "label": "No external game requests",
+      "passed": true
+    },
+    {
+      "label": "No browser script or console errors",
+      "passed": true
+    },
+    {
+      "label": "GPU shader programs linked",
+      "passed": true
+    }
+  ],
+  "records": {
+    "start": {
+      "backend": "WebGL 2",
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "fps": 59.99999999999999,
+      "avgMs": 16.666666666666668,
+      "p95Ms": 16.799999999999955,
+      "p99Ms": 16.799999999999955,
+      "gpuMs": null,
+      "gpuTimerSupported": true,
+      "calls": 34,
+      "triangles": 79522,
+      "objects": 179,
+      "textureMiB": 30.12985610961914,
+      "animals": 20,
+      "renderedFrames": 4,
+      "simTime": 0,
+      "physicsMs": 0,
+      "physicsTickHz": 120,
+      "shaderPrograms": [
+        "Submerged pigment",
+        "Reflective water",
+        "Bank and falling water",
+        "Near leaves",
+        "Skinned painted relief",
+        "Wildlife atlas",
+        "Watercolour crests",
+        "Traveling foam cel",
+        "Painted crocodile volume",
+        "Driftwood and channel stones"
+      ],
+      "mode": "title",
+      "device": "keyboard",
+      "controller": false,
+      "qualityChanges": [],
+      "contextLosses": 0,
+      "restores": 0,
+      "backendChanges": 0,
+      "lastError": "",
+      "initialResolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "contacts": [],
+      "recovery": "float",
+      "brace": 0,
+      "assist": 0.44,
+      "activeParticles": 0,
+      "ripples": 0,
+      "language": "en",
+      "storage": true,
+      "lab": false
+    },
+    "final": {
+      "backend": "WebGL 2",
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "fps": 6.664445184938356,
+      "avgMs": 150.04999999999995,
+      "p95Ms": 283.5,
+      "p99Ms": 283.5,
+      "gpuMs": null,
+      "gpuTimerSupported": true,
+      "calls": 35,
+      "triangles": 80482,
+      "objects": 189,
+      "textureMiB": 30.12985610961914,
+      "animals": 19,
+      "renderedFrames": 73,
+      "simTime": 1.6166666666666634,
+      "physicsMs": 0,
+      "physicsTickHz": 120,
+      "shaderPrograms": [
+        "Submerged pigment",
+        "Reflective water",
+        "Bank and falling water",
+        "Near leaves",
+        "Skinned painted relief",
+        "Wildlife atlas",
+        "Watercolour crests",
+        "Traveling foam cel",
+        "Painted crocodile volume",
+        "Driftwood and channel stones"
+      ],
+      "mode": "play",
+      "device": "keyboard",
+      "controller": false,
+      "qualityChanges": [],
+      "contextLosses": 1,
+      "restores": 1,
+      "backendChanges": 2,
+      "lastError": "",
+      "initialResolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "contacts": [],
+      "recovery": "hunt",
+      "brace": 0,
+      "assist": 0.35258960686184637,
+      "activeParticles": 1,
+      "ripples": 8,
+      "language": "en",
+      "storage": true,
+      "lab": false
+    },
+    "links": [
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      }
+    ]
+  },
+  "errors": [],
+  "requests": []
+}

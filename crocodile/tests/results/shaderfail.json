@@ -1,0 +1,126 @@
+{
+  "scenario": "shaderfail",
+  "sha256": "9b6ef055c5b45419f028b4f712e7d2528cc9a7732b49cf8a4c30bafe393d1a10",
+  "checks": [
+    {
+      "label": "Standalone file initialized",
+      "passed": true
+    },
+    {
+      "label": "Earned a meal in this mode",
+      "passed": true
+    },
+    {
+      "label": "Software scene uses continuous steering",
+      "passed": true
+    },
+    {
+      "label": "No external game requests",
+      "passed": true
+    },
+    {
+      "label": "No browser script or console errors",
+      "passed": true
+    },
+    {
+      "label": "Injected program-link rejection recovered to a playable backend",
+      "passed": true
+    }
+  ],
+  "records": {
+    "start": {
+      "backend": "Canvas 2D",
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "fps": 4.997501249375312,
+      "avgMs": 200.10000000000002,
+      "p95Ms": 366.80000000000007,
+      "p99Ms": 366.80000000000007,
+      "gpuMs": null,
+      "gpuTimerSupported": false,
+      "calls": null,
+      "triangles": null,
+      "objects": 42,
+      "textureMiB": null,
+      "animals": 20,
+      "renderedFrames": 4,
+      "simTime": 0,
+      "physicsMs": 0,
+      "physicsTickHz": 120,
+      "shaderPrograms": [],
+      "mode": "title",
+      "device": "keyboard",
+      "controller": false,
+      "qualityChanges": [],
+      "contextLosses": 0,
+      "restores": 0,
+      "backendChanges": 1,
+      "lastError": "Submerged pigment link: ",
+      "initialResolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "contacts": [],
+      "recovery": "float",
+      "brace": 0,
+      "assist": 0.44,
+      "activeParticles": 0,
+      "ripples": 0,
+      "language": "en",
+      "storage": true,
+      "lab": false
+    },
+    "final": {
+      "backend": "Canvas 2D",
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "fps": 33.18141840569281,
+      "avgMs": 30.137349397590363,
+      "p95Ms": 50,
+      "p99Ms": 467,
+      "gpuMs": null,
+      "gpuTimerSupported": false,
+      "calls": null,
+      "triangles": null,
+      "objects": 41,
+      "textureMiB": null,
+      "animals": 19,
+      "renderedFrames": 84,
+      "simTime": 1.3833333333333309,
+      "physicsMs": 0,
+      "physicsTickHz": 120,
+      "shaderPrograms": [],
+      "mode": "play",
+      "device": "keyboard",
+      "controller": false,
+      "qualityChanges": [],
+      "contextLosses": 0,
+      "restores": 0,
+      "backendChanges": 1,
+      "lastError": "Submerged pigment link: ",
+      "initialResolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "contacts": [],
+      "recovery": "hunt",
+      "brace": 0,
+      "assist": 0.36151651996364415,
+      "activeParticles": 1,
+      "ripples": 7,
+      "language": "en",
+      "storage": true,
+      "lab": false
+    },
+    "links": [
+      {
+        "ok": false,
+        "msg": ""
+      }
+    ]
+  },
+  "errors": [],
+  "requests": []
+}

@@ -1,13 +1,13 @@
 # Building and publishing
 
-Run these commands from the repository root. Python 3 assembles the entire game, including its sounds, from the files in `game/`.
+Run these commands from the repository root. Python 3 embeds each game, its artwork and sounds, and the shared world menu into a separate portable HTML document.
 
 ```sh
 python build.py
 python -m http.server 8000 --directory dist
 ```
 
-Open <http://localhost:8000/>. Both `dist/index.html` and `dist/Ciccios-Dino-World.html` contain the same bytes. The named copy can be opened directly from disk. Git ignores `dist/`.
+Open <http://localhost:8000/>. The root, `/crocodile/` and `/Ciccios-Crocodile.html` contain the lagoon. The studio is available at `/dino/` and the existing `/Ciccios-Dino-World.html` download. The shared menu builds relative links so it also works under the GitHub project prefix. On disk it uses the named files in the same folder. Git ignores `dist/`.
 
 ## Tests
 
@@ -15,8 +15,8 @@ With Node.js 22 and Chrome installed, run `npm install` after cloning. Build the
 
 ## GitHub Pages
 
-In repository **Settings → Pages → Build and deployment**, select **GitHub Actions** as the publishing source. The workflow builds on pull requests and pushes to `main`. It checks the terrain and saved worlds, compares the two HTML files and exercises an actual browser session under the project URL prefix.
+In repository **Settings → Pages → Build and deployment**, select **GitHub Actions** as the publishing source. The workflow builds on pull requests and pushes to `main`. It checks both simulations and named downloads, then plays both worlds in Chrome under the project URL prefix. A crocodile's first catch and a saved dinosaur survive a round trip.
 
-On `main`, the deploy job publishes the tested `dist/` artifact to the `github-pages` environment. To retry after enabling Pages, open **Actions → Build and publish game → Run workflow** and select `main`. The successful deployment summary links to the live site. To roll back, revert the source change on `main` and let the workflow publish that revision.
+On `main`, the deploy job publishes the tested `dist/` artifact to the `github-pages` environment. It fetches all five public URLs and checks their SHA-256 digests against the build. To retry after enabling Pages, open **Actions → Build and publish game → Run workflow** and select `main`. To roll back, revert the source change on `main` and let the workflow publish that revision.
 
-[Play the hosted game](https://brugadin.github.io/ciccios-world/) · [Workflow runs](https://github.com/brugadin/ciccios-world/actions/workflows/pages.yml)
+[Play the lagoon](https://ciccios-world.brugadin.com/crocodile/) · [Open the Dino studio](https://ciccios-world.brugadin.com/dino/) · [Workflow runs](https://github.com/brugadin/ciccios-world/actions/workflows/pages.yml)

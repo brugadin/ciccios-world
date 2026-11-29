@@ -1,0 +1,16 @@
+<dialog id="world-menu" data-world="{{WORLD}}" aria-labelledby="worlds-heading">
+  <div class="worlds-head">
+    <h2 id="worlds-heading"></h2>
+    <button class="worlds-close" type="button" data-world-icon="close"></button>
+  </div>
+  <nav class="worlds-list" aria-labelledby="worlds-heading">
+    <a class="world-choice" data-destination="crocodile">
+      <span class="world-emblem lagoon-emblem"><img width="68" height="68" alt="" src="data:image/webp;base64,{{PORTRAIT}}"></span>
+      <span class="world-name">Ciccio’s Crocodile</span><span class="world-state"></span>
+    </a>
+    <a class="world-choice" data-destination="dino">
+      <span class="world-emblem dino-emblem" data-world-icon="brand"></span>
+      <span class="world-name">Ciccio’s Dino World</span><span class="world-state"></span>
+    </a>
+  </nav>
+</dialog>

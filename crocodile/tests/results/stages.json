@@ -1,0 +1,212 @@
+{
+  "scenario": "stages",
+  "sha256": "9b6ef055c5b45419f028b4f712e7d2528cc9a7732b49cf8a4c30bafe393d1a10",
+  "checks": [
+    {
+      "label": "Standalone file initialized",
+      "passed": true
+    },
+    {
+      "label": "All four development-stage visual captures have distinct sizes",
+      "passed": true
+    },
+    {
+      "label": "Lowest graphics profile retains gameplay and growth",
+      "passed": true
+    },
+    {
+      "label": "Contact reaction recovers into ongoing stroke",
+      "passed": true
+    },
+    {
+      "label": "No external game requests",
+      "passed": true
+    },
+    {
+      "label": "No browser script or console errors",
+      "passed": true
+    },
+    {
+      "label": "GPU shader programs linked",
+      "passed": true
+    }
+  ],
+  "records": {
+    "start": {
+      "backend": "WebGL 2",
+      "profile": "Balanced",
+      "width": 1280,
+      "height": 720,
+      "fps": 44.31576459465853,
+      "avgMs": 22.565333333333303,
+      "p95Ms": 34.39599999999996,
+      "p99Ms": 34.39599999999996,
+      "gpuMs": null,
+      "gpuTimerSupported": true,
+      "calls": 34,
+      "triangles": 79522,
+      "objects": 179,
+      "textureMiB": 30.12985610961914,
+      "animals": 20,
+      "renderedFrames": 4,
+      "simTime": 0,
+      "physicsMs": 0,
+      "physicsTickHz": 120,
+      "shaderPrograms": [
+        "Submerged pigment",
+        "Reflective water",
+        "Bank and falling water",
+        "Near leaves",
+        "Skinned painted relief",
+        "Wildlife atlas",
+        "Watercolour crests",
+        "Traveling foam cel",
+        "Painted crocodile volume",
+        "Driftwood and channel stones"
+      ],
+      "mode": "title",
+      "device": "keyboard",
+      "controller": false,
+      "qualityChanges": [],
+      "contextLosses": 0,
+      "restores": 0,
+      "backendChanges": 0,
+      "lastError": "",
+      "initialResolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "contacts": [],
+      "recovery": "float",
+      "brace": 0,
+      "assist": 0.44,
+      "activeParticles": 0,
+      "ripples": 0,
+      "language": "en",
+      "storage": true,
+      "lab": true
+    },
+    "sizes": [
+      [
+        0.74,
+        0
+      ],
+      [
+        0.91,
+        0.3333333333333333
+      ],
+      [
+        1.1,
+        0.6666666666666666
+      ],
+      [
+        1.26,
+        1
+      ]
+    ],
+    "final": {
+      "backend": "WebGL 2",
+      "profile": "Steady 30",
+      "width": 756,
+      "height": 424,
+      "fps": 39.53350464518679,
+      "avgMs": 25.295000000000005,
+      "p95Ms": 33.400000000001455,
+      "p99Ms": 33.69999999999982,
+      "gpuMs": 2.362916,
+      "gpuTimerSupported": true,
+      "calls": 34,
+      "triangles": 78910,
+      "objects": 130,
+      "textureMiB": 30.12985610961914,
+      "animals": 20,
+      "renderedFrames": 316,
+      "simTime": 3.3166666666666575,
+      "physicsMs": 0.20888888902134364,
+      "physicsTickHz": 120,
+      "shaderPrograms": [
+        "Submerged pigment",
+        "Reflective water",
+        "Bank and falling water",
+        "Near leaves",
+        "Skinned painted relief",
+        "Wildlife atlas",
+        "Watercolour crests",
+        "Traveling foam cel",
+        "Painted crocodile volume",
+        "Driftwood and channel stones"
+      ],
+      "mode": "play",
+      "device": "keyboard",
+      "controller": false,
+      "qualityChanges": [
+        {
+          "atSeconds": 6.69,
+          "profile": "Steady 30",
+          "reason": "isolated visual inspection"
+        }
+      ],
+      "contextLosses": 0,
+      "restores": 0,
+      "backendChanges": 0,
+      "lastError": "",
+      "initialResolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "contacts": [],
+      "recovery": "float",
+      "brace": 0.06695202280141963,
+      "assist": 0.32372148914053894,
+      "activeParticles": 0,
+      "ripples": 2,
+      "language": "en",
+      "storage": true,
+      "lab": true
+    },
+    "links": [
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      },
+      {
+        "ok": true,
+        "msg": ""
+      }
+    ]
+  },
+  "errors": [],
+  "requests": []
+}

@@ -1,0 +1,48 @@
+{
+  "firstMeal": 0.4000000000000004,
+  "stages": [
+    {
+      "stage": 1,
+      "time": 42.79,
+      "xp": 56
+    },
+    {
+      "stage": 2,
+      "time": 210.39,
+      "xp": 187
+    },
+    {
+      "stage": 3,
+      "time": 313.84,
+      "xp": 430
+    }
+  ],
+  "clearAt": 323.3999999998702,
+  "eaten": 126,
+  "xp": 462,
+  "peakBrace": 0.9999999999999998,
+  "stuns": 5,
+  "animals": [
+    "minnow",
+    "tadpole",
+    "skimmer",
+    "shrimp",
+    "froglet",
+    "stripe",
+    "coral",
+    "crab",
+    "sunfin"
+  ],
+  "behaviours": [
+    "wander",
+    "flee",
+    "school",
+    "rest",
+    "away",
+    "hide",
+    "guard",
+    "surface"
+  ],
+  "log": 20,
+  "assist": 0.08231100233961391
+}

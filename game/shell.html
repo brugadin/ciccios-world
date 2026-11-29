@@ -11,7 +11,9 @@
 <body>
 <main id="app">
   <header>
-    <button class="brand" id="home" data-label="home"><span class="brand-dino" data-icon="brand"></span><span class="wordmark"><b>Ciccio’s</b><strong>DINO WORLD</strong></span></button>
+    <div class="world-brand"><button class="brand" id="home" data-label="home"><span class="brand-dino" data-icon="brand"></span><span class="wordmark"><b>Ciccio’s</b><strong>DINO WORLD</strong></span></button>
+      <button class="world-trigger" type="button" data-world-menu aria-haspopup="dialog" aria-controls="world-menu"><span data-world-stamp></span><span data-world-label>Mundos</span></button>
+    </div>
     <nav id="modes" aria-label="Modos"></nav>
     <div class="utilities">
       <button id="sound" class="utility" data-label="sound" data-icon="sound"></button>
@@ -48,5 +50,6 @@
 </main>
 <dialog id="dialog"><div class="modal-head"><h2 id="dialog-title"></h2><button id="close" class="utility" data-label="close" data-icon="close"></button></div><div id="dialog-content"></div></dialog>
 <noscript>Activa JavaScript para jugar con Ciccio.</noscript>
+<!-- WORLD_MENU -->
 <script>/*__JS__*/</script>
 </body></html>

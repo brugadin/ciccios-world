@@ -2,15 +2,23 @@ const assert = require('node:assert/strict');
 const { readFile } = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
 
 async function main() {
   const dist = path.join(__dirname, '../dist');
-  const game = await readFile(path.join(dist, 'index.html'));
+  const croc = await readFile(path.join(dist, 'index.html'));
+  const game = await readFile(path.join(dist, 'dino/index.html'));
   const download = await readFile(path.join(dist, 'Ciccios-Dino-World.html'));
   assert.deepEqual(download, game);
+  for (const file of ['crocodile/index.html','Ciccios-Crocodile.html']) {
+    assert.deepEqual(await readFile(path.join(dist, file)), croc);
+  }
   const routes = new Map([
-    ['/ciccios-world/', game],
+    ['/ciccios-world/', croc],
+    ['/ciccios-world/crocodile/', croc],
+    ['/ciccios-world/dino/', game],
+    ['/ciccios-world/Ciccios-Crocodile.html', croc],
     ['/ciccios-world/Ciccios-Dino-World.html', download],
   ]);
   const server = http.createServer((req, res) => {
@@ -27,6 +35,25 @@ async function main() {
     page.on('pageerror', error => errors.push(error.message));
     const origin = 'http://127.0.0.1:' + server.address().port;
     await page.goto(origin + '/ciccios-world/');
+    const trigger = page.locator('[data-world-menu]');
+    const dialog = page.locator('#world-menu');
+    const choice = world => dialog.locator('[data-destination="'+world+'"]');
+    const visit = async world => {
+      await trigger.click();
+      assert.equal(await dialog.isVisible(), true);
+      assert.equal(await dialog.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(250, 247, 235)');
+      await choice(world).click();
+      await page.waitForURL(origin + '/ciccios-world/' + world + '/');
+    };
+    await page.waitForFunction(() => window.livingCanvas?.ready());
+    assert.equal(await page.locator('#panel h1').textContent(), "Ciccio's Crocodile");
+    await page.locator('[data-act=start]').click();
+    await page.keyboard.down('ArrowRight');
+    try {
+      await page.waitForFunction(() => livingCanvas.getGame().eaten > 0, null, { timeout: 20000 });
+    } finally { await page.keyboard.up('ArrowRight'); }
+    await page.locator('#pause').click();
+    await visit('dino');
     assert.equal(await page.locator('html').getAttribute('lang'), 'nl');
     assert.equal(await page.locator('#speech-text').textContent(), await page.evaluate(() => DinoWords.text('nl', 'greet')));
     assert.equal(await page.locator('button[data-mode=paint]').getAttribute('aria-label'), 'Verven');
@@ -65,11 +92,41 @@ async function main() {
       });
     });
     assert.deepEqual(restored, [['pl', 'beautiful', 1], ['nl', 'balanced', 1], ['nl', 'beautiful', 1]]);
-    const response = await page.request.get(origin + '/ciccios-world/Ciccios-Dino-World.html');
+    await page.locator('#close').click();
+    await visit('crocodile');
+    await page.waitForFunction(() => window.livingCanvas?.ready());
+    assert.ok(await page.evaluate(() => livingCanvas.getGame().eaten >= 1));
+    await page.setViewportSize({ width: 360, height: 740 });
+    await trigger.click();
+    assert.equal(await choice('crocodile').getAttribute('aria-current'), 'page');
+    assert.equal(await choice('dino').evaluate(el => el === document.activeElement), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await dialog.isVisible(), false);
+    assert.equal(await trigger.evaluate(el => el === document.activeElement), true);
+    await visit('dino');
+    assert.equal(await page.evaluate(() => DinoWorldData.load().friends.length), 1);
+    const bounds = await trigger.boundingBox();
+    assert.ok(bounds.width >= 40 && bounds.x >= 0 && bounds.x + bounds.width <= 360);
+    await visit('crocodile');
+    await page.goBack();
+    await trigger.waitFor();
+    assert.match(await page.title(), /Dino World/);
+    const response = await page.goto(origin + '/ciccios-world/Ciccios-Dino-World.html');
     assert.equal(response.status(), 200);
     assert.deepEqual(await response.body(), game);
+    const local = await browser.newContext({ offline: true });
+    const offline = await local.newPage();
+    await offline.goto(pathToFileURL(path.join(dist,'Ciccios-Dino-World.html')).href);
+    await offline.locator('[data-world-menu]').click();
+    await offline.locator('a[data-destination=crocodile]').click();
+    await offline.waitForFunction(() => window.livingCanvas?.ready());
+    assert.match(offline.url(), /Ciccios-Crocodile\.html$/);
+    await offline.locator('[data-world-menu]').click();
+    await offline.locator('a[data-destination=dino]').click();
+    assert.match(await offline.title(), /Dino World/);
+    await local.close();
     assert.deepEqual(errors, []);
-    console.log('Pages entry, browser language, graphics defaults, saved preferences, album and offline copy passed.');
+    console.log('Both menus, bidirectional travel, saved crocodile and dinosaur, mobile layout, browser Back and offline links passed.');
   } finally {
     if (browser) await browser.close();
     server.close();

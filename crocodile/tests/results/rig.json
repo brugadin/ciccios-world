@@ -1,0 +1,28 @@
+{
+  "runs": [
+    {
+      "hz": 30,
+      "identicalPhysicsFrames": 210,
+      "framesWithContact": 89,
+      "peakLoad": 0.7067645134222891,
+      "maxPaddleChange": 0.21391472220420837,
+      "retainedAfterRelease": true
+    },
+    {
+      "hz": 60,
+      "identicalPhysicsFrames": 420,
+      "framesWithContact": 178,
+      "peakLoad": 0.7067645134222891,
+      "maxPaddleChange": 0.21423879265785217,
+      "retainedAfterRelease": true
+    },
+    {
+      "hz": 120,
+      "identicalPhysicsFrames": 840,
+      "framesWithContact": 355,
+      "peakLoad": 0.7067645134222891,
+      "maxPaddleChange": 0.21441952884197235,
+      "retainedAfterRelease": true
+    }
+  ]
+}

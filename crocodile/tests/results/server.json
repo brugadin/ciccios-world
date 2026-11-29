@@ -1,0 +1,7 @@
+{
+  "sha256": "9b6ef055c5b45419f028b4f712e7d2528cc9a7732b49cf8a4c30bafe393d1a10",
+  "address": "127.0.0.1",
+  "browserURL": "http://localhost:<bound port>/",
+  "httpResponse": 200,
+  "method": "bound loopback server, in-process HTTP request; TCP client restricted by WSAEACCES"
+}

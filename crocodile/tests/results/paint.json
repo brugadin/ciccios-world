@@ -1,0 +1,99 @@
+{
+  "steps": [
+    "art/prepare.py",
+    "art/game_art.py"
+  ],
+  "files": {
+    "bank.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "cast.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "fauna.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "floor.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "frame.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "game-layout.json": {
+      "sameBytes": true,
+      "samePixels": null
+    },
+    "icons/coral.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "icons/crab.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "icons/croc.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "icons/dragonfly.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "icons/froglet.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "icons/leaper.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "icons/minnowPaint.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "icons/portrait.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "icons/schoolBlue.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "icons/shrimp.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "icons/sunfin.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "icons/tadpole.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "layout.json": {
+      "sameBytes": true,
+      "samePixels": null
+    },
+    "shore.png": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "wake.webp": {
+      "sameBytes": true,
+      "samePixels": true
+    },
+    "water-field.png": {
+      "sameBytes": true,
+      "samePixels": true
+    }
+  },
+  "additionalIntermediates": [
+    "hero.webp"
+  ]
+}

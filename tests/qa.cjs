@@ -1,7 +1,7 @@
 const {chromium}=require('playwright-core');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
-const file=pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href;
+const file=pathToFileURL(path.resolve(__dirname,'../dist/dino/index.html')).href;
 fs.mkdirSync('work',{recursive:true});
 function instrumentation(){
   let g;const qa=window.qa={frames:[],count:false,start:performance.now(),counts:{textures:0,buffers:0,vao:0}};

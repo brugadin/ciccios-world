@@ -1,0 +1,101 @@
+{
+  "scenario": "family",
+  "sha256": "a6b2ff2b18246edba29a1d07975ec5af1b9f7e1e7d4531a50b09b0b5ac1de27f",
+  "checks": [
+    {
+      "label": "Restored an earned King save from the normal simulation",
+      "passed": true
+    },
+    {
+      "label": "A real menu click produced a nonzero Web Audio waveform",
+      "passed": true
+    },
+    {
+      "label": "Four localized settings panels rendered",
+      "passed": true
+    },
+    {
+      "label": "All four languages retained the brand in the menu and localized the browser tab",
+      "passed": true
+    },
+    {
+      "label": "Family audio, hint, language, vibration and effects settings persisted",
+      "passed": true
+    },
+    {
+      "label": "All nine discovered animals have loaded portraits and checkmarks",
+      "passed": true
+    },
+    {
+      "label": "No offline requests or console errors",
+      "passed": true
+    }
+  ],
+  "records": {
+    "audio": {
+      "peak": 0.04157666489481926,
+      "above": 11,
+      "state": "running"
+    },
+    "languages": [
+      [
+        "en",
+        "Settings"
+      ],
+      [
+        "es",
+        "Ajustes"
+      ],
+      [
+        "nl",
+        "Instellingen"
+      ],
+      [
+        "pl",
+        "Ustawienia"
+      ],
+      [
+        "en",
+        "Settings"
+      ]
+    ],
+    "photo": {
+      "state": "hunt",
+      "stage": 3,
+      "profile": "Soft light",
+      "pose": {
+        "x": 4.729482056562034,
+        "z": 0.8168798249566798,
+        "yaw": 0.026904232675520973,
+        "length": 3.843,
+        "radius": 0.4524660000000001,
+        "mass": 7.6,
+        "half": 1.469034,
+        "invMass": 0.13157894736842105,
+        "invI": 0.10129541042440185,
+        "vx": 0.004735364871238558,
+        "vz": -0.22947019272309274,
+        "omega": 0.11983048883308996,
+        "phase": 9.610134479897487,
+        "swim": 0.49694263055502125,
+        "brace": 0.3645184830698422,
+        "turn": 0.035716326469090835,
+        "stroke": 0,
+        "contact": {
+          "kind": "croc-bank",
+          "x": 6.650554655364671,
+          "z": 0.8563883319407654,
+          "nx": 1,
+          "nz": 0,
+          "impulse": 0.09435000354187444
+        },
+        "current": {
+          "x": 0.9132959950952756,
+          "z": 0.11835235260611712
+        }
+      }
+    }
+  },
+  "errors": [],
+  "requests": []
+}

@@ -1,0 +1,53 @@
+{
+  "build": "853dc2e34ac41d317c08489ab6424190eeadc427004ef248e02857b1a4ebc625",
+  "method": "Real frame cadence, standard-layout virtual controller, continuous pursuit plus RT",
+  "checks": [
+    {
+      "name": "Measured populated rendering for requested interval",
+      "passed": true
+    },
+    {
+      "name": "Steering, boosts and automatic captures were active",
+      "passed": true
+    },
+    {
+      "name": "Populated game stayed responsive and continued free swimming after coronation",
+      "passed": false
+    }
+  ],
+  "intervals": {
+    "seconds": 600.081,
+    "frames": 35972,
+    "fps": 59.94524072583534,
+    "mean": 16.681891471144223,
+    "p95": 16.899999999965075,
+    "p99": 17,
+    "medianGpu": 5.400781
+  },
+  "end": {
+    "t": 601.8844666662837,
+    "stage": 2,
+    "mode": "play",
+    "xp": 217,
+    "eaten": 50,
+    "crowned": false,
+    "contacts": {
+      "logPushes": 4,
+      "rockHits": 21,
+      "bankHits": 35,
+      "heavyPushes": 0
+    },
+    "profile": "Balanced",
+    "width": 1280,
+    "height": 720,
+    "gpu": 6.024427,
+    "triangles": 79802,
+    "draws": 34,
+    "animals": 21,
+    "tex": 30.12985610961914,
+    "physicsMs": 0.12222222271892759,
+    "assist": 0.8799999999999852,
+    "heap": 10000000
+  },
+  "releaseRegression": "mechanics.json, backBank"
+}
