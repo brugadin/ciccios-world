@@ -4,6 +4,8 @@ Build both games with `python build.py` from the repository root. The front door
 
 The Dino studio is the visual reference for menus. The chooser in `shared/` shares its colours and icons with both games. It embeds the two WebP covers and loads a game only after selection. Worlds returns to the chooser online and in the complete offline build. The two named offline downloads also work as a pair using the compact Worlds dialog. Preserve the separate save keys and both canonical subpaths. Run `node tests/pages.cjs` after navigation changes to check saved progress, touch, keyboard, simulated gamepad, browser history and offline links.
 
+The [root README](README.md) is the player guide for both worlds. When a change affects controls, progression, offline play or saves, update the affected world’s section. The [lagoon guide](crocodile/README.md) carries the detailed controller mappings and family settings.
+
 - For painting, construction, interaction or saves, read [.agents/skills/dino-gameplay/SKILL.md](.agents/skills/dino-gameplay/SKILL.md).
 - For rendering, animation, memory or hardware testing, read [.agents/skills/dino-performance/SKILL.md](.agents/skills/dino-performance/SKILL.md).
 - For the lagoon, use its [project notes](crocodile/AGENTS.md), [gameplay guide](.agents/skills/crocodile-gameplay/SKILL.md) and [release guide](.agents/skills/crocodile-release/SKILL.md).

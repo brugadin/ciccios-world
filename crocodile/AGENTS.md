@@ -4,6 +4,8 @@ Ciccio's Crocodile is the game's public name in every language. Sunfall Lagoon i
 
 ## Work from source
 
+The [root crocodile section](../README.md#ciccios-crocodile-) introduces Sunfall Lagoon alongside Dino World. Keep its player-facing details aligned with the [full lagoon guide](README.md) when controls, growth, offline play or saves change.
+
 - Edit `src/`, `assets/` and `art/`. Run `python build.py` to generate a portable `dist/index.html`. Keep the build independent of a network connection.
 - Launch via `python play-local.py`, or open the built file directly for an offline check. `#lab` reveals read-only diagnostics.
 - Use the [gameplay guide](../.agents/skills/crocodile-gameplay/SKILL.md) for swimming, interaction, input and persistence. Use the [release guide](../.agents/skills/crocodile-release/SKILL.md) for artwork, frame costs, browser verification and GitHub Pages. Build and test both destinations from the parent directory after changing the shared menu.

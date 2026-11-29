@@ -7,6 +7,8 @@ description: Use for Ciccio's Crocodile changes involving the painted lagoon, re
 
 Run the lagoon-only checks below from `crocodile/`. Run the combined build and Pages checks from the repository root.
 
+If public routes or offline downloads change, check the play and download links in the [root README](../../../README.md) against the built output.
+
 1. Keep the character, waterline, log contacts and wake aligned in the fixed camera. Test the portrait crop as well as landscape. Repaint from `art/` and regenerate affected prepared assets when art changes. The full build order is in the [README](../../../crocodile/README.md).
 2. Run `python build.py` and `node tests/adaptation.cjs`. For browser tests use Playwright with Chromium. Set `LIVING_CANVAS_PLAYWRIGHT` or `LIVING_CANVAS_BROWSER` if using a non-default installation. For example, run `node tests/input-and-render.cjs dist/index.html output desktop` and repeat with `portrait` or `fallback`.
 3. For a title or translation change, run `node tests/family.cjs dist/index.html output tests/results/earned-save.json`. Verify the canonical name in the title screen and browser tab, the language-specific subtitle, and the restored save. Capture screenshots from the renderer.

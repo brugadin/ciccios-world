@@ -80,7 +80,30 @@ Browser checks used simulated touch, including a 390 × 844 portrait viewport. T
 
 </details>
 
-## Working on the game
+## Ciccio’s Crocodile 🐊
+
+Swim through **Sunfall Lagoon** as a baby crocodile. Chase minnows, nudge floating logs and grow big enough to move a grounded branch. Follow the golden sunfin’s glints and its playful leap to earn the lagoon crown.
+
+### Play in your browser
+
+Choose **Play** to start or **Continue** to return to your saved adventure. Swim by tapping or clicking the water, dragging the touch stick, using the arrow keys or WASD, or moving the left stick on a standard-layout controller. The crocodile bites automatically when food is in reach. Press Space, Shift or the right trigger for a strong stroke.
+
+For offline play, save **Ciccios-Crocodile.html** from the table above and open it in your browser. The file includes the lagoon’s artwork and audio. Reopen it at the same location in the same browser profile to continue your offline save. The hosted game keeps its own save.
+
+### Grow and explore 🌿
+
+Follow the food picture at the top of the screen. Golden ripples mark a nearby snack, and the four medallions along the bottom show how far you’ve grown. Pause and open **How to play** to see the animals you’ve discovered.
+
+| Stage | Try this |
+| --- | --- |
+| Baby | Chase minnows, tadpoles and dragonflies. |
+| Young | Use your longer reach to catch striped fish, frogs and shrimp. |
+| Mighty | Look for crabs and coral fish, then try shifting the grounded branch. |
+| Lagoon King | Follow the golden sunfin through its leap to earn the crown, then keep exploring. |
+
+Growth, discoveries and settings save automatically in your browser. Settings include music and effects volume, prey hints, reduced celebration effects, controller vibration and optional spoken clues. The game starts in the first supported language in your browser preferences. Choose English, Spanish, Dutch or Polish in Settings.
+
+## Working on the games
 
 Edit Dino World in `game/`, the lagoon in `crocodile/` and their common menu in `shared/`. From the repository root, run `python build.py` and open `dist/index.html`. Pull requests test the two games and travel between them. Successful pushes to `main` publish the site to GitHub Pages.
 
