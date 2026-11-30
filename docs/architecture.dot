@@ -1,0 +1,21 @@
+digraph Worlds {
+  graph [rankdir=TB, bgcolor="#FAF8EF", pad=.28, nodesep=.30, ranksep=.37, splines=polyline, ordering=out]
+  node [shape=box, style="rounded,filled", color="#B9C8B9", fillcolor="#FFFFFF", penwidth=1.5, fontname="DejaVu Sans", fontcolor="#244C43", fontsize=15, margin=".20,.13"]
+  edge [color="#617D74", penwidth=1.6, arrowsize=.7]
+  home [label="World chooser\n/", fillcolor="#FFE5A4"]
+  dino [label="Dino World\n/dino/", fillcolor="#E8EDCA"]
+  croc [label="Sunfall Lagoon\n/crocodile/", fillcolor="#CDEBDC"]
+  edits [label="Paint, build, explore, race"]
+  swim [label="Swim, catch prey, grow"]
+  gpu [label="Voxel renderer\nWebGL 2"]
+  lagoon [label="Lagoon renderer\nWebGL 2 or Canvas 2D"]
+  saves [label="Browser storage\nSeparate saves per game", fillcolor="#DFEAF0"]
+  home -> {dino croc} [dir=both]
+  dino -> edits
+  croc -> swim
+  edits -> gpu
+  edits -> saves [dir=both]
+  swim -> saves [dir=both]
+  swim -> lagoon
+  {rank=same; gpu; saves; lagoon}
+}
