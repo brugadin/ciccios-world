@@ -11,6 +11,32 @@ Choose **Worlds** beside the Dino studio’s wordmark or on the lagoon’s title
 
 To switch worlds offline, download both HTML files into the same folder and keep their filenames. The previous named Dino download still opens the studio. The [lagoon guide](crocodile/README.md) covers swimming, growth, controller support and saves.
 
+## How the worlds work
+
+GitHub Pages serves three self-contained pages. The home screen loads its two picture cards first. Choosing a card opens a new page and starts that game’s simulation and renderer on the player’s device.
+
+```mermaid
+flowchart TD
+    H["World chooser /"] <-->|Choose or return| D["Dino World /dino/"]
+    H <-->|Choose or return| C["Sunfall Lagoon /crocodile/"]
+    D --> DL["Painting, building, exploration and racing"]
+    C --> CL["Swimming, wildlife and growth"]
+    DL --> DR["WebGL 2 voxel renderer"]
+    CL --> CR["WebGL 2 or Canvas 2D renderer"]
+    DL <-->|Save and restore| S["Browser localStorage"]
+    CL <-->|Save and restore| S
+```
+
+| Inside each game | Dino World | Sunfall Lagoon |
+| --- | --- | --- |
+| Input | Touch, mouse and keyboard control the active tool. A tap can paint a dinosaur, place a block or send a friend walking. | Touch, mouse, keyboard and standard gamepads feed the same swimming controls. |
+| Game rules | Building and racing share course data. Moving a flag changes the route the racers follow. | Swimming and collisions advance in fixed steps at 120 ticks per simulated second. Catching prey earns growth and unlocks discoveries. |
+| Rendering | WebGL 2 draws the voxel landscape in nearby chunks and batches repeated shapes. Adaptive resolution adjusts the drawing cost. | WebGL 2 combines painted scenery, animated water and a posed crocodile. A Canvas 2D fallback can display the same adventure if WebGL initialization fails. |
+
+**Where progress lives.** Each game restores its own JSON data from the browser’s local storage. Dino uses `ciccio.dino.world.v1` for painted friends, construction, courses and settings. The lagoon keeps catches, growth and discoveries in `crocodile-world.adventure.v1`, with preferences in `crocodile-world.options.v1`. Switching worlds preserves both saves. Another device or browser profile has its own progress.
+
+**From source to play.** On a push to `main`, GitHub Actions runs the Python build, tests the games and world switching, publishes the HTML to Pages and verifies the deployed files. During play, the browser handles input, simulation, drawing, audio and saves. [Shared chooser](shared/) · [Dino engine and gameplay](game/) · [Lagoon engine and gameplay](crocodile/src/) · [Build](build.py) · [Deployment workflow](.github/workflows/pages.yml)
+
 ## Ciccio’s Dino World 🦖
 
 Paint a dinosaur or a little winged dragon, tap the heart and go exploring together. Ciccio’s original tropical island is home. Footbridges and a hot-air balloon lead to more islands in every direction. Tap to hear the dinosaur greet Ciccio in the game’s language.
