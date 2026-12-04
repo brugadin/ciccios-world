@@ -75,6 +75,38 @@ assert.ok(evidence.heavy.slice(2).every(test=>test.distance>.15&&!test.lodged));
   evidence.backBank=exits;
 }
 {
+  // An adult can follow the old bank into the far cove, stop there, and
+  // resume the return trip through the normal version-one save reader.
+  const saved=require('./results/earned-save.json');
+  const memory=new Map([['crocodile-world.adventure.v1',JSON.stringify(saved)]]);
+  const storage=new e.LagoonSave(()=>({getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)}));
+  const old=storage.progress();
+  assert.deepEqual([old.croc.x,old.croc.z],[saved.croc.x,saved.croc.z]);
+  const w=new e.LagoonPhysics(),g=new e.LagoonAdventure(w,old);
+  const steerTo=(world,game,x,z)=>{
+    for(let i=0;i<120*20;i++){
+      const dx=x-world.croc.x,dz=z-world.croc.z,distance=Math.hypot(dx,dz);
+      if(distance<.35)return;
+      world.advance(1/120,game.swimInput({dx:dx/distance,dz:dz/distance}),
+        (sim,ix,iz,dt)=>game.tick(sim,ix,iz,dt));
+    }
+    assert.fail('Crocodile could not steer to ('+x+', '+z+')');
+  };
+  steerTo(w,g,1,-1.45);
+  steerTo(w,g,4.95,-3.4);
+  steerTo(w,g,19,-2.8);
+  const restoredX=w.croc.x,restoredZ=w.croc.z;
+  assert.ok(g.shoreAnimals.some(f=>f.x>18)&&g.population.some(f=>f.kind==='sandcrab'&&f.x>18));
+  storage.save(g,w);
+  const resumed=new e.LagoonPhysics(),continued=new e.LagoonAdventure(resumed,storage.progress());
+  assert.deepEqual([resumed.croc.x,resumed.croc.z],[restoredX,restoredZ]);
+  assert.equal(continued.crowned,true);
+  steerTo(resumed,continued,18.6,4.35);
+  steerTo(resumed,continued,18.5,-2.8);
+  steerTo(resumed,continued,5.3,-3);
+  evidence.farBeach={savedX:restoredX,savedZ:restoredZ,returnedX:resumed.croc.x};
+}
+{
   const {w,g,step}=fixture(52);clearPool(g);const f=g.population.find(f=>f.kind==='crab');
   Object.assign(f,{until:0,x:w.croc.x+w.croc.length*.425,z:w.croc.z,hx:w.croc.x+1.1,hz:w.croc.z,state:'guard'});
   const xp=g.xp;let lowest=1,stunned=false;

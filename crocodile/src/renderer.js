@@ -65,6 +65,7 @@ class LagoonGL{
   use(p){
     const gl=this.gl,u=p.u;gl.useProgram(p.program);
     if(u.uTime!=null)gl.uniform1f(u.uTime,this.t);
+    if(u.uCameraX!=null)gl.uniform1f(u.uCameraX,this.cameraX);
     if(u.uExtent!=null)gl.uniform2f(u.uExtent,...this.extent);
     if(u.uFinish!=null)gl.uniform1i(u.uFinish,this.profile.finish);
     if(u.uBankRange!=null)gl.uniform3f(u.uBankRange,FILM.bankTop,FILM.bankHeight,0);
@@ -73,6 +74,8 @@ class LagoonGL{
   add(tris,objects=0){this.stats.calls++;this.stats.triangles+=tris;this.stats.objects+=objects;}
   mesh(m,objects){const gl=this.gl;gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0);this.add(m.count/3,objects);}
   screen(p,x,y,w,h,objects){
+    const left=this.cameraX/16;
+    if(x+w<=left||x>=left+1)return;
     const gl=this.gl,u=this.use(p);gl.uniform4f(u.uRect,x,y,w,h);
     gl.bindVertexArray(this.quad);gl.drawArrays(gl.TRIANGLES,0,6);this.add(2,objects);
   }
@@ -80,7 +83,7 @@ class LagoonGL{
     const gl=this.gl,u=this.use(this.pass.form);
     gl.uniform1i(u.uShadow,Number(shadow));gl.uniform1i(u.uKind,1);gl.uniform1i(u.uImage,this.samplers.cast);
     for(const s of poses.stones){
-      if(Math.abs(s.pos[0])-s.worldW*.53>this.extent[0]*.5)continue;
+      if(Math.abs(s.pos[0]-this.cameraX)-s.worldW*.53>this.extent[0]*.5)continue;
       gl.uniform3fv(u.uRoot,s.pos);gl.uniform4f(u.uShape,s.worldW,s.worldH,s.flip,.976);
       const key=s.key&&ART_LAYOUT.rects[s.key]?s.key:'stone';
       gl.uniform1i(u.uKind,key==='outcrop'?2:1);
@@ -90,7 +93,7 @@ class LagoonGL{
   sprites(items,reflect=false,texture=this.samplers.cast){
     const gl=this.gl;let n=0;
     for(const s of items){
-      if(Math.abs(s.pos[0])-s.w*.65>this.extent[0]/2)continue;
+      if(Math.abs(s.pos[0]-this.cameraX)-s.w*.65>this.extent[0]/2)continue;
       const k=n++*20,c=s.tint;
       this.cardData.set([...s.pos,1,s.w,s.h,s.angle,s.flip,
         c[0]*(reflect?.32:1),c[1]*(reflect?.64:1),c[2]*(reflect?.68:1),s.alpha*(reflect?.37:1),
@@ -107,7 +110,8 @@ class LagoonGL{
     gl.bindBuffer(gl.ARRAY_BUFFER,this.inkBuffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,ink.data,0,ink.count*7);
     gl.drawArrays(gl.TRIANGLES,0,ink.count);this.add(ink.count/3,ink.objects);
   }
-  render(t,profile,pose){
+  render(t,profile,pose,cameraX=0){
+    this.cameraX=cameraX;
     const gl=this.gl,p=this.pass;this.t=t;this.profile=profile;this.stats={calls:0,triangles:0,objects:0};
     pose.detail=profile.finish;
     const poses=characters(this.scene,t,this.extent,pose);

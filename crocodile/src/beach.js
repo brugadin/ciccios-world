@@ -1,8 +1,10 @@
-// The beach is a small, cached painting on the same camera plane as the
-// lagoon. Both backends use these pixels and physics uses the same waterline.
-const BEACH_RECT=[.61,.17,.39,.28];
-function paintBeach(art){
-  const [left,top,width,height]=BEACH_RECT;
+// A single world-space texture is shared by WebGL and Canvas. The eastern
+// painting reaches just past the last camera position to cover its filter edge.
+const BEACH_RECT=[.61,0,1.42,.759];
+const LAGOON_BEACH_RECT=[.61,.17,.39,.28];
+
+function paintLagoonBeach(art){
+  const [left,top,width,height]=LAGOON_BEACH_RECT;
   const canvas=document.createElement('canvas');
   canvas.width=568;canvas.height=230;
   const c=canvas.getContext('2d',{willReadFrequently:true}),w=canvas.width,h=canvas.height;
@@ -96,5 +98,72 @@ function paintBeach(art){
       c.fill();
     }
   }
+  return canvas;
+}
+
+function paintBeach(art){
+  const [left,top,width,height]=BEACH_RECT;
+  const canvas=document.createElement('canvas');
+  canvas.width=1792;canvas.height=540;
+  const ctx=canvas.getContext('2d');
+  const px=u=>(u-left)*canvas.width/width;
+  const py=v=>(v-top)*canvas.height/height;
+
+  // Keep the waterfall bank intact. The original sand runs under the new
+  // clearing for a metre, where a feathered join conceals the painting edges.
+  const [u,v,w,h]=LAGOON_BEACH_RECT;
+  ctx.drawImage(paintLagoonBeach(art),px(u),py(v),w*canvas.width/width,h*canvas.height/height);
+  const firstX=6.7,join=px(.5+firstX/16);
+  const east=document.createElement('canvas');
+  east.width=Math.ceil(canvas.width-join);east.height=canvas.height;
+  const g=east.getContext('2d',{willReadFrequently:true});
+  const plate=art.eastGlade,sourceHorizon=Math.floor(plate.height*.38);
+  const horizon=Math.round(py(.5+shoreBack(12)*FILM.sine/9));
+  // The foot of the painted arch stands just beyond the walkable back edge.
+  g.drawImage(plate,0,0,plate.width,sourceHorizon,0,0,east.width,horizon);
+  g.drawImage(plate,0,sourceHorizon,plate.width,plate.height-sourceHorizon,
+    0,horizon,east.width,east.height-horizon);
+
+  const pixels=g.getImageData(0,0,east.width,east.height),rgba=pixels.data;
+  const metresPerRow=height*9/(FILM.sine*east.height);
+  const shoreline=new Float32Array(east.width);
+  const wetSand=[168,151,110],shallow=[155,209,176];
+  for(let col=0;col<east.width;col++){
+    const x=firstX+col*16*width/canvas.width;
+    const edge=py(.5+shoreEdge(x)*FILM.sine/9);
+    shoreline[col]=edge;
+    const joinAlpha=smooth(firstX,7.98,x);
+    for(let row=0;row<east.height;row++){
+      const n=(row*east.width+col)*4;
+      const dist=(edge-row)*metresPerRow;
+      if(dist<-.29){rgba[n+3]=0;continue;}
+      // Sand darkens under the last wash of water and dissolves into the
+      // moving lagoon. The exact same edge drives footfalls and swimming.
+      if(dist<.54){
+        const moisture=1-smooth(-.04,.54,dist);
+        const outer=1-smooth(-.20,.005,dist);
+        const grain=(rgba[n+1]-174)*.18;
+        for(let k=0;k<3;k++){
+          const damp=mix(rgba[n+k],wetSand[k]+grain,moisture);
+          rgba[n+k]=mix(damp,shallow[k],outer);
+        }
+      }
+      rgba[n+3]=Math.round(255*joinAlpha*smooth(-.29,-.035,dist));
+    }
+  }
+  g.putImageData(pixels,0,0);
+  g.lineCap='round';
+  const rng=randSource(43701);
+  for(let x=0;x<east.width;){
+    const length=3+Math.floor(rng()*25),waterSide=(.03+.09*rng())/metresPerRow;
+    g.globalAlpha=(.42+.4*rng())*smooth(firstX,7.98,firstX+x*16*width/canvas.width);
+    g.strokeStyle='#e7f1cf';g.lineWidth=.65+rng()*1.20;g.beginPath();
+    for(let i=0;i<length&&x+i<east.width;i++){
+      const y=shoreline[x+i]+waterSide+.4*Math.sin(i*.32);
+      if(i)g.lineTo(x+i,y);else g.moveTo(x,y);
+    }
+    g.stroke();x+=length+2+Math.floor(rng()*14);
+  }
+  ctx.drawImage(east,join,0);
   return canvas;
 }

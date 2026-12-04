@@ -7,7 +7,7 @@ Paint a T-rex and take it racing. Or slip into Sunfall Lagoon as a baby crocodil
 | Ciccio’s Dino World | Ciccio’s Crocodile |
 | --- | --- |
 | ![A dinosaur on a wooden dock beside the ducklings in Dino World](docs/duckling-lagoon.jpg) | ![A baby crocodile on the sandy shore with crabs, a tortoise and a capybara above the floating logs](crocodile/docs/sunfall-shore.jpg) |
-| Paint a dinosaur, tap the heart to bring it to life, then explore the islands together. Build a track and race in the colours you painted. | Chase minnows through the lagoon or walk up the sandy shore to find crabs, birds and a capybara. Push floating logs as a hatchling, free the heavy branch when you grow Mighty and follow the golden sunfin to earn a crown. |
+| Paint a dinosaur, tap the heart to bring it to life, then explore the islands together. Build a track and race in the colours you painted. | Chase minnows through the lagoon or follow the sandy coast east. The camera travels with you as you walk past crabs, birds and capybaras. Push floating logs as a hatchling, free the heavy branch when you grow Mighty and follow the golden sunfin to earn a crown. |
 | [Play Dino World](https://ciccios-world.brugadin.com/dino/) · [Dino play guide](docs/dino-world.md) | [Play Ciccio’s Crocodile](https://ciccios-world.brugadin.com/crocodile/) · [Lagoon play guide](crocodile/README.md) |
 
 ## Playing and switching worlds

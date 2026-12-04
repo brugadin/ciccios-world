@@ -36,12 +36,12 @@ class LagoonInput{
     const up=e=>{if(e.pointerId===this.touchId){this.touchId=null;this.touchVector=[0,0];this.knob.style.transform='';}};
     for(const ev of ['pointerup','pointercancel','lostpointercapture'])this.pad.addEventListener(ev,up);
     this.film.addEventListener('pointerdown',e=>{
-      if(api.mode()!=='play'||this.touchId!==null||e.button!==0)return;
-      this.tapId=e.pointerId;this.film.setPointerCapture(e.pointerId);this.point(e);e.preventDefault();
+      if(api.mode()!=='play'||this.touchId!==null||this.tapId!==null||e.button!==0)return;
+      this.tapId=e.pointerId;this.film.setPointerCapture(e.pointerId);this.aim(e);e.preventDefault();
     });
-    this.film.addEventListener('pointermove',e=>{if(e.pointerId===this.tapId)this.point(e);});
-    this.film.addEventListener('pointerup',()=>{this.tapId=null;});
-    this.film.addEventListener('pointercancel',()=>{this.tapId=null;this.target=null;});
+    this.film.addEventListener('pointermove',e=>{if(e.pointerId===this.tapId)this.aim(e);});
+    this.film.addEventListener('pointerup',e=>{if(e.pointerId===this.tapId){this.aim(e);this.tapId=null;}});
+    this.film.addEventListener('pointercancel',e=>{if(e.pointerId===this.tapId){this.tapId=null;this.target=null;}});
     window.addEventListener('gamepaddisconnected',e=>this.disconnect(e.gamepad.index));
     window.addEventListener('blur',()=>{this.clear();api.interrupt();});
     document.addEventListener('visibilitychange',()=>{if(document.hidden){this.clear();api.interrupt();}});
@@ -51,12 +51,15 @@ class LagoonInput{
     if(device===this.device)return;
     this.clear();this.device=device;this.present();this.api.deviceChanged?.();
   }
-  point(e){
+  aim(e){
+    this.pointerX=e.clientX;this.pointerY=e.clientY;this.point();
+  }
+  point(){
     const r=this.film.getBoundingClientRect();
-    const [worldX,,worldZ]=surface((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+    const [localX,,worldZ]=surface((this.pointerX-r.left)/r.width,(this.pointerY-r.top)/r.height);
     const bounds=HABITAT.bounds, margin=.38;
-    const x=CW_LIMIT(worldX,bounds.left+margin,bounds.right-margin);
-    this.target={x,z:CW_LIMIT(worldZ,shoreBack(x)+margin,bounds.front-margin)};
+    const x=CW_LIMIT(localX+this.api.filmCenter(),bounds.left+margin,bounds.right-margin);
+    this.target={x,z:CW_LIMIT(worldZ,shoreBack(x)+margin,shoreFront(x)-margin)};
   }
   drag(e){const r=this.pad.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.36),z=(e.clientY-r.top-r.height/2)/(r.height*.36),len=Math.max(1,Math.hypot(x,z));
     this.touchVector=[x/len,z/len];this.knob.style.transform='translate('+this.touchVector[0]*r.width*.24+'px,'+this.touchVector[1]*r.height*.24+'px)';}
@@ -106,6 +109,9 @@ class LagoonInput{
   }
   read(body){
     let x=0,z=0;
+    // A held pointer steers toward the ground currently underneath it. A tap
+    // that has already ended keeps the world-space destination it selected.
+    if(this.tapId!==null&&this.touchId===null)this.point();
     if(this.device==='gamepad')[x,z]=this.padVector;
     else if(this.touchId!==null)[x,z]=this.touchVector;
     else if(this.target){x=this.target.x-body.x;z=this.target.z-body.z;const d=Math.hypot(x,z);

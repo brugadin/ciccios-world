@@ -128,9 +128,10 @@ class LagoonCanvas {
   resize(w,h,extent){this.canvas.width=w;this.canvas.height=h;this.extent=extent;}
   point(p){
     const uv=film(p);
-    return [(.5+(uv[0]-.5)*16/this.extent[0])*this.canvas.width,uv[1]*this.canvas.height];
+    return [(.5+(p[0]-this.cameraX)/this.extent[0])*this.canvas.width,uv[1]*this.canvas.height];
   }
   card(s){
+    if(Math.abs(s.pos[0]-this.cameraX)>this.extent[0]/2+s.w*.65)return;
     const ctx=this.ctx,im=s.shoreArt?this.art.shoreCast:this.art.cast,rect=s.rect||ART_LAYOUT.rects[s.key],[x,y]=this.point(s.pos);
     const w=s.w/this.extent[0]*this.canvas.width,h=s.h/9*this.canvas.height;
     const part=rect.map((v,i)=>v*(i%2?im.height:im.width));
@@ -187,11 +188,16 @@ class LagoonCanvas {
     }
     c.closePath();c.fillStyle=ground?'rgba(59,41,19,'+.36*a.ground+')':'rgba(5,74,68,.34)';c.fill();
   }
-  render(t,profile,pose){
+  render(t,profile,pose,cameraX=0){
+    this.cameraX=cameraX;
     const c=this.ctx,w=this.canvas.width,h=this.canvas.height,f=this.extent[0]/16;
     const habitat=characters(this.scene,t,this.extent,pose),a=pose.a;
-    const left=w*(.5-.5/f),sw=w/f;
+    const sw=w/f,left=w*.5-sw*(.5+cameraX/16);
     c.fillStyle='#087a80';c.fillRect(0,0,w,h);c.drawImage(this.art.floor,left,.16*h,sw,.90*h);
+    if(cameraX>0){
+      c.save();c.translate(left+2*sw,0);c.scale(-1,1);
+      c.drawImage(this.art.floor,0,.16*h,sw,.90*h);c.restore();
+    }
     const g=c.createLinearGradient(0,.20*h,0,.90*h);
     g.addColorStop(0,'rgba(0,100,108,.83)');g.addColorStop(.53,'rgba(0,160,155,.21)');g.addColorStop(1,'rgba(4,180,175,.22)');
     c.fillStyle=g;c.fillRect(0,.16*h,w,.85*h);
@@ -226,15 +232,15 @@ class LagoonCanvas {
     for(const s of habitat.landCast)if(s.pos[2]>=a.z)this.card(s);
     for(const s of habitat.surfaceCast)this.card(s);
     for(const s of habitat.air)this.card(s);
-    if((a.x<-2.35||a.x>3.15)&&a.z>1.45){
+    if((a.x<-2.35||(a.x>3.15&&a.x<9.5))&&a.z>1.45){
       if(!this.leaves){this.leaves=document.createElement('canvas');this.leaves.width=640;this.leaves.height=360;this.leafCtx=this.leaves.getContext('2d');}
       const g=this.leafCtx,[sx,sy,ex,ey]=foliageSegment(a);g.clearRect(0,0,640,360);g.drawImage(this.art.frame,0,0,640,360);
       g.globalCompositeOperation='destination-out';g.lineCap='round';
       for(const [width,alpha] of [[62,.18],[46,.27],[32,.48],[22,.72]]){
         g.lineWidth=width;g.strokeStyle='rgba(0,0,0,'+alpha+')';g.beginPath();g.moveTo(sx*640,sy*360);g.lineTo(ex*640,ey*360);g.stroke();
       }
-      g.globalCompositeOperation='source-over';c.drawImage(this.leaves,0,0,w,h);
-    }else c.drawImage(this.art.frame,-.001*w+Math.sin(t*.75)*.0009*w,0,w*1.002,h);
+      g.globalCompositeOperation='source-over';c.drawImage(this.leaves,left,0,sw,h);
+    }else c.drawImage(this.art.frame,left-.001*sw+Math.sin(t*.75)*.0009*sw,0,sw*1.002,h);
     return {calls:null,triangles:null,objects:habitat.stones.length+habitat.surfaceCast.length+habitat.air.length+habitat.underwater.length+habitat.landCast.length+10};
   }
 }

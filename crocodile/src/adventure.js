@@ -12,7 +12,8 @@ class LagoonAdventure {
     this.visitor={...this.population[0],id:this.population.length,visitor:true,until:Infinity};
     this.population.push(this.visitor);this.lastInvitation=-20;
     this.shoreAnimals=makeShoreAnimals();
-    for(const [x,z,phase] of [[4.13,-3.14,.8],[5.91,-2.33,2.4]]){
+    for(const [x,z,phase] of [[4.13,-3.14,.8],[5.91,-2.33,2.4],[9.78,.17,4.2],
+      [12.42,1.05,3.1],[16.22,-.76,1.6],[19.65,2.1,5.1]]){
       this.population.push({...this.population[0],id:this.population.length,kind:'sandcrab',x,z,hx:x,hz:z,phase,gait:0});
     }
     world.bounds={...HABITAT.bounds};world.solidScenery=world.rocks.concat(HABITAT.ledges);
@@ -53,7 +54,7 @@ class LagoonAdventure {
     let best=null;
     for(const lateral of [.28,-.28,.62,-.62,0]){
       const x=CW_LIMIT(a.x+co*(snout+.38)-si*lateral,w.bounds.left+.18,w.bounds.right-.18);
-      const z=CW_LIMIT(a.z+si*(snout+.38)+co*lateral,w.bounds.back+.18,w.bounds.front-.18);
+      const z=CW_LIMIT(a.z+si*(snout+.38)+co*lateral,w.bounds.back+.18,shoreFront(x)-.18);
       if(z<shoreEdge(x)+.22)continue;
       let dist=Math.min(...w.solidScenery.map(r=>Math.hypot(x-r.x,z-r.z)-r.radius));
       for(const log of [w.log,w.heavy]){

@@ -4,7 +4,7 @@
 
 ## From a log test to a game
 
-The new game runs directly on the Living Canvas 0.5 water-plane solver, sculpt, paint functions, lagoon paintings, shadow passes and frame director. The fixed camera makes it possible to match an illustrated eye, jaw and waterline across a full rotation. On portrait screens a narrow window follows the swimmer across the same camera image. Every pointer destination uses the actual film rectangle after that crop. The heavier branch is a second physical body. The original pushable log still fits between the two gate rocks.
+The game uses the Living Canvas 0.5 water-plane solver, sculpt, lagoon paintings, shadow passes and frame director. The camera keeps the same viewing angle and scale as it follows the crocodile along the eastern shore. The renderer projects wildlife and push signs from world coordinates. Pointer input applies the inverse mapping, including the narrower crop in portrait, so a tapped patch of sand stays the destination as the view moves. The heavier branch is a second physical body. The original pushable log still fits between the two gate rocks.
 
 The preserved 0.5 HTML in `baseline/` has SHA-256 `f13d543c48ec64546be280a0cea8206bfca0097d726591a0201093aad1631812`.
 
@@ -16,7 +16,7 @@ A long playthrough found that an almost-grown swimmer could wedge behind the far
 
 | Component | Source | Responsibility |
 | --- | --- | --- |
-| Lagoon and staging | `game-data.js`, `scene.js` | Fixed camera, shoreline, species roster, habitat locations and evolution curves |
+| Lagoon and staging | `game-data.js`, `scene.js`, `beach.js` | World bounds, camera projection, painted coast, habitat locations and evolution curves |
 | Unified input | `controls.js` | Keyboard, pointer, joystick and standard Gamepad API events produce water-plane axes and action pulses |
 | Physics | `physics.js` | Two log capsules, the swimmer capsule, fixed rock and ledge contacts, water drag, torque and current |
 | Animal AI and food chain | `adventure.js` | Wildlife locomotion, species eligibility, aiming, capture, interruption, growth, final encounter and assistance |

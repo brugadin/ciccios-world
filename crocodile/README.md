@@ -32,9 +32,11 @@ Use the same browser and address to continue a saved game. A download, localhost
 
 ## Exploring the shore
 
-Head for the sand to the right of the waterfall. Follow a sand crab up the beach and watch the crocodile plant its feet. Approach the sandpiper to see it flutter or visit the tortoise to see it tuck into its shell. The capybara ambles away when your snout gets close. Steer back into the lagoon and your paddling stroke returns.
+Head for the sand to the right of the waterfall, then keep walking right. The camera follows the coast to a golden stone arch and a palm grove. On a touchscreen, hold the stick to keep walking or tap a spot on the newly revealed sand. Walk left to find the waterfall again, or head down the beach and slip straight into the water.
 
-![The baby crocodile approaches a sand crab. Signs above the wood and rocks show what it can push.](docs/sunfall-shore.jpg)
+Sand crabs scuttle along the waterline. Approach a sandpiper to see it flutter or visit a tortoise to see it tuck into its shell. Out on the eastern beach, look for a capybara and its calf.
+
+![The crocodile on the eastern beach with sand crabs, sandpipers and a capybara family below the stone arch.](docs/eastern-beach.jpg)
 
 | Sign | What to try |
 | --- | --- |

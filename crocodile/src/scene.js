@@ -16,8 +16,11 @@ function bedDepth(x,z){
 }
 function grid(cols,rows,bed) {
   const vertices=[], indices=[];
+  // Two adjacent camera-widths share the same water. Preserve the old
+  // vertex spacing and include a small guard beyond the eastern shore.
+  cols*=2;
   for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
-    const [x,,z]=surface(-.025+1.05*i/cols,-.19+1.32*j/rows);
+    const [x,,z]=surface(-.025+2.06*i/cols,-.19+1.32*j/rows);
     vertices.push(x,bed?-Math.max(.16,bedDepth(x,z)):0,z);
     const k=j*(cols+1)+i;
     if(i&&j)indices.push(k-cols-2,k-1,k,k-cols-2,k,k-cols-1);
@@ -44,7 +47,12 @@ function makeScene(){
     {key:'pad',u:.521,v:.287,w:.081,h:.032},
     {key:'pad',u:.072,v:.380,w:.088,h:.040},
     {key:'pad',u:.970,v:.455,w:.095,h:.040},
-    {key:'frog',u:.856,v:.448,w:.097,h:.094}
+    {key:'frog',u:.856,v:.448,w:.097,h:.094},
+    {key:'pad',u:1.174,v:.731,w:.083,h:.040,flip:-1},
+    {key:'lotus',u:1.19,v:.724,w:.058,h:.048},
+    {key:'pad',u:1.42,v:.664,w:.090,h:.043},
+    {key:'lotus',u:1.446,v:.680,w:.066,h:.059,flip:-1},
+    {key:'pad',u:1.759,v:.771,w:.102,h:.049}
   ];
   const rng=randSource(230407);
   const school=[];

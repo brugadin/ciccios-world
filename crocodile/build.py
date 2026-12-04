@@ -14,7 +14,7 @@ SOURCES = ("game-data", "physics", "scene", "beach", "shaders", "foam", "perform
            "shore-wildlife", "adventure", "game-water", "save", "strings", "audio", "interface",
            "play-props", "renderer", "fallback", "controls", "prop-cues", "app")
 IMAGES = {"floor": "floor.webp", "bank": "bank.webp", "frame": "frame.webp",
-          "cast": "fauna.webp", "shoreCast": "shore-wildlife.webp",
+          "cast": "fauna.webp", "shoreCast": "shore-wildlife.webp", "eastGlade": "east-glade.webp",
           "field": "water-field.png", "shore": "shore.png", "wake": "wake.webp"}
 
 def build(target=None):

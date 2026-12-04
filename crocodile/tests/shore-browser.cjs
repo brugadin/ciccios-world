@@ -16,11 +16,41 @@ async function holdUntil(page, key, predicate) {
   finally { await page.keyboard.up(key); }
 }
 
-// Use the visible film and its fixed camera to tap the same spot a player sees.
+// Aim within the current view, including the narrower portrait crop.
 async function tapPoint(page, x, z) {
-  const film = await page.locator('#film').boundingBox();
-  await page.touchscreen.tap(film.x + (.5 + x / 16) * film.width,
-    film.y + (.5 + z * .55 / 9) * film.height);
+  const point = await page.evaluate(({x, z}) => {
+    const view = document.querySelector('#view').getBoundingClientRect();
+    const camera = livingCanvas.getMetrics().camera;
+    const u = (x - camera.left) / camera.width;
+    if (u <= 0 || u >= 1) throw Error('Tap destination is off screen: ' + x);
+    return {x: view.left + u * view.width, y: view.top + (.5 + z * .55 / 9) * view.height};
+  }, {x, z});
+  await page.touchscreen.tap(point.x, point.y);
+}
+
+async function crossBeach(page, touch, east) {
+  const reached = east ? () => livingCanvas.getPhysics().croc.x > 18.6 :
+    () => livingCanvas.getPhysics().croc.x < 6.35;
+  if (!touch) return holdUntil(page, east ? 'ArrowRight' : 'ArrowLeft', reached);
+  const stick = await page.locator('#joystick').boundingBox();
+  assert.ok(stick, 'touch joystick is visible');
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{
+      x: stick.x + stick.width * (east ? .86 : .14), y: stick.y + stick.height * .5
+    }]});
+    await wait(page, reached);
+  } finally {
+    await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+    await cdp.detach();
+  }
+}
+
+async function restOnLand(page) {
+  await wait(page, () => {
+    const a = livingCanvas.getAnimation();
+    return a.ground > .8 && a.walkEffort < .12;
+  });
 }
 
 async function checkProps(page, heavyCue) {
@@ -101,10 +131,7 @@ async function scenario(browser, touch) {
       const ys = samples.map(s => s.feet[foot * 3 + 1]);
       assert.ok(Math.max(...ys) - Math.min(...ys) > .003, 'leg ' + foot + ' rises and falls on land');
     }
-    await wait(page, () => {
-      const a = livingCanvas.getAnimation();
-      return a.ground > .8 && a.walkEffort < .12;
-    });
+    await restOnLand(page);
     const after = await page.evaluate(() => livingCanvas.getGame().shoreAnimals);
     assert.ok(after.some((a, i) => Math.hypot(a.x - initial.shoreAnimals[i].x,
       a.z - initial.shoreAnimals[i].z) > .04), 'shore visitors move during play');
@@ -113,31 +140,71 @@ async function scenario(browser, touch) {
       await page.setViewportSize({width: 393, height: 852});
       await wait(page, () => {
         const view = document.querySelector('#view').getBoundingClientRect();
-        const film = document.querySelector('#film').getBoundingClientRect();
+        const camera = livingCanvas.getMetrics().camera;
         const a = livingCanvas.getAnimation();
-        const centre = film.left + film.width * (.5 + a.x / 16);
-        return a.ground > .8 && film.width > view.width && centre > view.left && centre < view.right;
+        return a.ground > .8 && view.height > view.width && camera.width < 10 &&
+          a.x > camera.left && a.x < camera.right;
       });
-      if (screenshots) await page.screenshot({path: path.join(screenshots, 'portrait-shore.png')});
-      await page.setViewportSize({width: 915, height: 412});
+    }
+    const near = await page.evaluate(() => livingCanvas.getMetrics().camera);
+    const journey = crossBeach(page, touch, true);
+    if (screenshots) {
+      await Promise.all([journey, wait(page, () => livingCanvas.getPhysics().croc.x > 10)
+        .then(() => page.screenshot({path: path.join(screenshots, name + '-cove.png')}))]);
+    } else await journey;
+    await restOnLand(page);
+    const far = await page.evaluate(() => ({
+      camera: livingCanvas.getMetrics().camera,
+      croc: livingCanvas.getPhysics().croc,
+      visitors: livingCanvas.getGame().shoreAnimals,
+    }));
+    assert.ok(far.camera.centerX > near.centerX + 7, 'the camera follows onto the eastern beach');
+    assert.ok(far.croc.x > far.camera.left + 1 && far.croc.x < far.camera.right - 1,
+      'the crocodile remains fully framed');
+    assert.ok(far.visitors.some(f => f.x > 12 && f.x > far.camera.left && f.x < far.camera.right),
+      'visitors inhabit the visible eastern shore');
+    const lagoonRockInView = await page.locator('#prop-cues [data-prop="rock-0"]').evaluate(el => {
+      const sign = el.getBoundingClientRect(), view = document.querySelector('#view').getBoundingClientRect();
+      return sign.width > 0 && sign.right > view.left && sign.left < view.right;
+    });
+    assert.equal(lagoonRockInView, false, 'the gate-rock sign stays behind in the lagoon');
+    if (screenshots) await page.screenshot({path: path.join(screenshots, name + '-east.png')});
+    if (touch) {
+      // Tap a distinct spot after panning. A hit test that still uses the
+      // original camera would turn the crocodile back toward the lagoon.
+      const target = {x: far.croc.x - 1.6, z: far.croc.z + 1.25};
+      await tapPoint(page, target.x, target.z);
+      await wait(page, ({x, z}) => {
+        const body = livingCanvas.getPhysics().croc;
+        return Math.hypot(body.x - x, body.z - z) < .48;
+      }, target);
+      await restOnLand(page);
     }
     const pause = page.locator('#pause');
     if (touch) await pause.tap(); else await pause.click();
     await wait(page, () => livingCanvas.getMetrics().mode === 'pause');
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('crocodile-world.adventure.v1')).croc);
+    assert.ok(saved.x > 15, 'paused adventure saves its eastern position');
     await page.reload();
     await wait(page, () => window.livingCanvas?.ready());
     if (touch) await start.tap(); else await start.click();
-    await wait(page, () => livingCanvas.getAnimation().ground > .8);
-    if (touch) await tapPoint(page, 5.7, .55);
+    await wait(page, ({x, z}) => {
+      const a = livingCanvas.getAnimation(), camera = livingCanvas.getMetrics().camera;
+      return a.ground > .8 && Math.hypot(a.x - x, a.z - z) < .25 && x > camera.left && x < camera.right;
+    }, saved);
+    await crossBeach(page, touch, false);
+    await restOnLand(page);
+    await wait(page, farX => livingCanvas.getMetrics().camera.centerX < farX - 6, far.camera.centerX);
+    if (touch) await tapPoint(page, 5.9, .65);
     else await page.keyboard.down('ArrowDown');
     try { await wait(page, () => livingCanvas.getAnimation().ground < .05); }
     finally { if (!touch) await page.keyboard.up('ArrowDown'); }
     assert.equal(await backend(), touch ? 'Canvas 2D' : 'WebGL 2');
     assert.deepEqual(errors, []);
-    console.log(name + ' crossed the shore, walked, rested, resumed on land and swam back.');
+    console.log(name + ' walked to the far beach, panned, resumed at its saved position and returned to the lagoon.');
   } catch (e) {
     const status = await page.evaluate(() => window.livingCanvas && ({
-      backend: livingCanvas.getMetrics().backend, body: livingCanvas.getPhysics().croc,
+      backend: livingCanvas.getMetrics().backend, camera: livingCanvas.getMetrics().camera, body: livingCanvas.getPhysics().croc,
       animation: livingCanvas.getAnimation(), samples: window.strides?.length,
     })).catch(() => null);
     console.error(name, status, errors);

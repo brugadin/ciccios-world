@@ -1,12 +1,14 @@
 const HEADER = '#version 300 es\nprecision highp float;\nprecision highp int;\n';
 const CAMERA = `
 uniform vec2 uExtent;
+uniform float uCameraX;
 uniform float uTime;
 const float S=.55,C=.83516465;
 vec4 project(vec3 p){
-  return vec4(2.*p.x/uExtent.x,2.*(p.y*C-p.z*S)/uExtent.y,-(p.z*C+p.y*S)/27.,1.);
+  return vec4(2.*(p.x-uCameraX)/uExtent.x,2.*(p.y*C-p.z*S)/uExtent.y,-(p.z*C+p.y*S)/27.,1.);
 }
 vec2 filmUV(vec3 p){return vec2(.5+p.x/16.,.5+(p.z*S-p.y*C)/9.);}
+float lagoonU(float x){return 1.-abs(1.-clamp(x,0.,2.));}
 float depthAt(vec2 xz){
   float v=.5+xz.y*S/9.;
   return max(.16,.26+.52*smoothstep(.05,.29,v)+.28*sin(.57*xz.x+.35*xz.y)+.13*cos(.81*xz.y-.28*xz.x));
@@ -20,8 +22,9 @@ vec3 submergedShadow(vec3 p){
 const SCREEN_VS=HEADER+`
 layout(location=0) in vec2 aUV;
 uniform vec4 uRect;
+uniform float uCameraX;
 out vec2 vUV;
-void main(){vUV=uRect.xy+aUV*uRect.zw;gl_Position=vec4(vUV.x*2.-1.,1.-vUV.y*2.,.995,1.);}
+void main(){vUV=uRect.xy+aUV*uRect.zw;gl_Position=vec4(vUV.x*2.-1.-uCameraX/8.,1.-vUV.y*2.,.995,1.);}
 `;
 const BED_VS=HEADER+CAMERA+`
 layout(location=0) in vec3 aXYZ;
@@ -41,7 +44,7 @@ void main(){
   vec2 uv=filmUV(vWorld), w=vWorld.xz;
   vec2 flow=texture(uField,w*vec2(.081,.113)+vec2(.010,-.008)*uTime).rg-.5;
   vec2 offset=vec2(.0027,.0036)*flow;
-  vec2 painted=vec2(uv.x,clamp((uv.y-.205)/.84,0.,1.));
+  vec2 painted=vec2(lagoonU(uv.x),clamp((uv.y-.205)/.84,0.,1.));
   vec3 col=texture(uFloor,clamp(painted+offset,0.,1.)).rgb;
   float warm=smoothstep(.08,.32,col.r-col.b*.75);
   col=mix(col,vec3(col.r*.57,col.g*.97,min(1.,col.b*.88+.25)),.62+.28*warm);
@@ -61,14 +64,14 @@ uniform vec3 uBankRange;
 in vec3 vWorld;out vec4 frag;
 void main(){
   vec2 uv=filmUV(vWorld), w=vWorld.xz;
-  float edge=texture(uShore,vec2(clamp(uv.x,0.,1.),.5)).r;
+  float edge=texture(uShore,vec2(lagoonU(uv.x),.5)).r;
   float level=uBankRange.x+uBankRange.y*edge;
   float d=max(0.,uv.y-level);
   vec4 flow=texture(uField,w*vec2(.10,.15)+vec2(.012,-.008)*uTime);
   vec4 brush=texture(uField,w*vec2(.134,.54)+vec2(-.018,.014)*uTime+(flow.rg-.5)*.14);
   float strips=brush.g;
   float chop=(flow.r-.5)*.018+(strips-.5)*(.0027+.0065*smoothstep(0.,.15,d));
-  vec2 mirror=vec2(uv.x+chop*1.7,edge-d*(3.4+strips*.72)-(brush.r-.5)*.17);
+  vec2 mirror=vec2(lagoonU(uv.x)+chop*1.7,edge-d*(3.4+strips*.72)-(brush.r-.5)*.17);
   vec4 ink=texture(uBank,clamp(mirror,vec2(.002),vec2(.998)));
   vec3 base=mix(vec3(.005,.382,.421),vec3(.020,.626,.583),smoothstep(.0,.50,d));
   vec3 reflection=mix(ink.rgb*vec3(.59,.83,.81),vec3(.020,.50,.53),.35);

@@ -51,11 +51,12 @@ class PropCues {
       if(this.anchors.every(p=>Math.abs(p[0]-u)>=this.signGap||Math.abs(p[1]-v)>=this.signGap*16/9))break;
     }
     this.anchors.push([u,v]);
-    const left=Number((100*u).toFixed(2))+'%',top=Number((100*v).toFixed(2))+'%';
+    const left=Number((100*(u-this.cameraX/16)).toFixed(2))+'%',top=Number((100*v).toFixed(2))+'%';
     if(node.style.left!==left)node.style.left=left;
     if(node.style.top!==top)node.style.top=top;
   }
-  draw(pose,stage,lang,filmWidth){
+  draw(pose,stage,lang,filmWidth,cameraX=0){
+    this.cameraX=cameraX;
     this.anchors.length=0;
     this.signGap=36/filmWidth;
     for(let i=0;i<pose.rocks.length;i++){

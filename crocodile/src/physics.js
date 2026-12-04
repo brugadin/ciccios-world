@@ -36,7 +36,10 @@ class LagoonPhysics {
     // cross-stream gradient gives the two log ends different water velocities.
     const enter=Math.max(0,Math.min(1,(x-.12)/2.8));
     const center=.675+.36*Math.sin((x-3.68)*.8);
-    const stream=(1-land)*enter*enter*(3-2*enter)*Math.exp(-.46*(z-center)**2);
+    // Past the gate the current spreads into the shallows; wood comes to
+    // rest near the lagoon unless the crocodile pushes it farther along.
+    const openWater=this.growth?1-beachEase((x-5.8)/2.2):1;
+    const stream=(1-land)*openWater*enter*enter*(3-2*enter)*Math.exp(-.46*(z-center)**2);
     return {x:.92*stream,z:stream*(.12*Math.cos((x-3.68)*.80)-.31*(z-center))};
   }
   advance(deltaSeconds,input={},afterStep) {
@@ -212,7 +215,8 @@ class LagoonPhysics {
         back=name==='croc'?shoreBack(x):Math.max(back,shoreEdge(x));
       }
       if(z-r<back)this.resolve(a,null,0,-1,x,z-r,back-z+r,name+'-bank');
-      if(z+r>bounds.front)this.resolve(a,null,0,1,x,z+r,z+r-bounds.front,name+'-bank');
+      const front=this.growth?shoreFront(x):bounds.front;
+      if(z+r>front)this.resolve(a,null,0,1,x,z+r,z+r-front,name+'-bank');
     }
   }
   gateSlice(){

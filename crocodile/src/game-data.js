@@ -26,7 +26,7 @@ const NURSERY = [
   ['coral',5.32,.70],['crab',-4.78,2.18],['sunfin',4.95,-.22]
 ];
 // The water around the far gate rock must leave space for an adult's turning circle.
-const HABITAT = {id:'sunfall',bounds:{left:-6.25,right:6.65,back:-3.25,front:4.95},
+const HABITAT = {id:'sunfall',bounds:{left:-6.25,right:21.5,back:-3.25,front:4.95},
   ledges:[{x:-2.58,z:-3.84,radius:1.32},{x:-5.75,z:4.8,radius:1.10},{x:5.87,z:5.15,radius:1.06}],
   assist:{min:.08,max:.88}};
 const CW_LIMIT=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
@@ -39,14 +39,23 @@ function beachEase(t){
 }
 function shoreEdge(x){
   const reach=beachEase((x-1.85)/3.18);
-  return -5.15+reach*(3.47+.14*Math.sin(x*2.35)+.10*Math.sin(x*4.1))
+  const original=-5.15+reach*(3.47+.14*Math.sin(x*2.35)+.10*Math.sin(x*4.1))
     -.48*beachEase((x-6.15)/1.8);
+  if(x<=6.65)return original;
+  // Two broad spits enclose a shallow cove. The blend keeps the entrance
+  // tangent to the lagoon shore that returning players already know.
+  const outer=2.57+.76*Math.cos((x-10.2)*.73)+.16*Math.sin((x-7)*1.6);
+  return CW_LERP(original,outer,beachEase((x-6.65)/4.2));
 }
 function shoreAmount(x,z){
   return x<=1.85?0:beachEase((shoreEdge(x)-z+.19)/.56);
 }
 function shoreBack(x){
-  return HABITAT.bounds.back-1.29*beachEase((x-2.0)/1.7);
+  return HABITAT.bounds.back-1.29*beachEase((x-2.0)/1.7)-.32*beachEase((x-6.65)/3.5);
+}
+function shoreFront(x){
+  // Leave enough open water below the sand for a full-grown body to turn.
+  return HABITAT.bounds.front+1.50*beachEase((x-6.65)/3.5);
 }
 function stageFor(xp){let i=0;while(i<3&&xp>=EVOLUTION[i+1].xp)i++;return i;}
 function buildFor(xp){

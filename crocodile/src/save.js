@@ -13,7 +13,9 @@ class LagoonSave {
     clean.discovered=Array.isArray(p.discovered)?Object.keys(FAUNA).filter(k=>p.discovered.includes(k)):[];
     for(const k of ['croc','log','heavy']){
       const b=p[k];
-      if(b&&Number.isFinite(b.x)&&Number.isFinite(b.z)&&Number.isFinite(b.yaw)&&Math.abs(b.x)<7&&Math.abs(b.z)<6)
+      const bounds=HABITAT.bounds;
+      if(b&&Number.isFinite(b.x)&&Number.isFinite(b.z)&&Number.isFinite(b.yaw)&&
+          b.x>=bounds.left&&b.x<=bounds.right&&b.z>=shoreBack(b.x)&&b.z<=shoreFront(b.x))
         clean[k]={x:b.x,z:b.z,yaw:b.yaw%(Math.PI*2)};
     }
     return clean;

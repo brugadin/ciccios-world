@@ -4,7 +4,12 @@ function makeShoreAnimals(){
   return [
     {kind:'sandpiper',size:.77,x:4.91,z:-2.33},
     {kind:'tortoise',size:1.04,x:4.24,z:-3.86},
-    {kind:'capybara',size:1.92,x:5.76,z:-3.56}
+    {kind:'capybara',size:1.92,x:5.76,z:-3.56},
+    {kind:'sandpiper',size:.74,x:9.55,z:-.85},
+    {kind:'tortoise',size:1.19,x:13.05,z:-.25},
+    {kind:'capybara',size:2.08,x:16.90,z:-2.70},
+    {kind:'capybara',size:1.08,x:18.55,z:-1.67},
+    {kind:'sandpiper',size:.81,x:19.67,z:1.22}
   ].map((f,i)=>({...f,hx:f.x,hz:f.z,vx:0,vz:0,fx:i%2?1:-1,phase:1.7*i,
     gait:0,flight:0,state:'wander'}));
 }
@@ -12,13 +17,14 @@ function makeShoreAnimals(){
 function stepBeachWalker(f,dt,tx,tz,speed){
   // Keep the entire footprint on the bank, even when a visitor shies away
   // from the player at the edge of its roaming patch.
-  tx=CW_LIMIT(tx,3.8,6.45);
+  const right=HABITAT.bounds.right-.5*(f.size||FAUNA.sandcrab.width);
+  tx=CW_LIMIT(tx,3.8,right);
   tz=CW_LIMIT(tz,shoreBack(tx)+.22,shoreEdge(tx)-.42);
   const dx=tx-f.x,dz=tz-f.z,d=Math.hypot(dx,dz);
   const factor=speed/Math.max(.18,d);
   const blend=1-Math.exp(-7*dt);
   f.vx+=(dx*factor-f.vx)*blend;f.vz+=(dz*factor-f.vz)*blend;
-  f.x=CW_LIMIT(f.x+f.vx*dt,3.8,6.45);
+  f.x=CW_LIMIT(f.x+f.vx*dt,3.8,right);
   f.z=CW_LIMIT(f.z+f.vz*dt,shoreBack(f.x)+.20,shoreEdge(f.x)-.36);
   if(Math.abs(f.vx)>.055)f.fx=Math.sign(f.vx);
   f.gait+=Math.hypot(f.vx,f.vz)*dt;
