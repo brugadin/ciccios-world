@@ -184,6 +184,7 @@ function makeCrocSculpt() {
     ell(add([1.454,.568,s*.102],mul(noseNormal,.004)),[across,along,noseNormal],[.028,.017,.014],color(0x494d1c),5,8,12);
     // Four bent paddle limbs, webbed palms and three individually tapered toes.
     for(const front of [false,true]){
+      joint=6+(front?0:2)+(s>0?0:1);
       const x=front?.455:-.37;
       const limb=sym(front?[
         [x+.018,.194,.165,.061,.076],[x+.043,.171,.248,.118,.106],

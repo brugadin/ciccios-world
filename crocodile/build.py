@@ -9,12 +9,13 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 from shared.world_menu import add_world_menu
 GAME_TITLE = "Ciccio's Crocodile"
-SOURCES = ("game-data", "physics", "scene", "shaders", "foam", "performance", "gl-support",
+SOURCES = ("game-data", "physics", "scene", "beach", "shaders", "foam", "performance", "gl-support",
            "sculpt", "skin-paint", "swimmer", "body-shape", "volume", "swimmer-water",
-           "adventure", "game-water", "save", "strings", "audio", "interface",
-           "play-props", "renderer", "fallback", "controls", "app")
+           "shore-wildlife", "adventure", "game-water", "save", "strings", "audio", "interface",
+           "play-props", "renderer", "fallback", "controls", "prop-cues", "app")
 IMAGES = {"floor": "floor.webp", "bank": "bank.webp", "frame": "frame.webp",
-          "cast": "fauna.webp", "field": "water-field.png", "shore": "shore.png", "wake": "wake.webp"}
+          "cast": "fauna.webp", "shoreCast": "shore-wildlife.webp",
+          "field": "water-field.png", "shore": "shore.png", "wake": "wake.webp"}
 
 def build(target=None):
     images = {}

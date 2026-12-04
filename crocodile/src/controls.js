@@ -51,8 +51,13 @@ class LagoonInput{
     if(device===this.device)return;
     this.clear();this.device=device;this.present();this.api.deviceChanged?.();
   }
-  point(e){const r=this.film.getBoundingClientRect();const p=surface(CW_LIMIT((e.clientX-r.left)/r.width,0,1),CW_LIMIT((e.clientY-r.top)/r.height,0,1));
-    this.target={x:CW_LIMIT(p[0],-5.93,6),z:CW_LIMIT(p[2],-2.26,4.65)};}
+  point(e){
+    const r=this.film.getBoundingClientRect();
+    const [worldX,,worldZ]=surface((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+    const bounds=HABITAT.bounds, margin=.38;
+    const x=CW_LIMIT(worldX,bounds.left+margin,bounds.right-margin);
+    this.target={x,z:CW_LIMIT(worldZ,shoreBack(x)+margin,bounds.front-margin)};
+  }
   drag(e){const r=this.pad.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.36),z=(e.clientY-r.top-r.height/2)/(r.height*.36),len=Math.max(1,Math.hypot(x,z));
     this.touchVector=[x/len,z/len];this.knob.style.transform='translate('+this.touchVector[0]*r.width*.24+'px,'+this.touchVector[1]*r.height*.24+'px)';}
   clear(){this.keys.clear();this.touchVector=[0,0];this.padVector=[0,0];this.target=null;this.touchId=null;this.tapId=null;this.boostPulse=false;this.blockHeld=true;if(this.knob)this.knob.style.transform='';}

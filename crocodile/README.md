@@ -1,6 +1,6 @@
 # Ciccio's Crocodile
 
-Swim through **Sunfall Lagoon** as a baby crocodile. Follow the fish, nudge a floating log and grow into the King of the Lagoon. The golden sunfin remembers your first encounter. Follow its glints to meet it again, earn the crown and explore at your own pace.
+Start as a baby crocodile in **Sunfall Lagoon**. Paddle after minnows, walk up the sandy shore and catch a crab. As you grow you can free a heavy branch, follow the golden sunfin and earn the crown.
 
 ## Start playing
 
@@ -18,7 +18,7 @@ Run `python crocodile/play-local.py` from the repository root. It builds both ga
 
 | Action | Touch and mouse | Keyboard | Xbox on Windows |
 | --- | --- | --- | --- |
-| Swim | Drag the touch stick or tap/click the water | Arrows or WASD | Left stick; D-pad also works |
+| Swim or walk | Drag the touch stick or tap/click a spot in the water or on the sand | Arrows or WASD | Left stick or D-pad |
 | Swim gently | Move the stick partway | Release to coast | Tilt the stick partway |
 | Bite | Automatic in reach | Automatic, or X | Automatic, or X |
 | Strong stroke | Optional on other inputs | Space or Shift | RT |
@@ -30,11 +30,23 @@ Pair an Xbox One or Series controller with Windows or connect it over USB. Focus
 
 Use the same browser and address to continue a saved game. A download, localhost and the public site each have their own storage. Players returning to the same address can use their existing Crocodile World saves. If controller access is restricted for a local file, use the local server or the HTTPS site. A first click or tap may be needed for sound.
 
+## Exploring the shore
+
+Head for the sand to the right of the waterfall. Follow a sand crab up the beach and watch the crocodile plant its feet. Approach the sandpiper to see it flutter or visit the tortoise to see it tuck into its shell. The capybara ambles away when your snout gets close. Steer back into the lagoon and your paddling stroke returns.
+
+![The baby crocodile approaches a sand crab. Signs above the wood and rocks show what it can push.](docs/sunfall-shore.jpg)
+
+| Sign | What to try |
+| --- | --- |
+| Double arrow ↔ | Push the wood. Even a hatchling can turn the floating log by nudging one end. |
+| Padlock | Come back as a Mighty crocodile. The lock turns into a double arrow when the heavy branch is yours to move. |
+| Raised hand | Go around the gate rock. It stays put at every size. |
+
 ## Four ways to grow
 
 | Stage | New food | What changes |
 | --- | --- | --- |
-| Baby | Minnows, tadpoles, dragonflies | Quick little turns, broad eyes and short snout |
+| Baby | Minnows, tadpoles, dragonflies and sand crabs | Quick little turns, broad eyes and short snout |
 | Young | Striped fish, frogs, shrimp | Longer reach, a stronger tail and more momentum |
 | Mighty | Crabs and coral fish | Broader body and enough strength to dislodge the heavy branch |
 | Lagoon King | Golden sunfin | Longest jaw and most powerful stroke. Follow the sunfin through its playful leap to earn the crown |
@@ -56,4 +68,4 @@ Growth, discoveries, the sunfin encounter, positions of the swimmer and logs, an
 - Find the contributor workflow and project-specific guides for gameplay, testing and deployment. [AGENTS.md](AGENTS.md)
 - Inspect the actual hardware timings, gameplay tests and captured frames. [Test results](tests/RESULTS.md) · [Screenshots](tests/results/screenshots/)
 
-To revise painted assets, install Pillow and NumPy, run `python art/prepare.py`, then `python art/game_art.py` and rebuild. The preserved Living Canvas 0.5 log test and the original benchmark records are included for comparison.
+To revise painted assets, install Pillow and NumPy. From `crocodile/`, run `python art/prepare.py` and `python art/game_art.py` for the lagoon artwork, or `python art/shore_wildlife.py` for the shore animals. Rebuild the game after changing either set.

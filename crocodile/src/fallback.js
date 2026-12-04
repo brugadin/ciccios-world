@@ -10,16 +10,17 @@ class SoftwareCroc {
     const count=this.vertices.length/10;
     this.projected=new Float32Array(count*6);
     this.pigment=new Float32Array(count*3);
-    this.weights=new Float32Array(count*4);
+    this.weights=new Float32Array(count*5);
     for(let i=0;i<count;i++) {
       const v=i*10,d=this.vertices;
       const base=bakedCrocPigment([d[v],d[v+1],d[v+2]],[d[v+3],d[v+4],d[v+5]],
         [d[v+6],d[v+7],d[v+8]],d[v+9]);
       this.pigment.set(base,i*3);
       const x=d[v],y=d[v+1],z=d[v+2];
+      const joint=this.joints[i],limb=joint>=6?joint-6:0;
+      const pad=joint>=6?1-smooth(.08,.24,y):0;
       this.weights.set([1-smooth(-1.51,-.26,x),smooth(.26,.62,x),
-        d[v+9]===2?smooth(.24,.55,Math.abs(z))*(1-smooth(.08,.24,y)):0,
-        3*((x>0?0:2)+(z>0?0:1))],i*4);
+        pad*smooth(.24,.55,Math.abs(z)),pad*smooth(.24,limb<2?.53:.42,Math.abs(z)),3*limb],i*5);
     }
     this.lastKey='';
   }
@@ -38,17 +39,17 @@ class SoftwareCroc {
     const cx=this.canvas.width*.5,cy=this.canvas.height*.58;
     const c=FILM.cosine,s=FILM.sine,weights=this.weights;
     const paddles=a.paddles;
-    for(let i=0,j=0,k=0,q=0;i<v.length;i+=10,j+=6,k+=3,q+=4) {
+    for(let i=0,j=0,k=0,q=0;i<v.length;i+=10,j+=6,k+=3,q+=5) {
       const [x,y,z]=grownPoint(v[i],v[i+1],v[i+2],this.joints[i/10],a.age,a.jaw,a.throat,a.blink);
       const localAngle=weights[q]*(a.tailLag+.14*a.swim*Math.sin(a.phase+3.6*x))+weights[q+1]*a.headLead;
       const ca=Math.cos(localAngle),sa=Math.sin(localAngle);
       const pitch=weights[q+1]*a.headPitch,cp=Math.cos(pitch),sp=Math.sin(pitch);
       const bentX=.33+(x-.33)*cp-(y-.14)*sp;
-      const pivot=x<0?-.26:.33,foot=weights[q+2],limb=weights[q+3];
+      const pivot=x<0?-.26:.33,foot=blendTo(weights[q+2],weights[q+3],a.ground),limb=weights[q+4];
       const lx=pivot+(bentX-pivot)*ca-z*sa+paddles[limb]*foot;
       const lz=(bentX-pivot)*sa+z*ca+paddles[limb+2]*foot;
       const wx=lx*co-lz*si,wz=lx*si+lz*co;
-      const wy=.14+(x-.33)*sp+(y-.14)*cp+paddles[limb+1]*foot;
+      const wy=.14+(x-.33)*sp+(y-.14)*cp+paddles[limb+1]*foot-.15*weights[q]*a.ground;
       p[j]=cx+wx*scale;p[j+1]=cy+(wz*s-wy*c)*scale;p[j+2]=wz*c+wy*s;
       const nx=v[i+3]*cp-v[i+4]*sp,ny=v[i+3]*sp+v[i+4]*cp,nz=v[i+5];
       const nx1=nx*ca-nz*sa,nz1=nx*sa+nz*ca;
@@ -57,7 +58,7 @@ class SoftwareCroc {
       const shade=(1-smooth(-.33,.22,sun))*(1-.85*eye);
       const highlight=smooth(.63,.92,sun)*(1-eye);
       const edge=(1-smooth(.02,.21,Math.abs(ny*s+wnz*c)))*(.72-.45*eye);
-      const wet=(1-smooth(-.105,.015,wy+(a.y||0)))*.56;
+      const wet=(1-smooth(-.105,.015,wy*a.size+a.y))*.56*(1-a.ground);
       for(let n=0;n<3;n++) {
         const raw=color[k+n];
         let channel=raw+((n===0?.74:n===1?.83:.77)*raw+(n===0?.015:n===1?.021:.027)-raw)*shade;
@@ -107,7 +108,7 @@ class SoftwareCroc {
     const displayScale=screenScale*a.w/3.05;
     const scale=Math.max(28,Math.min(68,displayScale));
     this.buffer(scale);
-    const key=[a.yaw,a.phase,a.headLead,a.tailLag,a.y,a.braceLoad,a.braceSide,a.swim,a.age,a.jaw,a.throat,a.blink].join(',');
+    const key=[a.yaw,a.phase,a.walkPhase,a.walkEffort,a.ground,a.headLead,a.tailLag,a.y,a.braceLoad,a.braceSide,a.swim,a.age,a.jaw,a.throat,a.blink].join(',');
     if(this.lastKey!==key){
       this.projectVertices(a,scale);this.rasterize();this.lastKey=key;
     }
@@ -130,7 +131,7 @@ class LagoonCanvas {
     return [(.5+(uv[0]-.5)*16/this.extent[0])*this.canvas.width,uv[1]*this.canvas.height];
   }
   card(s){
-    const ctx=this.ctx,im=this.art.cast,rect=ART_LAYOUT.rects[s.key],[x,y]=this.point(s.pos);
+    const ctx=this.ctx,im=s.shoreArt?this.art.shoreCast:this.art.cast,rect=s.rect||ART_LAYOUT.rects[s.key],[x,y]=this.point(s.pos);
     const w=s.w/this.extent[0]*this.canvas.width,h=s.h/9*this.canvas.height;
     const part=rect.map((v,i)=>v*(i%2?im.height:im.width));
     ctx.save();ctx.translate(x,y);ctx.rotate(-s.angle);ctx.scale(s.flip,1);ctx.globalAlpha=s.alpha;
@@ -167,7 +168,7 @@ class LagoonCanvas {
     }
     c.closePath();c.fillStyle='rgba(5,74,68,.34)';c.fill();
   }
-  shadow(a){
+  shadow(a,ground=false){
     // A shallow bed projection needs only the swimmer's planform silhouette.
     const footprint=[[-1.55,.004],[-1.01,.075],[-.73,.13],[-.48,.21],
       [-.70,.48],[-.67,.53],[-.54,.50],[-.27,.29],[-.09,.30],[.18,.28],
@@ -181,10 +182,10 @@ class LagoonCanvas {
       const hinge=x<0?-.26:.33,ca=Math.cos(angle),sa=Math.sin(angle),z=side*width;
       const lx=hinge+(x-hinge)*ca-z*sa,lz=(x-hinge)*sa+z*ca;
       let wx=a.x+(co*lx-si*lz)*a.size,wz=a.z+(si*lx+co*lz)*a.size;
-      const point=this.shadowPoint(wx,.15,wz);
+      const point=ground?this.point([wx-.025,.005,wz+.04]):this.shadowPoint(wx,.15,wz);
       if(!i)c.moveTo(...point);else c.lineTo(...point);
     }
-    c.closePath();c.fillStyle='rgba(5,74,68,.34)';c.fill();
+    c.closePath();c.fillStyle=ground?'rgba(59,41,19,'+.36*a.ground+')':'rgba(5,74,68,.34)';c.fill();
   }
   render(t,profile,pose){
     const c=this.ctx,w=this.canvas.width,h=this.canvas.height,f=this.extent[0]/16;
@@ -205,7 +206,8 @@ class LagoonCanvas {
     c.restore();
     for(const s of habitat.underwater)this.card(s);
     const [cx,cy]=this.point([a.x,a.y,a.z]),px=w/this.extent[0];
-    this.shadow(a);this.logShadow(pose.log);if(pose.heavy)this.logShadow(pose.heavy);
+    if(a.ground<1)this.shadow(a);
+    this.logShadow(pose.log);if(pose.heavy)this.logShadow(pose.heavy);
     const circles=[[fx,fy,.078*sw,.016*h]];
     for(const p of habitat.pads){const [x,y]=this.point(p.card.pos);circles.push([x,y,p.w*sw*.55,p.h*h*.25]);}
     for(const [i,[x,y,rx,ry]] of circles.entries())for(let j=0;j<(i<2?4:1);j++){
@@ -213,9 +215,15 @@ class LagoonCanvas {
       c.lineWidth=h*(i<2?.003:.0018);c.beginPath();c.ellipse(x,y,rx*(1+age*.23),ry*(1+age*.49),0,i*2+j,4.8+j+i*2);c.stroke();
     }
     swimmerWaterMarks(this,pose,t);
-    propWaterMarks(this,pose,t);gameWater(this,pose,t,profile.finish);
+    propWaterMarks(this,pose,t);
+    const [bu,bv,bw,bh]=BEACH_RECT;
+    c.drawImage(this.art.beach,left+bu*sw,bv*h,bw*sw,bh*h);
+    gameWater(this,pose,t,profile.finish);
     for(const s of habitat.stones)this.card({key:s.key||'stone',pos:s.pos,w:s.worldW,h:s.worldH,flip:s.flip,angle:0,alpha:1,anchor:.976});
+    if(a.ground>0)this.shadow(a,true);
+    for(const s of habitat.landCast)if(s.pos[2]<a.z)this.card(s);
     drawProps2D(this,pose,()=>this.swimmer.draw(c,a,cx,cy,px));
+    for(const s of habitat.landCast)if(s.pos[2]>=a.z)this.card(s);
     for(const s of habitat.surfaceCast)this.card(s);
     for(const s of habitat.air)this.card(s);
     if((a.x<-2.35||a.x>3.15)&&a.z>1.45){
@@ -227,6 +235,6 @@ class LagoonCanvas {
       }
       g.globalCompositeOperation='source-over';c.drawImage(this.leaves,0,0,w,h);
     }else c.drawImage(this.art.frame,-.001*w+Math.sin(t*.75)*.0009*w,0,w*1.002,h);
-    return {calls:null,triangles:null,objects:habitat.stones.length+habitat.surfaceCast.length+habitat.air.length+habitat.underwater.length+10};
+    return {calls:null,triangles:null,objects:habitat.stones.length+habitat.surfaceCast.length+habitat.air.length+habitat.underwater.length+habitat.landCast.length+10};
   }
 }

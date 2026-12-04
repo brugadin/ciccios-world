@@ -11,7 +11,7 @@ async function run(){
   const click=action=>p.locator('[data-act='+action+']').click();
   try{
     const save=JSON.parse(fs.readFileSync(saveFile,'utf8'));
-    assert.ok(save.crowned&&save.discovered.length===9);
+    assert.ok(save.crowned&&save.discovered.includes('sunfin'));
     await p.evaluate(s=>localStorage.setItem('crocodile-world.adventure.v1',JSON.stringify(s)),save);
     await b.context.addInitScript(()=>{
       const connect=AudioNode.prototype.connect;
@@ -28,7 +28,10 @@ async function run(){
     check('Restored an earned King save from the normal simulation',await p.evaluate(()=>livingCanvas.getGame().crowned&&document.querySelector('[data-act=start]').textContent.includes('Continue')));
     const brand = "Ciccio's Crocodile";
     assert.equal(await p.locator('h1').innerText(), brand);
+    await click('options');
+    await p.waitForFunction(()=>window.probeAudio?.context.state==='running');
     const audioSample=p.evaluate(async()=>{
+      await new Promise(resolve=>document.addEventListener('click',resolve,{capture:true,once:true}));
       let peak=0,above=0,state='unavailable';
       const values=new Float32Array(512);
       for(let i=0;i<75;i++){
@@ -39,8 +42,9 @@ async function run(){
       }
       return{peak,above,state};
     });
-    await click('options');records.audio=await audioSample;
+    await click('back');records.audio=await audioSample;
     check('A real menu click produced a nonzero Web Audio waveform',records.audio.state==='running'&&records.audio.peak>.001&&records.audio.above>=2);
+    await click('options');
     records.languages=[];
     const subtitles={en:'Sunfall Lagoon',es:'Laguna del Sol',nl:'Zonnelagune',pl:'Słoneczna Laguna'};
     const verifiedTitles=new Set();
@@ -75,9 +79,16 @@ async function run(){
     await b.shot('Lagoon-King');await p.keyboard.up('ArrowRight');
     records.photo=await p.evaluate(()=>({state:livingCanvas.getGame().behaviour,stage:livingCanvas.getGame().stage,profile:livingCanvas.getMetrics().profile,pose:livingCanvas.getPhysics().croc}));
     await p.keyboard.press('Escape');await click('help');
-    const gallery=p.locator('.guide-entry');
     await p.waitForFunction(()=>[...document.querySelectorAll('.guide-entry img')].every(image=>image.complete&&image.naturalWidth>0));
-    check('All nine discovered animals have loaded portraits and checkmarks',await gallery.count()===9&&await p.locator('.guide-entry b').allTextContents().then(a=>a.every(s=>s.trim()==='\u2713')));
+    const marked=await p.evaluate(()=>{
+      const entries=[...document.querySelectorAll('.guide-entry')];
+      const species=Object.keys(FAUNA);
+      if(entries.length!==species.length)return null;
+      return species.filter((_,i)=>entries[i].querySelector('b').textContent.trim()==='\u2713');
+    });
+    check('The field guide preserves the discoveries from the saved adventure',
+      marked!==null && save.discovered.every(kind=>marked.includes(kind)));
+    assert.deepEqual(marked.sort(),await p.evaluate(()=>livingCanvas.getGame().discovered.sort()));
     await b.shot('Field-Guide');
     check('No offline requests or console errors',b.external.length===0&&b.errors.length===0);
   }catch(e){records.error=String(e);await b.shot('Error-family').catch(()=>{});throw e;}

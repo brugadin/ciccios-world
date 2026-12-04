@@ -43,8 +43,8 @@ function makeScene(){
     {key:'lotus',u:.474,v:.260,w:.063,h:.053,flip:-1},
     {key:'pad',u:.521,v:.287,w:.081,h:.032},
     {key:'pad',u:.072,v:.380,w:.088,h:.040},
-    {key:'pad',u:.992,v:.331,w:.095,h:.040},
-    {key:'frog',u:.785,v:.348,w:.097,h:.094}
+    {key:'pad',u:.970,v:.455,w:.095,h:.040},
+    {key:'frog',u:.856,v:.448,w:.097,h:.094}
   ];
   const rng=randSource(230407);
   const school=[];
@@ -66,7 +66,9 @@ function characters(scene,t,extent,pose){
   function sprite(key,pos,w,h,angle,mode,phase,extra={}){
     return {key,pos,w:w*16,h:h*9,angle,mode,phase,flip:1,alpha:1,tint:[1,1,1],...extra};
   }
-  const stones=scene.stones.map(s=>{
+  // The old outcrop hosts the crab in the original swimming scene. Keep
+  // the traversable right bank and the feet of its residents in view.
+  const stones=scene.stones.filter(s=>!pose.adventure||s.key!=='outcrop').map(s=>{
     const u=sideU(s.u), p=surface(u,s.v);
     return {...s,u,pos:p,worldW:s.w*16,worldH:s.h*9};
   });
@@ -90,7 +92,7 @@ function characters(scene,t,extent,pose){
   });
   if(pose.adventure){
     gameCards(pose.adventure,t,underwater,surfaceCast,air,pose.detail??2);
-    return {a,stones,pads,underwater,surfaceCast,air};
+    return {a,stones,pads,underwater,surfaceCast,air,landCast:shoreAnimalCards(pose.adventure,t)};
   }
   const rock=stones[1],crab=surface(rock.u-.023,rock.v-.015);
   crab[1]=rock.h*9/FILM.cosine*.76;
@@ -100,5 +102,5 @@ function characters(scene,t,extent,pose){
     p[1]=.20+.085*Math.sin(1.84*t+phase);
     air.push(sprite('dragonfly',p,w,w*1.58,.20*Math.sin(t*1.2+phase),5,phase,{tint:[.93,1,1]}));
   }
-  return {a,stones,pads,underwater,surfaceCast,air};
+  return {a,stones,pads,underwater,surfaceCast,air,landCast:[]};
 }

@@ -48,7 +48,9 @@ jobs:
       - name: Install browser test dependency
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Smoke-test the published build in Chrome
-        run: node tests/pages.cjs
+        run: |
+          node tests/pages.cjs
+          node crocodile/tests/shore-browser.cjs
       - name: Package the tested site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4

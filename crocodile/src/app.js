@@ -9,6 +9,7 @@
   let lost=0,restores=0,backendChanges=0,lastError='',started=false,debug=lab;
   let viewWidth=16,pan=0,portrait=false,fieldW=0,filmW=0;
   const director=new FrameDirector(),extent=[16,9];
+  const propCues=new PropCues($('film'));
   let stats={calls:0,triangles:0,objects:0},initialResolution=null,physicsMs=0,frameSum=0,frameCount=0;
   function reset(p){
     world=new LagoonPhysics();adventure=new LagoonAdventure(world,p);rig=new SwimmerRig(world);
@@ -24,7 +25,8 @@
       if(!has){has=true;persist();audio.say(ui?.words.startHint||WORDS.en.startHint,ui?.lang||'en');}
     }else{if(old==='play')persist();audio.pause();}
   }
-  const api={options,audio,activate,adv:()=>adventure,input:()=>input,hasSave:()=>has,storable:()=>store.available,
+  const api={options,audio,activate,adv:()=>adventure,input:()=>input,onShore:()=>animated.a.ground>.55,
+    hasSave:()=>has,storable:()=>store.available,
     mode:()=>ui?.mode||'title',modeChanged,nav:d=>ui.nav(d),action:a=>ui.action(a),
     saveOptions:()=>{store.storeOptions(options);audio.update();adventure.guides=options.guides;adventure.quietFX=options.reduced;},
     newGame:()=>{reset(null);has=true;persist();audio.say(ui.words.startHint,ui.lang);},
@@ -103,6 +105,7 @@
     const clock=ui.mode==='title'?ambient:pose.time;
     try{
       animated=adventure.decorate(world,rig.pose(world,pose));
+      if(ui.mode==='play')propCues.draw(pose,world.growth.stage,ui.lang,filmW);
       if(ui.mode==='title'){animated.a.blink=Math.max(0,1-Math.abs((ambient+.9)%5.1-.14)/.14);animated.a.y+=Math.sin(ambient*1.75)*.012;animated.a.tailLag+=.035*Math.sin(ambient);}
       stats=renderer.render(clock,director.active,animated);rendered++;ui.tick(world.time);diagnostic(ts);boot.ready=rendered>=4;
     }catch(e){if(renderer.backend==='WebGL 2'&&!glSurface.getContext('webgl2')?.isContextLost())compatibility(e);
@@ -133,6 +136,7 @@
   async function init(){
     resize();try{
       art=Object.fromEntries(await Promise.all(Object.entries(EMBEDDED_ART).map(async([k,v])=>[k,await image(v)])));
+      art.beach=paintBeach(art);
       scene=makeScene();started=true;
       try{renderer=new LagoonGL(glSurface,art,scene);}catch(e){compatibility(e);}
       $('notice').hidden=true;resize();restart();

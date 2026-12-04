@@ -1,4 +1,7 @@
 const ICONS={
+ push:'<path d="M3 12h18M8 7l-5 5 5 5m8-10 5 5-5 5" stroke-width="2.8"/>',
+ grow:'<path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-width="2.6"/><rect x="4" y="10" width="16" height="12" rx="3" fill="currentColor" stroke="none"/><circle cx="12" cy="15.5" r="1.6" fill="#ffe4a0" stroke="none"/>',
+ fixed:'<path d="M7.5 13.5v-7a1.5 1.5 0 0 1 3 0v4.3-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v6.2-4.1a1.5 1.5 0 0 1 3 0V14c0 4.5-2.6 7.5-6.4 7.5-3 0-5.3-1.6-7-4l-3.3-4.3c-1.1-1.6.7-3.3 2-2.1l2.7 2.4Z" fill="currentColor" stroke-width=".7"/>',
  play:'<path d="m8 4 12 8-12 8z" fill="currentColor" stroke-width="1"/>',pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
  gear:'<path d="m10 3 4 0 .6 2.3 2.2.9 2.1-1.1 2 3.4-1.7 1.7.3 2.1 1.3 1.5-2 3.5-2.2-.6-1.8 1-.7 2.1h-4l-.6-2.1-1.9-1-2.2.6-2-3.5 1.5-1.6.2-2L3.4 8.5l2-3.4 2.1 1.1 2.1-.9z"/><circle cx="12" cy="12" r="3"/>',
  arrow:'<path d="m9 5 7 7-7 7"/>',back:'<path d="m14 5-7 7 7 7"/>',restart:'<path d="M5 9a8 8 0 1 1-1 6M4 4v6h6"/>',
@@ -83,7 +86,7 @@ class LagoonUI{
     }else if(m==='help'){
       const g=this.api.adv();
       const grid=Object.entries(FAUNA).map(([k,s],i)=>'<div class="guide-entry '+(s.tier>g.build.stage?'later':'')+'"><img src="'+ICON_ART[s.art]+'" alt=""><span>'+q.species[i]+'</span><b>'+(g.discovered.has(k)?'✓':glyph(STAGE_SIGNS[s.tier]))+'</b></div>').join('');
-      html='<div class="menu-head"><h2>'+q.help+'</h2>'+glyph('compass')+'</div><div class="field-guide">'+grid+'</div><p class="desc">'+q.how+'</p>'+btn('back','back',q.back,true);
+      html='<div class="menu-head"><h2>'+q.help+'</h2>'+glyph('compass')+'</div><div class="field-guide">'+grid+'</div><p class="desc">'+q.how+'</p>'+propCueLegend(this.lang)+btn('back','back',q.back,true);
     }else if(m==='win'){
       html='<div class="centered"><div class="portrait"><img src="'+ICON_ART.portrait+'" alt=""></div><div class="menu-head"><h2>'+q.wins+'</h2></div><div class="rule" style="justify-content:center"><span></span></div>'+btn('resume','crown',q.again,true)+'</div>';
     }
@@ -121,9 +124,10 @@ class LagoonUI{
   }
   hud(force=false){
     const a=this.api.adv(),q=this.words,i=a.build.stage,dev=this.api.input()?.device||'keyboard';
-    const sig=[a.xp,a.crowned,a.sunVisits,i,dev,this.lang].join('|');
+    const food=this.api.onShore()?'sandcrab':a.crowned?(a.target?.kind||'sunfin'):EVOLUTION[i].food;
+    const sig=[a.xp,a.crowned,a.sunVisits,i,food,dev,this.lang].join('|');
     if(!force&&this.hudKey===sig)return;this.hudKey=sig;
-    const food=a.crowned?(a.target?.kind||'sunfin'):EVOLUTION[i].food,art=FAUNA[food].art;
+    const art=FAUNA[food].art;
     document.getElementById('food-image').src=ICON_ART[art];
     document.getElementById('food-verb').textContent=a.crowned?q.free:q.food;
     document.getElementById('food-name').textContent=q.species[Object.keys(FAUNA).indexOf(food)];

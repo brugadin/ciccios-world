@@ -6,13 +6,13 @@ Paint a T-rex and take it racing. Or slip into Sunfall Lagoon as a baby crocodil
 
 | Ciccio’s Dino World | Ciccio’s Crocodile |
 | --- | --- |
-| ![A dinosaur on a wooden dock beside the ducklings in Dino World](docs/duckling-lagoon.jpg) | ![The crowned crocodile swimming among fish and floating logs in Sunfall Lagoon](crocodile/tests/results/screenshots/King-in-Play.jpg) |
-| Paint a dinosaur, tap the heart to bring it to life, then explore the islands together. Build a track and race in the colours you painted. | Steer toward the fish in the picture at the top of the screen. Your crocodile takes a bite when it gets close. Grow strong enough to move a grounded branch and follow the golden sunfin to earn a crown. |
+| ![A dinosaur on a wooden dock beside the ducklings in Dino World](docs/duckling-lagoon.jpg) | ![A baby crocodile on the sandy shore with crabs, a tortoise and a capybara above the floating logs](crocodile/docs/sunfall-shore.jpg) |
+| Paint a dinosaur, tap the heart to bring it to life, then explore the islands together. Build a track and race in the colours you painted. | Chase minnows through the lagoon or walk up the sandy shore to find crabs, birds and a capybara. Push floating logs as a hatchling, free the heavy branch when you grow Mighty and follow the golden sunfin to earn a crown. |
 | [Play Dino World](https://ciccios-world.brugadin.com/dino/) · [Dino play guide](docs/dino-world.md) | [Play Ciccio’s Crocodile](https://ciccios-world.brugadin.com/crocodile/) · [Lagoon play guide](crocodile/README.md) |
 
 ## Playing and switching worlds
 
-Pick a picture on the home screen. Tap or click, use the arrow keys and Enter, or choose with an Xbox controller’s D-pad and A. In Dino World, use touch, mouse or keyboard to paint, build, explore and race. In the lagoon, you can also swim with the controller’s left stick.
+Pick a picture on the home screen. Tap or click, use the arrow keys and Enter, or choose with an Xbox controller's D-pad and A. In Dino World, use touch, mouse or keyboard to paint, build, explore and race. In the lagoon, the same controls steer on land and in water. A double arrow marks wood you can push, a padlock marks the branch you can move once you grow Mighty, and a raised hand marks fixed rocks.
 
 Choose **Worlds** in the Dino toolbar or in the lagoon’s title or pause menu to return home. Each game remembers your progress in the browser profile where you played. Both games support English, Spanish, Dutch and Polish.
 
@@ -26,7 +26,7 @@ GitHub Pages serves three self-contained pages. The home screen loads the two pi
 
 | Inside the browser | Dino World | Ciccio’s Crocodile |
 | --- | --- | --- |
-| Input and rules | The active tool gives a tap its meaning. In Paint it colours a block. In the track editor it can place a flag. Build and Race read the same course, so moving a flag changes the next lap. | Steering feeds a swimming simulation that advances at 120 physics ticks per simulated second. Adventure rules decide when prey is in reach, award growth and trigger sound and animation. |
+| Input and rules | The active tool gives a tap its meaning. In Paint it colours a block. In the track editor it can place a flag. Build and Race read the same course, so moving a flag changes the next lap. | Steering feeds a simulation that advances 120 times per simulated second. The shoreline changes traction and blends swimming into walking. The same size rule controls the heavy branch and its on-screen sign. |
 | Rendering | WebGL 2 draws nearby terrain in chunks and batches repeated shapes. The renderer can lower its resolution when frames take longer to draw. | WebGL 2 combines painted scenery, animated water and an articulated crocodile. A Canvas 2D renderer can draw the adventure if WebGL initialization fails. |
 | Storage | A versioned JSON save holds painted friends, buildings, courses and settings. | Separate JSON saves hold adventure progress and preferences, so adjusting the sound leaves discoveries intact. |
 

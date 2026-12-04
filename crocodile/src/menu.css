@@ -1,4 +1,31 @@
 /* Use the Dino studio's paper, typography, button edges and focus treatment. */
+#prop-cues { position: absolute; inset: 0; pointer-events: none; }
+body:not([data-mode=play]) #prop-cues { display: none; }
+.push-sign {
+  --sign-paper: #c8f2d8;
+  display: inline-grid; place-items: center; flex: none; width: 23px; height: 23px;
+  border: 1.5px solid #264a40; border-radius: 50%; color: #214638; background: var(--sign-paper);
+}
+.push-sign[data-cue=grow] { --sign-paper: #ffe4a0; border-radius: 7px; color: #644621; }
+.push-sign[data-cue=fixed] { --sign-paper: #f2e7d2; border-radius: 7px; color: #5a4941; }
+.push-sign .ico { width: 76%; height: 76%; }
+#prop-cues .push-sign {
+  position: absolute; transform: translate(-50%,calc(-100% - 3px));
+  width: clamp(22px,3.3vmin,28px); height: clamp(22px,3.3vmin,28px);
+  box-shadow: 0 1px 2px #143b3899;
+}
+#prop-cues .push-sign::after {
+  content: ''; position: absolute; left: 50%; bottom: -4px; width: 5px; height: 5px;
+  background: var(--sign-paper); border: solid #264a40; border-width: 0 1.5px 1.5px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+#prop-cues .push-sign.near { width: clamp(26px,4.2vmin,34px); height: clamp(26px,4.2vmin,34px); }
+@media (max-width: 500px) and (orientation: portrait) {
+  #prop-cues .push-sign { width: 20px; height: 20px; }
+  #prop-cues .push-sign.near { width: 25px; height: 25px; }
+}
+.push-key { display: grid; gap: 5px; padding: 0; margin: 0 0 14px; list-style: none; }
+.push-key li { display: flex; align-items: center; gap: 8px; color: var(--world-ink); font: 700 14px/1.2 var(--world-ui); }
 #overlay { background: #17362f72; }
 #overlay.title { padding: clamp(14px,5vw,80px); background: linear-gradient(90deg,#17362f39,transparent 70%); }
 #overlay .panel {

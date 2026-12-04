@@ -32,6 +32,22 @@ function samplePaddles(phase,effort,brace,side){
   return positions;
 }
 
+// The toes stay low through the long support stroke, then clear the ground
+// on the shorter return. Opposite front and rear feet support the torso together.
+function blendWalk(feet,phase,effort,ground,bob){
+  for(let leg=0;leg<4;leg++){
+    const sign=leg%2?-1:1;
+    const cycle=(phase/(2*Math.PI)+(leg===1||leg===2?.5:0))%1;
+    const stance=.60, swing=Math.max(0,(cycle-stance)/(1-stance));
+    const reach=cycle<stance?1-2*cycle/stance:-Math.cos(Math.PI*swing);
+    const lift=Math.sin(Math.PI*swing);
+    const i=leg*3;
+    feet[i]=blendTo(feet[i],.28*reach*effort,ground);
+    feet[i+1]=blendTo(feet[i+1],-.185-bob+.235*lift*effort,ground);
+    feet[i+2]=blendTo(feet[i+2],sign*(.020+.057*lift*effort),ground);
+  }
+}
+
 // Positions along the bent swimmer are also used as water emitters. A mark
 // stores this result at emission and subsequently travels with the local water.
 function swimmerPoint(body,x,z,lag,lead,effort){
@@ -49,7 +65,7 @@ function swimmerPoint(body,x,z,lag,lead,effort){
 class SwimmerRig {
   constructor(world){this.reset(world);}
   reset(world){
-    this.current={tailYaw:world.croc.yaw,headLead:0,load:0,side:0};
+    this.current={tailYaw:world.croc.yaw,headLead:0,load:0,side:0,walkPhase:0,walkEffort:0};
     this.previous={...this.current};
     this.marks=[];this.trail=[];
     this.nextMark=world.time;this.nextSample=world.time;this.markId=0;
@@ -81,10 +97,14 @@ class SwimmerRig {
     const contactSide=follow(last.side,side,dt,.070);
     const headTarget=limitAngle(aim*.62,.31)*(1-.88*load)-.055*contactSide*load;
     const tail=follow(last.tailYaw,body.yaw,dt,.32);
+    const ground=world.growth?shoreAmount(body.x,body.z):0;
+    const stepSpeed=Math.hypot(body.vx,body.vz)/(body.length/3.05)+.37*Math.abs(body.omega);
     this.previous=last;
     this.current={
       tailYaw:body.yaw+limitAngle(tail-body.yaw,.57),
-      headLead:follow(last.headLead,headTarget,dt,.076),load,side:contactSide
+      headLead:follow(last.headLead,headTarget,dt,.076),load,side:contactSide,
+      walkPhase:last.walkPhase+2*Math.PI*stepSpeed*ground*dt/.92,
+      walkEffort:follow(last.walkEffort,Math.min(1,stepSpeed/.70)*ground,dt,.09)
     };
     this.updateWake(world);
   }
@@ -95,16 +115,17 @@ class SwimmerRig {
     const lag=joints.tailYaw-body.yaw;
     if(t>=this.nextSample){
       const [x,z]=swimmerPoint(body,-1.68,0,lag,joints.headLead,body.swim);
-      this.trail.push({t,x,z,flow:world.currentAt(x,z)});
+      if(!world.growth||shoreAmount(x,z)<.85)this.trail.push({t,x,z,flow:world.currentAt(x,z)});
       this.nextSample=t+.05;
     }
-    while(this.trail.length>1&&t-this.trail[0].t>.74)this.trail.shift();
+    while(this.trail.length&&t-this.trail[0].t>.74)this.trail.shift();
     if(t>=this.nextMark&&(speed>.16||Math.abs(body.omega)>.26||body.stroke>.1)){
       const id=this.markId++,side=id%2?-1:1,stern=id%4<2;
       const [x,z]=swimmerPoint(body,stern?-1.12:.22,side*(stern?.16:.33),lag,joints.headLead,body.swim);
       const yaw=body.yaw+(stern?lag:joints.headLead*.45);
-      this.marks.push({id,side,born:t,x,z,yaw,flow:world.currentAt(x,z),
-        strength:Math.min(.9,.29+.23*speed+.10*Math.abs(body.omega))});
+      const wet=world.growth?1-shoreAmount(x,z):1;
+      if(wet>.05)this.marks.push({id,side,born:t,x,z,yaw,flow:world.currentAt(x,z),
+        strength:wet*Math.min(.9,.29+.23*speed+.10*Math.abs(body.omega))});
       this.nextMark=t+Math.max(.125,.245-.04*speed);
     }
     while(this.marks.length&&t-this.marks[0].born>RIPPLE_LIFE)this.marks.shift();
@@ -126,14 +147,22 @@ class SwimmerRig {
       stern=[first.x+age*first.flow.x,first.z+age*first.flow.z];
     }
     const k=Math.max(0,Math.min(1,(speed-.12)/1.60));
+    const ground=world.growth?shoreAmount(a.x,a.z):0;
+    const walkPhase=blendTo(last.walkPhase,next.walkPhase,u);
+    const walkEffort=blendTo(last.walkEffort,next.walkEffort,u);
+    const bob=.020*(1-Math.cos(walkPhase*2))*walkEffort;
+    const feet=samplePaddles(a.phase,effort,load,side);
+    if(ground>0)blendWalk(feet,walkPhase,walkEffort,ground,bob);
+    const swimY=-.075+.012*Math.sin(a.phase)-.012*load;
     const skin={
-      x:a.x,y:-.075+.012*Math.sin(a.phase)-.012*load,z:a.z,yaw:a.yaw,
-      phase:a.phase,swim:effort,effort,w:a.length,h:1.06,
-      headLead:lead,tailLag:lag,braceLoad:load,braceSide:side,
-      headPitch:-.132*load,paddles:samplePaddles(a.phase,effort,load,side)
+      x:a.x,y:blendTo(swimY,(.17+bob)*a.length/3.05,ground),z:a.z,yaw:a.yaw,
+      phase:a.phase,swim:effort*(1-ground),effort,w:a.length,h:1.06,ground,walkPhase,walkEffort,
+      headLead:lead+.028*Math.sin(walkPhase)*walkEffort*ground,
+      tailLag:lag+.083*Math.sin(walkPhase-.7)*walkEffort*ground,braceLoad:load,braceSide:side,
+      headPitch:-.132*load+.026*Math.cos(walkPhase*2)*walkEffort*ground,paddles:feet
     };
     return {...physical,a:skin,ripples:this.marks,wake:{
-      speed,k:k*k*(3-2*k),bow,mid:swimmerPoint(a,-.52,0,lag,lead,effort),stern
+      speed,k:k*k*(3-2*k)*(1-ground),bow,mid:swimmerPoint(a,-.52,0,lag,lead,effort),stern
     }};
   }
 }

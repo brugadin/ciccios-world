@@ -15,7 +15,8 @@ const FAUNA = {
   shrimp:{art:'shrimp',tier:1,width:.72,speed:.65,dodge:.84,value:4,kind:'hide',water:-.08,face:1},
   crab:{art:'crab',tier:2,width:.77,speed:.43,dodge:.62,value:6,kind:'guard',water:.04,face:1},
   coral:{art:'coral',tier:2,width:1.16,speed:.97,dodge:1.15,value:7,kind:'school',water:-.10,face:1},
-  sunfin:{art:'sunfin',tier:3,width:1.58,speed:1.03,dodge:1.25,value:11,kind:'royal',water:.02,face:1}
+  sunfin:{art:'sunfin',tier:3,width:1.58,speed:1.03,dodge:1.25,value:11,kind:'royal',water:.02,face:1},
+  sandcrab:{art:'crab',tier:0,width:.60,value:3,kind:'scuttle'}
 };
 const NURSERY = [
   ['minnow',-1.92,.91],['minnow',-2.15,1.85],['tadpole',-3.9,2.85],['tadpole',-4.85,-.7],
@@ -30,6 +31,23 @@ const HABITAT = {id:'sunfall',bounds:{left:-6.25,right:6.65,back:-3.25,front:4.9
   assist:{min:.08,max:.88}};
 const CW_LIMIT=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
 const CW_LERP=(a,b,f)=>a+(b-a)*f;
+// Water is on the positive-Z side of the crescent. Metres in this same
+// profile drive the painting, feet, traction and floating log contacts.
+function beachEase(t){
+  t=CW_LIMIT(t,0,1);
+  return t*t*(3-2*t);
+}
+function shoreEdge(x){
+  const reach=beachEase((x-1.85)/3.18);
+  return -5.15+reach*(3.47+.14*Math.sin(x*2.35)+.10*Math.sin(x*4.1))
+    -.48*beachEase((x-6.15)/1.8);
+}
+function shoreAmount(x,z){
+  return x<=1.85?0:beachEase((shoreEdge(x)-z+.19)/.56);
+}
+function shoreBack(x){
+  return HABITAT.bounds.back-1.29*beachEase((x-2.0)/1.7);
+}
 function stageFor(xp){let i=0;while(i<3&&xp>=EVOLUTION[i+1].xp)i++;return i;}
 function buildFor(xp){
   const i=stageFor(xp),s=EVOLUTION[i],n=EVOLUTION[Math.min(3,i+1)];

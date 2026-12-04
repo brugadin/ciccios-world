@@ -28,6 +28,11 @@ layout(location=0) in vec3 aXYZ;
 out vec3 vWorld;
 void main(){vWorld=aXYZ;gl_Position=project(aXYZ);}
 `;
+const BEACH_FS=HEADER+`
+uniform sampler2D uBeach;uniform vec4 uRect;
+in vec2 vUV;out vec4 frag;
+void main(){frag=texture(uBeach,(vUV-uRect.xy)/uRect.zw);}
+`;
 const BED_FS=HEADER+CAMERA+`
 uniform sampler2D uFloor,uField;
 uniform int uFinish;

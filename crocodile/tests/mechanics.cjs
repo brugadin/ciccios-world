@@ -8,6 +8,21 @@ function fixture(xp=0){
 }
 function clearPool(g){for(const f of g.population)f.until=Infinity;}
 {
+  const {w,g,step}=fixture();
+  for(const [kind,reaction] of [['sandpiper','flutter'],['tortoise','hide'],['capybara','amble']]){
+    const f=g.shoreAnimals.find(f=>f.kind===kind);
+    Object.assign(w.croc,{x:f.x-w.croc.length*.37,z:f.z,yaw:0});
+    for(let i=0;i<5;i++)g.moveAnimals(w,1/30);
+    assert.equal(f.state,reaction);
+  }
+  const crab=g.population.find(f=>f.kind==='sandcrab');
+  Object.assign(w.croc,{x:crab.x-w.croc.length*.42,z:crab.z,yaw:0});
+  w.prevCroc={...w.croc};
+  for(let i=0;i<85;i++)step(1,0);
+  assert.ok(g.discovered.has('sandcrab')&&g.xp>=e.FAUNA.sandcrab.value,'Baby can catch a crab on the sand');
+  assert.equal(g.health,1,'Approaching shore visitors is safe');
+}
+{
   const {w,g,step}=fixture();clearPool(g);const ph=[];
   w.croc.x=-2.4;w.croc.z=.4;w.prevCroc={...w.croc};
   let max=0,start=w.croc.yaw;
@@ -19,12 +34,29 @@ function clearPool(g){for(const f of g.population)f.until=Infinity;}
 }
 function testHeavy(xp){
   const {w,g,step}=fixture(xp);clearPool(g);const b=w.heavy;
+  const stage=g.build.stage;
+  assert.equal(e.LagoonPhysics.pushCue(w.log,stage),'push');
+  assert.ok(w.rocks.every(rock=>e.LagoonPhysics.pushCue(rock,stage)==='fixed'));
+  assert.equal(e.LagoonPhysics.pushCue(b,stage),stage>=2?'push':'grow');
+  assert.ok(b.length>w.log.length&&b.radius>w.log.radius,'The heavy trunk looks larger before contact');
   const x=b.x,z=b.z,a=w.croc;const travel=a.length*.5+b.radius+.27;
   a.x=x;a.z=z-travel;a.yaw=Math.PI/2;w.prevCroc={...a};
   for(let i=0;i<210;i++)step(0,1);
   return {lodged:b.lodged,distance:Math.hypot(b.x-x,b.z-z),mass:b.mass,playerMass:a.mass,contact:w.counters.heavyPushes};
 }
-evidence.heavy=[testHeavy(0),testHeavy(e.EVOLUTION[2].xp)];assert.equal(evidence.heavy[0].distance,0);assert.ok(evidence.heavy[1].distance>.15&&!evidence.heavy[1].lodged);
+evidence.heavy=e.EVOLUTION.map(stage=>testHeavy(stage.xp));
+assert.ok(evidence.heavy.slice(0,2).every(test=>test.distance===0&&test.lodged));
+assert.ok(evidence.heavy.slice(2).every(test=>test.distance>.15&&!test.lodged));
+{
+  const heavy={x:.66,z:3.63,yaw:-.31};
+  for(const loose of [false,true]){
+    const w=new e.LagoonPhysics();
+    new e.LagoonAdventure(w,{xp:e.EVOLUTION[2].xp,loose,heavy});
+    assert.equal(w.heavy.lodged,!loose);
+    if(loose)assert.deepEqual([w.heavy.x,w.heavy.z,w.heavy.yaw],[heavy.x,heavy.z,heavy.yaw]);
+    else assert.ok(w.heavy.x+w.heavy.length/2<w.rocks[1].x-w.rocks[1].radius-w.croc.length*.5);
+  }
+}
 {
   // Two older body sizes reached this recess in extended steering tests.
   // A single cardinal stick direction must be sufficient to leave it.

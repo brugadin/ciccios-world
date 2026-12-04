@@ -5,11 +5,8 @@ function foliageSegment(a){
 function gameWater(ink,pose,t,detail){
   const game=pose.adventure;if(!game)return;
   const mint=[.73,1,.77],amber=[1,.78,.27],cream=[1,.94,.65];
-  if(pose.heavy){
-    const log=pose.heavy;ring(ink,log.x,log.z,log.length*.53,log.radius*1.24,t,.82,.31,.017,mint,2.8);
-  }
   const near=game.target;
-  if(near&&!near.captured&&!near.until&&game.guides!==false){
+  if(near&&near.kind!=='sandcrab'&&!near.captured&&!near.until&&game.guides!==false){
     const r=FAUNA[near.kind].width*.50;
     for(const side of [-1,1])ink.stroke(12,.023,amber,.77,k=>{
       const b=side*(.34+.34*Math.sin(t*2.2))+(side<0?Math.PI:0)+k*1.12;
@@ -44,7 +41,7 @@ function gameWater(ink,pose,t,detail){
 }
 function gameCards(game,t,underwater,surfaceCast,air,finish){
   for(const f of game.population){
-    if(f.until>0)continue;
+    if(f.until>0||f.kind==='sandcrab')continue;
     const s=FAUNA[f.kind],meal=game.hunt?.f===f?game.hunt.age:0;
     if(meal>=.40)continue;
     const shrink=meal?1-.82*smooth(.12,.40,meal):1;

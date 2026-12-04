@@ -11,12 +11,18 @@ class LagoonAdventure {
       phase:this.random()*6.283,state:'wander',hide:0,until:0,captured:false,displayX:x,displayZ:z}));
     this.visitor={...this.population[0],id:this.population.length,visitor:true,until:Infinity};
     this.population.push(this.visitor);this.lastInvitation=-20;
+    this.shoreAnimals=makeShoreAnimals();
+    for(const [x,z,phase] of [[4.13,-3.14,.8],[5.91,-2.33,2.4]]){
+      this.population.push({...this.population[0],id:this.population.length,kind:'sandcrab',x,z,hx:x,hz:z,phase,gait:0});
+    }
     world.bounds={...HABITAT.bounds};world.solidScenery=world.rocks.concat(HABITAT.ledges);
     world.configure(this.build);
-    world.heavy=LagoonPhysics.body(.66,3.63,-.31,2.19,.29,5.1);
+    // Leave room for a growing crocodile to turn between the trunk and gate stones.
+    world.heavy=LagoonPhysics.body(-1.85,3.05,-.08,3.14,.36,5.1);
     world.counters.heavyPushes=0;
-    for(const k of ['croc','log','heavy'])if(saved?.[k])Object.assign(world[k],saved[k]);
-    world.heavy.lodged=!(saved?.loose&&this.build.stage>=2);
+    for(const k of ['croc','log'])if(saved?.[k])Object.assign(world[k],saved[k]);
+    world.heavy.lodged=!(saved?.loose&&this.build.stage>=LagoonPhysics.heavyStage);
+    if(!world.heavy.lodged&&saved.heavy)Object.assign(world.heavy,saved.heavy);
     if(world.heavy.lodged){world.heavy.invMass=0;world.heavy.invI=0;}
     world.prevHeavy={...world.heavy};
     if(this.build.stage===3)this.inviteSunfin();
@@ -40,6 +46,7 @@ class LagoonAdventure {
   invitePrey(w){
     const f=this.visitor,a=w.croc,co=Math.cos(a.yaw),si=Math.sin(a.yaw);
     const wait=this.build.stage===0?5.8:9.4;
+    if(shoreAmount(a.x,a.z)>.4)return;
     if(f.captured||w.time-this.lastInvitation<wait||this.moveWindow<=0||this.hungerTime<wait-.95*this.assist)return;
     if(!f.until&&w.time-f.emerged<5)return;
     const snout=a.length*.432;
@@ -47,6 +54,7 @@ class LagoonAdventure {
     for(const lateral of [.28,-.28,.62,-.62,0]){
       const x=CW_LIMIT(a.x+co*(snout+.38)-si*lateral,w.bounds.left+.18,w.bounds.right-.18);
       const z=CW_LIMIT(a.z+si*(snout+.38)+co*lateral,w.bounds.back+.18,w.bounds.front-.18);
+      if(z<shoreEdge(x)+.22)continue;
       let dist=Math.min(...w.solidScenery.map(r=>Math.hypot(x-r.x,z-r.z)-r.radius));
       for(const log of [w.log,w.heavy]){
         const lx=Math.cos(log.yaw),lz=Math.sin(log.yaw),h=CW_LIMIT((x-log.x)*lx+(z-log.z)*lz,-log.half,log.half);
@@ -66,6 +74,7 @@ class LagoonAdventure {
   }
   moveAnimals(w,dt){
     const body=w.croc,t=w.time,skill=1.32-this.assist*.65;
+    stepShoreAnimals(this,w,dt);
     for(const f of this.population){
       if(f.captured)continue;
       if(f.visitor){
@@ -75,6 +84,9 @@ class LagoonAdventure {
       if(f.until>0){
         if(t<f.until)continue;
         f.until=0;f.x=f.hx+(this.random()-.5)*.48;f.z=f.hz+(this.random()-.5)*.43;f.state='wander';
+      }
+      if(f.kind==='sandcrab'){
+        stepSandCrab(f,body,t,dt);continue;
       }
       const s=FAUNA[f.kind],dx=f.x-body.x,dz=f.z-body.z,dist=Math.max(.04,Math.hypot(dx,dz));
       const cruise=t*(s.kind==='royal'?.29:.36)+f.phase;
@@ -128,6 +140,9 @@ class LagoonAdventure {
         const rx=f.x-r.x,rz=f.z-r.z,d=Math.hypot(rx,rz),rad=r.radius+.13;
         if(d<rad&&d>.0001){f.x=r.x+rx/d*rad;f.z=r.z+rz/d*rad;}
       }
+      // Shoals, startled frogs and the golden sunfin stay on the water side
+      // of the painted tide line, including during their scripted approaches.
+      f.z=Math.max(f.z,shoreEdge(f.x)+.23);
       if(Math.abs(f.vx)>.09)f.fx=Math.sign(f.vx);
     }
   }
@@ -172,9 +187,11 @@ class LagoonAdventure {
     if(this.aiClock>=1/30-1e-7){this.invitePrey(w);this.moveAnimals(w,this.aiClock);this.aiClock=0;}
     const mouthX=body.x+co*1.3*s.size,mouthZ=body.z+si*1.3*s.size;
     let nearest=null,priority=Infinity,mouthDistance=Infinity,within=null,closest=Infinity;
+    const onBeach=shoreAmount(body.x,body.z)>.65;
     for(const f of this.population){
       if(f.until>0||f.captured||(f.visitor&&w.time-f.emerged<.28))continue;
       const mx=f.x-mouthX,mz=f.z-mouthZ,d=Math.hypot(mx,mz);
+      if(onBeach&&f.kind!=='sandcrab'&&d>s.reach+.55)continue;
       if(this.isEdible(f)){
         if(d<closest&&!(f.kind==='sunfin'&&this.sunLeap>0)){closest=d;within=f;}
         const facing=(f.x-body.x)*co+(f.z-body.z)*si;
@@ -228,6 +245,7 @@ class LagoonAdventure {
   behaviour(){return this.stun>0?'startled':this.recovering>0?'recovering':this.hunt?(this.hunt.age<.4?'bite':'swallow'):this.moveWindow>0?'hunt':'float';}
   snapshot(){return {xp:this.xp,eaten:this.eaten,stage:this.build.stage,crowned:this.crowned,health:this.health,assist:this.assist,
     activeTime:this.activeTime,sunVisits:this.sunVisits,discovered:[...this.discovered],behaviour:this.behaviour(),jaw:this.jaw,throat:this.throat,target:this.target?.id??null,
+    shoreAnimals:this.shoreAnimals.map(({kind,size,x,z,state})=>({kind,size,x,z,state})),
     animals:this.population.map(f=>({id:f.id,kind:f.kind,x:f.x,z:f.z,edible:this.isEdible(f),visible:!f.until,state:f.state})),events:this.events.slice(-12)};}
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=LagoonAdventure;

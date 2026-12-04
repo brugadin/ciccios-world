@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 function engine(){
   const box=vm.createContext({console});
-  for(const s of ['game-data','physics','scene','swimmer','adventure','save','strings','performance'])
+  for(const s of ['game-data','physics','scene','swimmer','shore-wildlife','adventure','save','strings','performance'])
     vm.runInContext(fs.readFileSync(path.join(root,'src',s+'.js'),'utf8'),box,{filename:s+'.js'});
   return vm.runInContext('({LagoonPhysics,LagoonAdventure,SwimmerRig,LagoonSave,EVOLUTION,FAUNA,buildFor,stageFor,gameLanguage,FrameDirector})',box);
 }
@@ -12,7 +12,7 @@ function engine(){
 function pilot(game,physics,time){
   const a=physics.croc,stage=game.stage,tipX=a.x+Math.cos(a.yaw)*a.length*.42,tipZ=a.z+Math.sin(a.yaw)*a.length*.42;
   const targets=game.animals.filter(f=>f.visible&&f.edible&&f.state!=='away');
-  const weight={minnow:2,tadpole:2,skimmer:3,stripe:4,froglet:4,shrimp:4,crab:6,coral:7,sunfin:11};
+  const weight={minnow:2,tadpole:2,skimmer:3,stripe:4,froglet:4,shrimp:4,crab:6,coral:7,sunfin:11,sandcrab:3};
   function cost(f){return Math.hypot(f.x-tipX,f.z-tipZ)-.25*weight[f.kind]-(stage===3&&f.kind==='sunfin'?100:0);}
   targets.sort((x,y)=>cost(x)-cost(y));let target=targets[0]||{x:-2,z:.3};
   let best=-Infinity,winner=0;

@@ -6,12 +6,13 @@ function swimmerWaterMarks(ink, pose, t) {
   // slender crease follows the same spine hinges as the illustrated body.
   const a = pose.a;
   for (const side of [-1,1]) {
+    if(a.ground>=1)break;
     for (const [start,end,shade,width,alpha] of [
       [-1.28,-.76,FOAM.blue,.020,.65],
       [-.67,.05,FOAM.mint,.022,.83],
       [.13,.57,FOAM.blue,.018,.78]
     ]) {
-      ink.stroke(14,width,shade,alpha,k => {
+      ink.stroke(14,width,shade,alpha*(1-a.ground),k => {
         const x = start + (end-start)*k;
         const halfWidth = .081 + .244*smooth(-1.38,.16,x) - .070*smooth(.28,.62,x);
         const z = side*(halfWidth + .045 + .016*Math.sin(k*Math.PI));

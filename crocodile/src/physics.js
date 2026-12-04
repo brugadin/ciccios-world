@@ -2,6 +2,11 @@
    rotates +X toward +Z. The fixed tick is independent of the drawing profile. */
 class LagoonPhysics {
   static tick = 1 / 120;
+  static heavyStage = 2;
+  static pushCue(body,stage) {
+    if (!body.mass) return 'fixed';
+    return body.lodged && stage < LagoonPhysics.heavyStage ? 'grow' : 'push';
+  }
   constructor() {
     this.rocks = [
       {x:3.68,z:-.95,radius:.83},
@@ -26,12 +31,12 @@ class LagoonPhysics {
     this.pendingStroke=false;this.strokeHeld=false;this.nextStroke=0;this.lastBrace=-1;
     this.prevCroc={...this.croc}; this.prevLog={...this.log};this.previousTime=0;
   }
-  currentAt(x,z) {
+  currentAt(x,z,land=this.growth?shoreAmount(x,z):0) {
     // A still practice pool feeds a current through the two pillars. The
     // cross-stream gradient gives the two log ends different water velocities.
     const enter=Math.max(0,Math.min(1,(x-.12)/2.8));
     const center=.675+.36*Math.sin((x-3.68)*.8);
-    const stream=enter*enter*(3-2*enter)*Math.exp(-.46*(z-center)**2);
+    const stream=(1-land)*enter*enter*(3-2*enter)*Math.exp(-.46*(z-center)**2);
     return {x:.92*stream,z:stream*(.12*Math.cos((x-3.68)*.80)-.31*(z-center))};
   }
   advance(deltaSeconds,input={},afterStep) {
@@ -66,7 +71,8 @@ class LagoonPhysics {
       contacts:this.contacts.slice(),counters:{...this.counters},finishCount:this.finishCount};
   }
   drive(dx,dz,dt) {
-    const a=this.croc,water=this.currentAt(a.x,a.z);
+    const a=this.croc,land=this.growth?shoreAmount(a.x,a.z):0;
+    const water=this.currentAt(a.x,a.z,land);
     const strength=Math.hypot(dx,dz),co=Math.cos(a.yaw),si=Math.sin(a.yaw);
     let error=0;
     if(strength>.015) {
@@ -79,8 +85,8 @@ class LagoonPhysics {
     const throttle=strength*(.15+.85*Math.max(0,Math.cos(error)));
     const relativeFwd=(a.vx-water.x)*co+(a.vz-water.z)*si;
     const relativeSide=-(a.vx-water.x)*si+(a.vz-water.z)*co;
-    const forceFwd=6.6*throttle*(this.growth?.thrust??1)-relativeFwd*(1.48+.19*Math.abs(relativeFwd));
-    const forceSide=-3.55*relativeSide;
+    const forceFwd=6.6*throttle*(this.growth?.thrust??1)-relativeFwd*(1.48+1.24*land+.19*Math.abs(relativeFwd));
+    const forceSide=-(3.55+3.9*land)*relativeSide;
     a.vx+=(co*forceFwd-si*forceSide)*dt; a.vz+=(si*forceFwd+co*forceSide)*dt;
     if(this.growth&&strength>.12){
       // Scull sideways or back away while turning in a narrow channel.
@@ -96,7 +102,7 @@ class LagoonPhysics {
       }
     }
     if(this.pendingStroke&&this.time>=this.nextStroke) {
-      const kick=1.10*(this.growth?.thrust??1);a.vx+=co*kick;a.vz+=si*kick;a.stroke=1;this.nextStroke=this.time+.53;
+      const kick=(1.10-.45*land)*(this.growth?.thrust??1);a.vx+=co*kick;a.vz+=si*kick;a.stroke=1;this.nextStroke=this.time+.53;
     }
     this.pendingStroke=false;
     a.stroke*=Math.exp(-4.6*dt);a.brace*=Math.exp(-3.4*dt);
@@ -200,7 +206,12 @@ class LagoonPhysics {
       const x=a.x+arm*co,z=a.z+arm*si,r=a.radius;
       if(x-r<bounds.left)this.resolve(a,null,-1,0,x-r,z,bounds.left-x+r,name+'-bank');
       if(x+r>bounds.right)this.resolve(a,null,1,0,x+r,z,x+r-bounds.right,name+'-bank');
-      if(z-r<bounds.back)this.resolve(a,null,0,-1,x,z-r,bounds.back-z+r,name+'-bank');
+      let back=bounds.back;
+      if(this.growth&&x>1.85){
+        // The crocodile climbs the bank. Floating wood stops at wet sand.
+        back=name==='croc'?shoreBack(x):Math.max(back,shoreEdge(x));
+      }
+      if(z-r<back)this.resolve(a,null,0,-1,x,z-r,back-z+r,name+'-bank');
       if(z+r>bounds.front)this.resolve(a,null,0,1,x,z+r,z+r-bounds.front,name+'-bank');
     }
   }
@@ -254,7 +265,7 @@ class LagoonPhysics {
       if(this.heavy){
         const b=this.heavy,q=LagoonPhysics.closest(this.croc,b);
         const depth=this.croc.radius+b.radius-Math.hypot(q[2]-q[0],q[3]-q[1]);
-        if(b.lodged&&depth>0&&this.growth.stage>=2&&Math.hypot(dx,dz)>.35){
+        if(b.lodged&&depth>0&&LagoonPhysics.pushCue(b,this.growth.stage)==='push'&&Math.hypot(dx,dz)>.35){
           b.lodged=false;b.invMass=1/b.mass;b.invI=12/(b.mass*(b.length*b.length+4*b.radius*b.radius));
         }
         this.rounded(this.croc,b,...q,b.radius,'croc-heavy');

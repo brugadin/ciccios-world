@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const LagoonPhysics = require('../src/physics.js');
 const {SwimmerRig, samplePaddles} = require('../src/swimmer.js');
+const {engine} = require('./common.cjs');
 
 function replay(hz) {
   const reference = new LagoonPhysics();
@@ -52,5 +53,32 @@ function replay(hz) {
 }
 
 const runs = [30, 60, 120].map(replay);
+
+// Start on the sand at each growth stage and steer toward open water. Read
+// the same interpolated feet that the two renderers receive each frame.
+const shore = engine();
+for (const stage of shore.EVOLUTION) {
+  const world = new shore.LagoonPhysics();
+  new shore.LagoonAdventure(world, {xp:stage.xp,croc:{x:5.25,z:-3.50,yaw:Math.PI/2}});
+  const rig = new shore.SwimmerRig(world);
+  let dryStride = false, crossing = false, wakeResumed = false, lastGround = 1;
+  for (let frame = 0; frame < 360; frame++) {
+    const pose = world.advance(1/120, {dz:1}, (w, dx, dz, dt) => rig.step(w, dx, dz, dt));
+    const {a,wake} = rig.pose(world, pose);
+    assert.ok(Math.abs(a.ground - lastGround) < .12, stage.id + ' shoreline transition');
+    lastGround = a.ground;
+    if (a.ground === 1) {
+      assert.equal(wake.k, 0);
+      assert.equal(a.swim, 0);
+      assert.ok(a.y > .10);
+      const feet = a.paddles;
+      assert.equal(feet[1], feet[10]);
+      assert.equal(feet[4], feet[7]);
+      if (Math.abs(feet[1] - feet[4]) > .12) dryStride = true;
+    } else if (a.ground > 0) crossing = true;
+    else if (a.swim > .5 && wake.k > .1) wakeResumed = true;
+  }
+  assert.ok(dryStride && crossing && wakeResumed, stage.id + ' walks, wades and swims');
+}
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({runs}, null, 2) + '\n');
 console.log(JSON.stringify({runs}));

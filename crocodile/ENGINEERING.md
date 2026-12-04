@@ -8,6 +8,8 @@ The new game runs directly on the Living Canvas 0.5 water-plane solver, sculpt, 
 
 The preserved 0.5 HTML in `baseline/` has SHA-256 `f13d543c48ec64546be280a0cea8206bfca0097d726591a0201093aad1631812`.
 
+The sandy bank to the right of the waterfall uses one shoreline profile in `game-data.js`. The painting, physics, tap destinations and shore wildlife use that profile. As the crocodile crosses the waterline, the rig blends its paddle stroke into a walk driven by distance travelled. WebGL and Canvas use the same feet, wildlife poses and cached beach artwork. Object signs project the collision bodies into the camera view and use the same growth threshold as the heavy branch.
+
 A long playthrough found that an almost-grown swimmer could wedge behind the far gate rock. The art showed clear water beyond the old rectangular limit. Extending the playable bank by 0.70 m at the back and 0.25 m on the right gave the full-sized capsule room to turn. Reversing or steering toward the front now clears that recess under ordinary swimming forces. The deterministic regression starts at three previously awkward approaches with two adult body sizes.
 
 ## Where the gameplay lives
@@ -67,6 +69,7 @@ Run `node tests/loop.cjs`, `node tests/pacing.cjs`, `node tests/discovery.cjs` a
 ```sh
 node tests/input-and-render.cjs dist/index.html output desktop
 node tests/input-and-render.cjs dist/index.html output controller
+node tests/shore-browser.cjs dist/index.html output
 node tests/adventure-browser.cjs dist/index.html output adventure 420
 node tests/adventure-browser.cjs dist/index.html output performance 180
 node tests/adventure-browser.cjs dist/index.html output peak 60
