@@ -65,5 +65,7 @@ class PropCues {
     }
     this.mark('light-log',pose.log,pose.log.radius+.12,pose.croc,stage,lang);
     if(pose.heavy)this.mark('heavy-log',pose.heavy,pose.heavy.radius+.12,pose.croc,stage,lang);
+    for(const r of pose.beachRocks||[])this.mark(r.id,r,r.radius*.80,pose.croc,stage,lang);
+    for(const b of pose.beachProps||[])this.mark(b.id,b,b.radius*(1+shoreAmount(b.x,b.z))+.06,pose.croc,stage,lang);
   }
 }

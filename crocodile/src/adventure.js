@@ -16,7 +16,9 @@ class LagoonAdventure {
       [12.42,1.05,3.1],[16.22,-.76,1.6],[19.65,2.1,5.1]]){
       this.population.push({...this.population[0],id:this.population.length,kind:'sandcrab',x,z,hx:x,hz:z,phase,gait:0});
     }
-    world.bounds={...HABITAT.bounds};world.solidScenery=world.rocks.concat(HABITAT.ledges);
+    world.bounds={...HABITAT.bounds};
+    world.initBeach(saved?.beachProps);
+    world.solidScenery=world.rocks.concat(HABITAT.ledges,BEACH_ROCKS);
     world.configure(this.build);
     // Leave room for a growing crocodile to turn between the trunk and gate stones.
     world.heavy=LagoonPhysics.body(-1.85,3.05,-.08,3.14,.36,5.1);
@@ -87,7 +89,7 @@ class LagoonAdventure {
         f.until=0;f.x=f.hx+(this.random()-.5)*.48;f.z=f.hz+(this.random()-.5)*.43;f.state='wander';
       }
       if(f.kind==='sandcrab'){
-        stepSandCrab(f,body,t,dt);continue;
+        stepSandCrab(f,body,t,dt,w.beachObstacles);continue;
       }
       const s=FAUNA[f.kind],dx=f.x-body.x,dz=f.z-body.z,dist=Math.max(.04,Math.hypot(dx,dz));
       const cruise=t*(s.kind==='royal'?.29:.36)+f.phase;

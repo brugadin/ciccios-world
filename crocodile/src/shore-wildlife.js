@@ -14,7 +14,7 @@ function makeShoreAnimals(){
     gait:0,flight:0,state:'wander'}));
 }
 
-function stepBeachWalker(f,dt,tx,tz,speed){
+function stepBeachWalker(f,dt,tx,tz,speed,obstacles){
   // Keep the entire footprint on the bank, even when a visitor shies away
   // from the player at the edge of its roaming patch.
   const right=HABITAT.bounds.right-.5*(f.size||FAUNA.sandcrab.width);
@@ -26,6 +26,17 @@ function stepBeachWalker(f,dt,tx,tz,speed){
   f.vx+=(dx*factor-f.vx)*blend;f.vz+=(dz*factor-f.vz)*blend;
   f.x=CW_LIMIT(f.x+f.vx*dt,3.8,right);
   f.z=CW_LIMIT(f.z+f.vz*dt,shoreBack(f.x)+.20,shoreEdge(f.x)-.36);
+  for(const b of obstacles){
+    const clearance=b.radius+(f.size||FAUNA.sandcrab.width)*.24,half=b.half||0;
+    if(Math.abs(f.x-b.x)>half+clearance)continue;
+    const co=Math.cos(b.yaw||0),si=Math.sin(b.yaw||0);
+    const arm=CW_LIMIT((f.x-b.x)*co+(f.z-b.z)*si,-half,half);
+    const x=b.x+arm*co,z=b.z+arm*si,dx=f.x-x,dz=f.z-z,d=Math.hypot(dx,dz);
+    if(d<clearance){
+      f.x=CW_LIMIT(x+(d>.001?dx/d:1)*clearance,3.8,right);
+      f.z=CW_LIMIT(z+(d>.001?dz/d:0)*clearance,shoreBack(f.x)+.20,shoreEdge(f.x)-.36);
+    }
+  }
   if(Math.abs(f.vx)>.055)f.fx=Math.sign(f.vx);
   f.gait+=Math.hypot(f.vx,f.vz)*dt;
 }
@@ -49,17 +60,17 @@ function stepShoreAnimals(game,world,dt){
       tx+=dx/Math.max(.1,d)*.78;tz+=dz/Math.max(.1,d)*.64;
       pace=f.kind==='sandpiper'?.95:.53;
     }
-    stepBeachWalker(f,dt,tx,tz,pace);
+    stepBeachWalker(f,dt,tx,tz,pace,world.beachObstacles);
   }
 }
 
-function stepSandCrab(f,b,t,dt){
+function stepSandCrab(f,b,t,dt,obstacles){
   const phase=t*.69+f.phase,dx=f.x-b.x,dz=f.z-b.z;
   const flee=Math.hypot(dx,dz)<1.42;
   f.state=flee?'scuttle':'forage';
   const tx=f.hx+.23*Math.cos(phase)+(flee?Math.sign(dx)*.34:0);
   const tz=f.hz+.14*Math.sin(phase);
-  stepBeachWalker(f,dt,tx,tz,flee?.39:.18);
+  stepBeachWalker(f,dt,tx,tz,flee?.39:.18,obstacles);
 }
 
 // Equal-sized cells preserve the animal's registration and feet between poses.

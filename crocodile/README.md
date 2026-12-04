@@ -36,13 +36,15 @@ Head for the sand to the right of the waterfall, then keep walking right. The ca
 
 Sand crabs scuttle along the waterline. Approach a sandpiper to see it flutter or visit a tortoise to see it tuck into its shell. Out on the eastern beach, look for a capybara and its calf.
 
-![The crocodile on the eastern beach with sand crabs, sandpipers and a capybara family below the stone arch.](docs/eastern-beach.jpg)
+Look for pale shells beside the boulders and golden ripples in the soft sand. Ciccio takes a slower stride across the ripples. There is firm sand around each patch and room to walk behind the obstacles at every size. Push a coconut with your snout to send it rolling, then try the fallen palm trunk when you grow Mighty. Your next visit picks up with the coconuts and trunk where you left them.
+
+![A baby crocodile and a capybara family above a shell bed. An arrow marks a loose coconut, a lock marks the palm trunk and a hand marks a boulder.](docs/eastern-beach.jpg)
 
 | Sign | What to try |
 | --- | --- |
-| Double arrow ↔ | Push the wood. Even a hatchling can turn the floating log by nudging one end. |
-| Padlock | Come back as a Mighty crocodile. The lock turns into a double arrow when the heavy branch is yours to move. |
-| Raised hand | Go around the gate rock. It stays put at every size. |
+| Double arrow ↔ | Even a hatchling can roll a coconut or turn the floating log by nudging one end. |
+| Padlock | Come back as a Mighty crocodile. The lock on the heavy branch and the fallen palm turns into a double arrow when you can move them. |
+| Raised hand | Walk or swim around the rock. The grassy boulders and gate rocks stay put at every size. |
 
 ## Four ways to grow
 

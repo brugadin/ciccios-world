@@ -161,6 +161,7 @@
       art=Object.fromEntries(await Promise.all(Object.entries(EMBEDDED_ART).map(async([k,v])=>[k,await image(v)])));
       art.frame=openFrameEdge(art.frame);
       art.beach=paintBeach(art);
+      art.coconuts=paintCoconuts();
       scene=makeScene();started=true;
       try{renderer=new LagoonGL(glSurface,art,scene);}catch(e){compatibility(e);}
       $('notice').hidden=true;resize();restart();

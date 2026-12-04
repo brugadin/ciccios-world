@@ -12,7 +12,7 @@ GAME_TITLE = "Ciccio's Crocodile"
 SOURCES = ("game-data", "physics", "scene", "beach", "shaders", "foam", "performance", "gl-support",
            "sculpt", "skin-paint", "swimmer", "body-shape", "volume", "swimmer-water",
            "shore-wildlife", "adventure", "game-water", "save", "strings", "audio", "interface",
-           "play-props", "renderer", "fallback", "controls", "prop-cues", "app")
+           "beach-props", "play-props", "renderer", "fallback", "controls", "prop-cues", "app")
 IMAGES = {"floor": "floor.webp", "bank": "bank.webp", "frame": "frame.webp",
           "cast": "fauna.webp", "shoreCast": "shore-wildlife.webp", "eastGlade": "east-glade.webp",
           "field": "water-field.png", "shore": "shore.png", "wake": "wake.webp"}

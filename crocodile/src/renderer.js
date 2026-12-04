@@ -20,7 +20,7 @@ class LagoonGL{
       form:compile('Skinned painted relief',RELIEF_VS,RELIEF_FS),cast:compile('Wildlife atlas',CAST_VS,CAST_FS),
       stroke:compile('Watercolour crests',STROKE_VS,STROKE_FS),wake:compile('Traveling foam cel',WAKE_VS,WAKE_FS)};
     this.shaderPrograms=Object.values(this.pass).map(x=>x.label);
-    this.samplers={floor:0,bank:1,frame:2,beach:3,cast:4,field:5,shore:6,wake:7,shoreCast:12};
+    this.samplers={floor:0,bank:1,frame:2,beach:3,cast:4,field:5,shore:6,wake:7,shoreCast:12,coconuts:13};
     this.textures=Object.entries(this.samplers).map(([name,i])=>rgbaTexture(gl,art[name],i,name==='field'));
     this.textureBytes=this.textures.reduce((sum,tex)=>sum+tex.bytes,0);
     for(const p of Object.values(this.pass)){
@@ -138,10 +138,12 @@ class LagoonGL{
     propWaterMarks(this.ink,pose,t);this.strokes();
     this.screen(p.beach,...BEACH_RECT,1);
     this.ink.reset();gameWater(this.ink,pose,t,profile.finish);
+    beachPropShadows(this.ink,pose,cameraX,this.extent[0]);
     if(this.ink.count)this.strokes();
     gl.enable(gl.DEPTH_TEST);gl.depthMask(true);this.forms(poses,false);
     this.playHero.contactShadow(this,pose.a);
     this.playProps.draw(this,pose,0);this.playHero.draw(this,pose.a,false);
+    this.sprites(pose.beachProps.filter(b=>b.kind==='coconut').map(coconutCard),false,this.samplers.coconuts);
     gl.depthMask(false);
     gl.enable(gl.DEPTH_TEST);this.sprites(poses.surfaceCast);this.sprites(poses.air);
     this.sprites(poses.landCast,false,this.samplers.shoreCast);

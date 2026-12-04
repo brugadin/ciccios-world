@@ -29,6 +29,28 @@ const NURSERY = [
 const HABITAT = {id:'sunfall',bounds:{left:-6.25,right:21.5,back:-3.25,front:4.95},
   ledges:[{x:-2.58,z:-3.84,radius:1.32},{x:-5.75,z:4.8,radius:1.10},{x:5.87,z:5.15,radius:1.06}],
   assist:{min:.08,max:.88}};
+// Leave a continuous lane of firm sand behind the shell beds and driftwood.
+const BEACH_ROCKS = [
+  {id:'shell-rock',x:11.75,z:.65,radius:.85},
+  {id:'grove-rock',x:20.55,z:-.28,radius:.94}
+];
+const BEACH_PROPS = [
+  {id:'cove-coconut',kind:'coconut',x:9.55,z:-2.06,yaw:0,radius:.26,length:.52,mass:.43,minStage:0},
+  {id:'palm-trunk',kind:'trunk',x:15.10,z:.63,yaw:-.32,radius:.40,length:3.26,mass:5.6,minStage:2},
+  {id:'grove-coconut',kind:'coconut',x:18.28,z:.08,yaw:0,radius:.31,length:.62,mass:.64,minStage:0}
+];
+const SAND_DRIFTS=[
+  {x:10.12,z:-1.55,rx:2.05,rz:1.16},
+  {x:16.68,z:-2.03,rx:2.40,rz:1.27}
+];
+function looseSand(x,z){
+  for(const d of SAND_DRIFTS){
+    if(Math.abs(x-d.x)>=d.rx)continue;
+    const r=((x-d.x)/d.rx)**2+((z-d.z)/d.rz)**2;
+    if(r<1)return beachEase(1-r);
+  }
+  return 0;
+}
 const CW_LIMIT=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
 const CW_LERP=(a,b,f)=>a+(b-a)*f;
 // Water is on the positive-Z side of the crescent. Metres in this same

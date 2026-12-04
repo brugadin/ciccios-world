@@ -5,7 +5,8 @@ class LagoonPhysics {
   static heavyStage = 2;
   static pushCue(body,stage) {
     if (!body.mass) return 'fixed';
-    return body.lodged && stage < LagoonPhysics.heavyStage ? 'grow' : 'push';
+    const needed=body.minStage??(body.lodged?LagoonPhysics.heavyStage:0);
+    return stage<needed?'grow':'push';
   }
   constructor() {
     this.rocks = [
@@ -19,6 +20,15 @@ class LagoonPhysics {
     return {x,z,yaw,length,radius,mass,half:length*.5-radius,
       invMass:1/mass, invI:12/(mass*(length*length+4*radius*radius)),
       vx:0,vz:0,omega:0};
+  }
+  initBeach(saved) {
+    this.beachProps=BEACH_PROPS.map(site=>{
+      const b=LagoonPhysics.body(site.x,site.z,site.yaw,site.length,site.radius,site.mass);
+      Object.assign(b,{id:site.id,kind:site.kind,minStage:site.minStage,roll:0},saved?.[site.id]);
+      return b;
+    });
+    this.beachObstacles=[...BEACH_ROCKS,...this.beachProps];
+    this.prevBeach=this.beachProps.map(b=>({...b}));
   }
   reset() {
     this.croc=LagoonPhysics.body(-3.1,.75,0,3.05,.315,2.5);
@@ -53,6 +63,7 @@ class LagoonPhysics {
     while(this.accum+1e-10>=LagoonPhysics.tick) {
       Object.assign(this.prevCroc,this.croc); Object.assign(this.prevLog,this.log);
       if(this.heavy)Object.assign(this.prevHeavy,this.heavy);
+      if(this.beachProps)for(let i=0;i<this.beachProps.length;i++)Object.assign(this.prevBeach[i],this.beachProps[i]);
       this.previousTime=this.time;this.step(dx,dz,LagoonPhysics.tick);
       if(afterStep)afterStep(this,dx,dz,LagoonPhysics.tick);
       this.accum=Math.max(0,this.accum-LagoonPhysics.tick);
@@ -70,6 +81,7 @@ class LagoonPhysics {
     return {time:this.previousTime+(this.time-this.previousTime)*t,
       croc:interpolate(this.prevCroc,this.croc,[...fields,'phase','swim','brace','turn','stroke']),
       log:interpolate(this.prevLog,this.log,fields),...(this.heavy?{heavy:interpolate(this.prevHeavy,this.heavy,fields)}:{}),rocks:this.rocks,
+      ...(this.beachProps?{beachRocks:BEACH_ROCKS,beachProps:this.beachProps.map((b,i)=>interpolate(this.prevBeach[i],b,[...fields,'roll']))}:{}),
       gap:{...this.gap,current:this.currentAt(this.gap.x,this.gap.z)},
       contacts:this.contacts.slice(),counters:{...this.counters},finishCount:this.finishCount};
   }
@@ -88,7 +100,8 @@ class LagoonPhysics {
     const throttle=strength*(.15+.85*Math.max(0,Math.cos(error)));
     const relativeFwd=(a.vx-water.x)*co+(a.vz-water.z)*si;
     const relativeSide=-(a.vx-water.x)*si+(a.vz-water.z)*co;
-    const forceFwd=6.6*throttle*(this.growth?.thrust??1)-relativeFwd*(1.48+1.24*land+.19*Math.abs(relativeFwd));
+    const sand=land>0?looseSand(a.x,a.z)*land:0;
+    const forceFwd=6.6*throttle*(this.growth?.thrust??1)-relativeFwd*(1.48+1.24*land+.82*sand+.19*Math.abs(relativeFwd));
     const forceSide=-(3.55+3.9*land)*relativeSide;
     a.vx+=(co*forceFwd-si*forceSide)*dt; a.vz+=(si*forceFwd+co*forceSide)*dt;
     if(this.growth&&strength>.12){
@@ -115,6 +128,13 @@ class LagoonPhysics {
     a.phase+=(.77+4.1*a.swim+.44*Math.abs(relativeFwd))*(this.growth?1.13-.25*this.growth.age:1)*dt;
   }
   configure(growth){
+    if(this.beachProps&&growth.stage!==this.growth?.stage){
+      for(const b of this.beachProps){
+        const movable=LagoonPhysics.pushCue(b,growth.stage)==='push';
+        b.invMass=movable?1/b.mass:0;
+        b.invI=movable?12/(b.mass*(b.length*b.length+4*b.radius*b.radius)):0;
+      }
+    }
     this.growth=growth;
     const a=this.croc;
     a.length=3.05*growth.size;a.radius=.315*growth.size*(.88+.26*growth.age);
@@ -160,8 +180,8 @@ class LagoonPhysics {
       this.croc.contact=hit;this.lastBrace=this.time;
     }
     if(impulse>.035 && this.time-(this.lastContactTime[kind]??-10)>.27){
-      const field=kind==='croc-log'?'logPushes':kind==='croc-heavy'?'heavyPushes':kind.endsWith('rock')?'rockHits':'bankHits';
-      this.counters[field]++;
+      const field=kind==='croc-log'?'logPushes':kind==='croc-heavy'?'heavyPushes':kind.endsWith('rock')?'rockHits':kind.endsWith('bank')?'bankHits':null;
+      if(field)this.counters[field]++;
     }
     this.lastContactTime[kind]=this.time;
   }
@@ -200,6 +220,7 @@ class LagoonPhysics {
   scenery(a,name){
     let co=Math.cos(a.yaw),si=Math.sin(a.yaw);
     for(const r of (this.solidScenery||this.rocks)){
+      if(Math.abs(r.x-a.x)>a.half+r.radius+a.radius)continue;
       const s=Math.max(-a.half,Math.min(a.half,(r.x-a.x)*co+(r.z-a.z)*si));
       this.rounded(a,null,a.x+s*co,a.z+s*si,r.x,r.z,r.radius,name+'-rock');
     }
@@ -212,7 +233,7 @@ class LagoonPhysics {
       let back=bounds.back;
       if(this.growth&&x>1.85){
         // The crocodile climbs the bank. Floating wood stops at wet sand.
-        back=name==='croc'?shoreBack(x):Math.max(back,shoreEdge(x));
+        back=name==='croc'||name==='beach'?shoreBack(x):Math.max(back,shoreEdge(x));
       }
       if(z-r<back)this.resolve(a,null,0,-1,x,z-r,back-z+r,name+'-bank');
       const front=this.growth?shoreFront(x):bounds.front;
@@ -239,6 +260,25 @@ class LagoonPhysics {
     }
     return [low,high];
   }
+  moveBeachProps(dt){
+    for(const b of this.beachProps){
+      if(!b.invMass)continue;
+      const land=shoreAmount(b.x,b.z);
+      if(land<1)this.drift(dt,b);
+      const drag=Math.exp(-dt*land*(b.kind==='coconut'?2.1:4.8));
+      b.vx*=drag;b.vz*=drag;b.omega*=drag;
+      b.x+=b.vx*dt;b.z+=b.vz*dt;b.yaw+=b.omega*dt;
+      if(b.kind==='coconut'){
+        const direction=Math.abs(b.vx)>=Math.abs(b.vz)?b.vx:b.vz;
+        b.roll+=Math.sign(direction)*Math.hypot(b.vx,b.vz)*dt/b.radius;
+      }
+    }
+  }
+  beachContact(a,b,kind){
+    const reach=(a.length+b.length)*.5;
+    if((!a.invMass&&!b.invMass)||Math.abs(a.x-b.x)>reach||Math.abs(a.z-b.z)>reach)return;
+    this.rounded(a,b,...LagoonPhysics.closest(a,b),b.radius,kind);
+  }
   passage(){
     const b=this.log,g=this.gap,reach=b.half*Math.abs(Math.cos(b.yaw))+b.radius;
     if(b.x+reach<=g.x){
@@ -262,6 +302,7 @@ class LagoonPhysics {
     if(this.heavy&&!this.heavy.lodged){
       const b=this.heavy;this.drift(dt,b);b.x+=b.vx*dt;b.z+=b.vz*dt;b.yaw+=b.omega*dt;
     }
+    if(this.beachProps)this.moveBeachProps(dt);
     for(let i=0;i<4;i++){
       const p=LagoonPhysics.closest(this.croc,this.log);
       this.rounded(this.croc,this.log,...p,this.log.radius,'croc-log');
@@ -275,6 +316,14 @@ class LagoonPhysics {
         this.rounded(this.croc,b,...q,b.radius,'croc-heavy');
         const pair=LagoonPhysics.closest(this.log,b);this.rounded(this.log,b,...pair,b.radius,'log-heavy');
         if(!b.lodged)this.scenery(b,'heavy');
+      }
+      if(this.beachProps)for(let j=0;j<this.beachProps.length;j++){
+        const b=this.beachProps[j];
+        this.beachContact(this.croc,b,'croc-beach');
+        this.beachContact(this.log,b,'log-beach');
+        if(this.heavy)this.beachContact(this.heavy,b,'heavy-beach');
+        for(let k=0;k<j;k++)this.beachContact(this.beachProps[k],b,'beach-beach');
+        if(b.invMass)this.scenery(b,'beach');
       }
     }
     this.passage();

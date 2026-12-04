@@ -48,6 +48,46 @@ evidence.heavy=e.EVOLUTION.map(stage=>testHeavy(stage.xp));
 assert.ok(evidence.heavy.slice(0,2).every(test=>test.distance===0&&test.lodged));
 assert.ok(evidence.heavy.slice(2).every(test=>test.distance>.15&&!test.lodged));
 {
+  const key='crocodile-world.adventure.v1',mem=new Map();
+  const storage=new e.LagoonSave(()=>({getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)}));
+  function push(xp,id,seconds){
+    const w=new e.LagoonPhysics(),g=new e.LagoonAdventure(w,{xp});
+    const b=w.beachObstacles.find(o=>o.id===id),x=b.x,z=b.z;
+    const gap=w.croc.length/2+b.radius+.18;
+    // Approach the side. The body, the play sign and the optional save use
+    // the same obstacle through a real fixed-step contact.
+    Object.assign(w.croc,{x,z:z-gap,yaw:Math.PI/2});
+    for(let i=0;i<seconds*120;i++)w.advance(1/120,{dx:0,dz:1});
+    return {w,g,b,moved:Math.hypot(b.x-x,b.z-z),cue:e.LagoonPhysics.pushCue(b,g.build.stage)};
+  }
+  for(const s of e.EVOLUTION){
+    const trunk=push(s.xp,'palm-trunk',2.5),rock=push(s.xp,'shell-rock',2);
+    const strong=s.xp>=e.EVOLUTION[2].xp;
+    assert.equal(trunk.cue,strong?'push':'grow');
+    assert.ok(strong?trunk.moved>.30:trunk.moved===0);
+    assert.equal(rock.cue,'fixed');assert.equal(rock.moved,0);
+    assert.ok(rock.w.croc.z<rock.b.z-rock.b.radius,'the fixed boulder stops the body');
+  }
+  const {w,g,b,moved,cue}=push(0,'cove-coconut',3);
+  assert.equal(cue,'push');assert.ok(moved>1&&Math.abs(b.roll)>1,'a baby rolls a coconut');
+  storage.save(g,w);
+  const resumed=new e.LagoonPhysics();new e.LagoonAdventure(resumed,storage.progress());
+  const restored=resumed.beachProps.find(prop=>prop.id===b.id);
+  assert.deepEqual([restored.x,restored.z,restored.roll],[b.x,b.z,b.roll%(Math.PI*2)]);
+  const bad=JSON.parse(mem.get(key));bad.beachProps[b.id].x=-999;
+  bad.beachProps['palm-trunk']={x:10,z:-1,yaw:3};
+  mem.set(key,JSON.stringify(bad));
+  const fresh=new e.LagoonPhysics();new e.LagoonAdventure(fresh,storage.progress());
+  assert.equal(fresh.beachProps.find(p=>p.id===b.id).x,9.55);
+  assert.equal(fresh.beachProps.find(p=>p.id==='palm-trunk').x,15.10);
+  function acceleration(x,z){
+    const w=new e.LagoonPhysics();new e.LagoonAdventure(w);
+    Object.assign(w.croc,{x,z,yaw:0,vx:1.6});
+    w.drive(1,0,1/120);return w.croc.vx;
+  }
+  assert.ok(acceleration(16.68,-2.03)<acceleration(16.68,-3.9),'rippled sand resists a stride more than firm sand');
+}
+{
   const heavy={x:.66,z:3.63,yaw:-.31};
   for(const loose of [false,true]){
     const w=new e.LagoonPhysics();

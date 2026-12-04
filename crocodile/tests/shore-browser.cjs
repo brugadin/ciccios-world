@@ -216,7 +216,58 @@ async function main() {
   if (screenshots) await fs.mkdir(screenshots, {recursive: true});
   const browser = await chromium.launch({channel: 'chrome', executablePath: process.env.LIVING_CANVAS_BROWSER,
     args: ['--enable-unsafe-swiftshader', '--disable-gpu-sandbox', '--disable-breakpad', '--disable-crash-reporter']});
-  try { await scenario(browser, false); await scenario(browser, true); }
+  try {
+    for(const touch of [false,true]){
+      await scenario(browser,touch);
+      await pushOnBeach(browser,touch);
+    }
+  }
   finally { await browser.close(); }
+}
+
+async function pushOnBeach(browser,touch){
+  const context=await browser.newContext({locale:'en-GB',hasTouch:touch,isMobile:touch,offline:true,
+    viewport:touch?{width:393,height:852}:{width:1280,height:720}});
+  try{
+    const page=await context.newPage(),id=touch?'palm-trunk':'cove-coconut';
+    await page.addInitScript(({touch,earned})=>{
+      if(touch){
+        const get=HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl2'?null:get.call(this,type,...args);};
+      }
+      const key='crocodile-world.adventure.v1';
+      if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(touch?
+        {...earned,croc:{x:15.10,z:-1.95,yaw:Math.PI/2}}:
+        {version:1,xp:0,eaten:0,croc:{x:7.85,z:-2.06,yaw:0}}));
+    },{touch,earned});
+    const start=page.locator('[data-act=start]'),activate=el=>touch?el.tap():el.click();
+    await page.goto(pathToFileURL(file).href);
+    await wait(page,()=>window.livingCanvas?.ready());
+    await activate(start);
+    await wait(page,()=>livingCanvas.getMetrics().mode==='play');
+    const marker=page.locator('[data-prop="'+id+'"]');
+    assert.equal(await marker.getAttribute('data-cue'),'push');
+    const trunk=page.locator('[data-prop="palm-trunk"]');
+    assert.equal(await trunk.getAttribute('data-cue'),touch?'push':'grow');
+    assert.equal(await page.locator('[data-prop="shell-rock"]').getAttribute('data-cue'),'fixed');
+    const before=await page.evaluate(id=>livingCanvas.getPhysics().beachProps.find(b=>b.id===id),id);
+    if(touch)await tapPoint(page,before.x,before.z+1.50);
+    else await page.keyboard.down('ArrowRight');
+    try{
+      await wait(page,({id,x,z})=>{
+        const b=livingCanvas.getPhysics().beachProps.find(p=>p.id===id);
+        return Math.hypot(b.x-x,b.z-z)>.48;
+      },before);
+    }finally{if(!touch)await page.keyboard.up('ArrowRight');}
+    await activate(page.locator('#pause'));
+    const saved=await page.evaluate(id=>JSON.parse(localStorage.getItem('crocodile-world.adventure.v1')).beachProps[id],id);
+    await page.reload();await wait(page,()=>window.livingCanvas?.ready());
+    await activate(start);
+    await wait(page,({id,saved})=>{
+      const b=livingCanvas.getPhysics().beachProps.find(p=>p.id===id);
+      return Math.hypot(b.x-saved.x,b.z-saved.z)<.06;
+    },{id,saved});
+    console.log(id+' pushed with '+(touch?'portrait touch':'keyboard')+' and restored from the saved game.');
+  }finally{await context.close();}
 }
 main().catch(e => { console.error(e); process.exitCode = 1; });

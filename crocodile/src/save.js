@@ -11,16 +11,32 @@ class LagoonSave {
       activeTime:Number.isFinite(p.activeTime)?Math.max(0,p.activeTime):0,fishSeed:Number.isInteger(p.fishSeed)?p.fishSeed>>>0:13};
     clean.loose=p.loose===true;clean.sunVisits=p.sunVisits===1?1:0;
     clean.discovered=Array.isArray(p.discovered)?Object.keys(FAUNA).filter(k=>p.discovered.includes(k)):[];
-    for(const k of ['croc','log','heavy']){
-      const b=p[k];
+    function position(b){
       const bounds=HABITAT.bounds;
       if(b&&Number.isFinite(b.x)&&Number.isFinite(b.z)&&Number.isFinite(b.yaw)&&
           b.x>=bounds.left&&b.x<=bounds.right&&b.z>=shoreBack(b.x)&&b.z<=shoreFront(b.x))
-        clean[k]={x:b.x,z:b.z,yaw:b.yaw%(Math.PI*2)};
+        return {x:b.x,z:b.z,yaw:b.yaw%(Math.PI*2)};
+    }
+    for(const k of ['croc','log','heavy']){
+      const location=position(p[k]);
+      if(location)clean[k]=location;
+    }
+    clean.beachProps={};
+    for(const site of BEACH_PROPS){
+      const b=p.beachProps?.[site.id],location=position(b);
+      if(location&&stageFor(clean.xp)>=site.minStage){
+        clean.beachProps[site.id]={...location,roll:Number.isFinite(b.roll)?b.roll%(Math.PI*2):0};
+      }
     }
     return clean;
   }
-  save(adv,w){const pick=b=>({x:b.x,z:b.z,yaw:b.yaw});this.write(SAVE_KEY,{version:1,xp:adv.xp,eaten:adv.eaten,crowned:adv.crowned,sunVisits:adv.sunVisits,discovered:[...adv.discovered],activeTime:adv.activeTime,fishSeed:adv.seed,croc:pick(w.croc),log:pick(w.log),heavy:pick(w.heavy),loose:!w.heavy.lodged});}
+  save(adv,w){
+    const pick=b=>({x:b.x,z:b.z,yaw:b.yaw});
+    const beachProps=Object.fromEntries(w.beachProps.map(b=>[b.id,{...pick(b),roll:b.roll%(Math.PI*2)}]));
+    this.write(SAVE_KEY,{version:1,xp:adv.xp,eaten:adv.eaten,crowned:adv.crowned,sunVisits:adv.sunVisits,
+      discovered:[...adv.discovered],activeTime:adv.activeTime,fishSeed:adv.seed,croc:pick(w.croc),
+      log:pick(w.log),heavy:pick(w.heavy),loose:!w.heavy.lodged,beachProps});
+  }
   options(){
     const o=this.load(SETTINGS_KEY)||{},vol=(k,v)=>Number.isFinite(o[k])?Math.max(0,Math.min(1,o[k])):v;
     return {lang:['en','es','nl','pl'].includes(o.lang)?o.lang:'auto',music:vol('music',.35),sfx:vol('sfx',.76),mute:o.mute===true,

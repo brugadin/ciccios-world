@@ -132,7 +132,7 @@ class LagoonCanvas {
   }
   card(s){
     if(Math.abs(s.pos[0]-this.cameraX)>this.extent[0]/2+s.w*.65)return;
-    const ctx=this.ctx,im=s.shoreArt?this.art.shoreCast:this.art.cast,rect=s.rect||ART_LAYOUT.rects[s.key],[x,y]=this.point(s.pos);
+    const ctx=this.ctx,im=this.art[s.atlas||(s.shoreArt?'shoreCast':'cast')],rect=s.rect||ART_LAYOUT.rects[s.key],[x,y]=this.point(s.pos);
     const w=s.w/this.extent[0]*this.canvas.width,h=s.h/9*this.canvas.height;
     const part=rect.map((v,i)=>v*(i%2?im.height:im.width));
     ctx.save();ctx.translate(x,y);ctx.rotate(-s.angle);ctx.scale(s.flip,1);ctx.globalAlpha=s.alpha;
@@ -224,12 +224,11 @@ class LagoonCanvas {
     propWaterMarks(this,pose,t);
     const [bu,bv,bw,bh]=BEACH_RECT;
     c.drawImage(this.art.beach,left+bu*sw,bv*h,bw*sw,bh*h);
+    beachPropShadows(this,pose,this.cameraX,this.extent[0]);
     gameWater(this,pose,t,profile.finish);
     for(const s of habitat.stones)this.card({key:s.key||'stone',pos:s.pos,w:s.worldW,h:s.worldH,flip:s.flip,angle:0,alpha:1,anchor:.976});
     if(a.ground>0)this.shadow(a,true);
-    for(const s of habitat.landCast)if(s.pos[2]<a.z)this.card(s);
-    drawProps2D(this,pose,()=>this.swimmer.draw(c,a,cx,cy,px));
-    for(const s of habitat.landCast)if(s.pos[2]>=a.z)this.card(s);
+    drawProps2D(this,pose,habitat.landCast,()=>this.swimmer.draw(c,a,cx,cy,px));
     for(const s of habitat.surfaceCast)this.card(s);
     for(const s of habitat.air)this.card(s);
     if((a.x<-2.35||(a.x>3.15&&a.x<9.5))&&a.z>1.45){

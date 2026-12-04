@@ -165,5 +165,61 @@ function paintBeach(art){
     g.stroke();x+=length+2+Math.floor(rng()*14);
   }
   ctx.drawImage(east,join,0);
+  ctx.save();
+  ctx.translate(px(.5),py(.5));
+  ctx.scale(canvas.width/(16*width),canvas.height*FILM.sine/(9*height));
+  paintBeachFloor(ctx);
+  ctx.restore();
   return canvas;
+}
+
+function paintBeachFloor(c){
+  const random=randSource(9453);
+  // Wind lays the sand in scalloped ridges. Their painted extent also sets
+  // the change in traction, and the firm sand between them stays clear.
+  for(const d of SAND_DRIFTS){
+    c.save();c.translate(d.x,d.z);c.scale(d.rx,d.rz);
+    const ochre=c.createRadialGradient(-.12,-.08,.08,0,0,1);
+    ochre.addColorStop(0,'rgba(200,143,69,.55)');ochre.addColorStop(.64,'rgba(217,159,78,.35)');
+    ochre.addColorStop(1,'rgba(222,169,96,0)');
+    c.fillStyle=ochre;c.fillRect(-1,-1,2,2);
+    c.lineCap='round';
+    for(let i=0;i<36;i++){
+      const a=random()*TAU,r=Math.sqrt(random())*.84,x=r*Math.cos(a),z=r*Math.sin(a);
+      const w=(.05+random()*.22)*(1-.55*r),bend=.016+random()*.027;
+      for(const [offset,color] of [[.023,'rgba(160,111,58,.42)'],[0,'rgba(255,227,163,.86)']]){
+        c.beginPath();c.moveTo(x-w,z+offset);c.quadraticCurveTo(x,z-bend+offset,x+w,z+.013+offset);
+        c.lineWidth=.014+(.008*(1-r));c.strokeStyle=color;c.stroke();
+      }
+    }
+    c.restore();
+  }
+  // A fan of shells marks the tidal reach. Low salt grass grows in pockets
+  // around the rooted stones, leaving the space between clumps walkable.
+  for(const [x,z] of [[10.4,1.35],[12.32,1.38],[17.75,1.98]]){
+    for(let i=0;i<14;i++){
+      const sx=x+(random()-.5)*1.44,sz=z+(random()-.5)*.49;
+      if(sz>shoreEdge(sx)-.16)continue;
+      c.save();c.translate(sx,sz);c.rotate((random()-.5)*1.2);
+      const scale=.53+random()*.70;c.scale(scale,scale);
+      c.fillStyle='rgba(114,83,60,.32)';c.beginPath();c.ellipse(.018,.021,.082,.041,.14,0,TAU);c.fill();
+      c.fillStyle=i%3?'#f8e7c2':'#ebb495';c.beginPath();c.moveTo(0,.041);
+      c.bezierCurveTo(-.21,-.040,-.04,-.16,.068,-.089);c.quadraticCurveTo(.12,-.041,0,.041);c.fill();
+      c.strokeStyle='#b99371';c.lineWidth=.010;
+      for(let j=-1;j<=1;j++){c.beginPath();c.moveTo(0,.027);c.lineTo(j*.046,-.064);c.stroke();}
+      c.restore();
+    }
+  }
+  for(const r of BEACH_ROCKS){
+    for(let i=0;i<7;i++){
+      const a=(i*.39+.86)*Math.PI,x=r.x+Math.cos(a)*(r.radius+.17),z=r.z+Math.sin(a)*(r.radius+.20);
+      for(let j=0;j<7;j++){
+        const lean=(random()-.48)*.35,h=.13+random()*.29;
+        const bx=x+(random()-.5)*.15;
+        c.fillStyle=['#7b894a','#92994f','#a6a659','#c5b863'][j%4];
+        c.beginPath();c.moveTo(bx-.028,z);c.quadraticCurveTo(bx+lean*.20,z-h*.74,bx+lean,z-h);
+        c.quadraticCurveTo(bx+lean*.37,z-h*.50,bx+.026,z);c.fill();
+      }
+    }
+  }
 }

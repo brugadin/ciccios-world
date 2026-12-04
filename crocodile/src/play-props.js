@@ -208,14 +208,22 @@ class PlayProps{
   draw(renderer,pose,mode){
     const gl=renderer.gl,u=renderer.use(this.program);
     gl.uniform1i(u.uMode,mode);
-    for(const log of [pose.log,pose.heavy]){
+    const trunks=[pose.log,pose.heavy],rocks=pose.rocks.slice();
+    for(const b of pose.beachProps){
+      if(b.kind==='trunk'&&(mode===0||shoreAmount(b.x,b.z)<.5))trunks.push(b);
+    }
+    if(mode===0)rocks.push(...pose.beachRocks);
+    for(const log of trunks){
       if(!log)continue;
+      if(Math.abs(log.x-renderer.cameraX)>renderer.extent[0]/2+log.length/2)continue;
       const bob=.018*Math.sin(pose.time*2.08+log.z);
-      gl.uniform4f(u.uPose,log.x,.050+bob,log.z,log.yaw);
+      const land=log.kind==='trunk'?shoreAmount(log.x,log.z):0;
+      gl.uniform4f(u.uPose,log.x,mix(.050+bob,log.radius*.88,land),log.z,log.yaw);
       gl.uniform3f(u.uScale,log.length,log.radius,log.radius);
       renderer.mesh(this.logMesh,mode===0?1:0);
     }
-    for(const [i,r] of pose.rocks.entries()){
+    for(const [i,r] of rocks.entries()){
+      if(Math.abs(r.x-renderer.cameraX)>renderer.extent[0]/2+r.radius)continue;
       const key=i%2?'outcrop':'stone';
       gl.uniform4fv(u.uRockRect,ART_LAYOUT.rects[key]);
       gl.uniform4f(u.uPose,r.x,0,r.z,i%2?.43:-.24);
@@ -260,7 +268,7 @@ function propWaterMarks(ink,pose,t){
     }
 }
 
-function drawProps2D(fallback,pose,drawHero){
+function drawProps2D(fallback,pose,landCast,drawHero){
   const c=fallback.ctx;
   const unit=fallback.canvas.width/fallback.extent[0];
   function rock(r,i){
@@ -269,7 +277,8 @@ function drawProps2D(fallback,pose,drawHero){
   }
   function trunk(log){
     const along=[Math.cos(log.yaw),Math.sin(log.yaw)],half=log.length/2;
-    function tip(amount){return fallback.point([log.x+along[0]*amount,.079,log.z+along[1]*amount]);}
+    const lift=log.kind==='trunk'?mix(.079,log.radius*.88,shoreAmount(log.x,log.z)):.079;
+    function tip(amount){return fallback.point([log.x+along[0]*amount,lift,log.z+along[1]*amount]);}
     const a=tip(-half),b=tip(half),ang=Math.atan2(b[1]-a[1],b[0]-a[0]),len=Math.hypot(b[0]-a[0],b[1]-a[1]);
     const radius=log.radius*unit,h=radius*.86;
     c.save();c.translate((a[0]+b[0])*.5,(a[1]+b[1])*.5);c.rotate(ang);
@@ -294,7 +303,12 @@ function drawProps2D(fallback,pose,drawHero){
     }
     c.restore();
   }
-  const sorted=pose.rocks.map((r,i)=>({z:r.z,draw:()=>rock(r,i)}));for(const log of [pose.log,pose.heavy])if(log)sorted.push({z:log.z,draw:()=>trunk(log)});
+  const sorted=[...pose.rocks,...pose.beachRocks].map((r,i)=>({z:r.z,draw:()=>rock(r,i)}));
+  for(const b of [pose.log,pose.heavy,...pose.beachProps]){
+    if(!b||Math.abs(b.x-fallback.cameraX)>fallback.extent[0]/2+b.length/2)continue;
+    sorted.push({z:b.z,draw:b.kind==='coconut'?()=>fallback.card(coconutCard(b)):()=>trunk(b)});
+  }
+  for(const s of landCast)sorted.push({z:s.pos[2],draw:()=>fallback.card(s)});
   if(drawHero)sorted.push({z:pose.croc.z,draw:drawHero});
   for(const s of sorted.sort((a,b)=>a.z-b.z))s.draw();
 }
