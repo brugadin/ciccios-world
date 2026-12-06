@@ -46,7 +46,7 @@ class LagoonUI{
     if(focus){list[this.index].focus({preventScroll:true});list[this.index].scrollIntoView({block:'nearest'});}
   }
   nav(dir){
-    if(CiccioWorldMenu.nav())return;
+    if(CiccioWorldMenu.nav(dir==='left'||dir==='up'?-1:1))return;
     if(this.mode==='play')return;
     const list=this.buttons(),active=list.indexOf(document.activeElement);
     if(active>=0)this.index=active;

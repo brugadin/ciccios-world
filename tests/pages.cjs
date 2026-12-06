@@ -4,8 +4,9 @@ const http = require('node:http');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
+const { checkFlowerGarden } = require('./flowers.cjs');
 
-async function chooseCrocodileWithController(page) {
+async function chooseFlowersWithController(page) {
   await page.evaluate(() => {
     const pad = { index: 0, connected: true, mapping: 'standard', axes: [0, 0],
       buttons: Array.from({ length: 17 }, () => ({ pressed: false })) };
@@ -21,7 +22,13 @@ async function chooseCrocodileWithController(page) {
   await page.evaluate(() => { testPad.axes[0] = .9; });
   await page.waitForFunction(() => document.activeElement?.dataset.destination === 'crocodile');
   await page.evaluate(() => {
-    testPad.axes[0] = 0; testPad.buttons[0].pressed = true;
+    testPad.axes[0] = 0;
+    return new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+  });
+  await page.evaluate(() => { testPad.buttons[15].pressed = true; });
+  await page.waitForFunction(() => document.activeElement?.dataset.destination === 'flowers');
+  await page.evaluate(() => {
+    testPad.buttons[15].pressed = false; testPad.buttons[0].pressed = true;
     return new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
   });
   await page.evaluate(() => { testPad.buttons[0].pressed = false; });
@@ -32,6 +39,9 @@ async function main() {
   const chooser = await readFile(path.join(dist, 'index.html'));
   const croc = await readFile(path.join(dist, 'crocodile/index.html'));
   const game = await readFile(path.join(dist, 'dino/index.html'));
+  const garden = await readFile(path.join(dist, 'flowers/index.html'));
+  const gardenName = 'Ciccio-and-Ada-Flower-Garden.html';
+  assert.deepEqual(await readFile(path.join(dist, gardenName)), garden);
   const download = await readFile(path.join(dist, 'Ciccios-Dino-World.html'));
   assert.deepEqual(download, game);
   assert.deepEqual(await readFile(path.join(dist, 'Ciccios-Crocodile.html')), croc);
@@ -39,6 +49,8 @@ async function main() {
     ['/', chooser],
     ['/crocodile/', croc],
     ['/dino/', game],
+    ['/flowers/', garden],
+    ['/' + gardenName, garden],
     ['/Ciccios-Crocodile.html', croc],
     ['/Ciccios-Dino-World.html', download],
   ]);
@@ -68,7 +80,7 @@ async function main() {
     assert.equal(await page.title(), "Ciccio's Worlds");
     assert.equal(await page.locator('h1').textContent(), 'Kies je wereld');
     assert.equal(await page.locator('canvas, iframe').count(), 0);
-    assert.equal(await page.locator('.cover').evaluateAll(images => images.length === 2 && images.every(i => i.complete && i.naturalWidth > 0)), true);
+    assert.equal(await page.locator('.cover').evaluateAll(images => images.length === 3 && images.every(i => i.complete && i.naturalWidth > 0)), true);
     await page.keyboard.press('Tab');
     assert.equal(await choice('dino').evaluate(el => el === document.activeElement), true);
     await page.keyboard.press('ArrowRight');
@@ -131,12 +143,17 @@ async function main() {
     await page.waitForURL(hub);
     for (const viewport of [{width:320,height:568}, {width:640,height:360}, {width:360,height:740}]) {
       await page.setViewportSize(viewport);
-      for (const world of ['dino','crocodile']) {
+      for (const world of ['dino','crocodile','flowers']) {
         const box = await choice(world).boundingBox();
         assert.ok(box && box.height >= 44 && box.x >= 0 && box.x + box.width <= viewport.width &&
           box.y >= 0 && box.y + box.height <= viewport.height, world+' card at '+viewport.width+'px');
       }
     }
+    await choice('flowers').tap();
+    await page.waitForURL(hub + 'flowers/');
+    await page.locator('#garden').waitFor();
+    await trigger.tap();
+    await page.waitForURL(hub);
     await choice('dino').tap();
     await page.waitForURL(hub + 'dino/');
     assert.equal(await page.evaluate(() => DinoWorldData.load().friends.length), 1);
@@ -154,8 +171,8 @@ async function main() {
     }
     await trigger.click();
     await page.waitForURL(hub);
-    await chooseCrocodileWithController(page);
-    await page.waitForURL(hub + 'crocodile/');
+    await chooseFlowersWithController(page);
+    await page.waitForURL(hub + 'flowers/');
     await page.goBack();
     await choice('dino').waitFor();
     assert.equal(page.url(), hub);
@@ -180,12 +197,16 @@ async function main() {
     await offline.waitForFunction(() => window.livingCanvas?.ready());
     await offline.locator('[data-world-menu]').click();
     await offline.waitForURL(localHome);
+    await offline.locator('a[data-destination=flowers]').click();
+    await offline.locator('#garden').waitFor();
+    await offline.locator('[data-world-menu]').click();
+    await offline.waitForURL(localHome);
     await offline.goto(pathToFileURL(path.join(dist,'Ciccios-Dino-World.html')).href);
     await offline.locator('[data-world-menu]').click();
     const dialog = offline.locator('#world-menu');
     assert.equal(await dialog.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(250, 247, 235)');
     assert.equal(await dialog.locator('[data-destination=dino]').getAttribute('aria-current'), 'page');
-    assert.equal(await dialog.locator('a[href]').evaluate(el => el === document.activeElement), true);
+    assert.equal(await dialog.locator('a[href]').first().evaluate(el => el === document.activeElement), true);
     await offline.keyboard.press('Escape');
     assert.equal(await dialog.isVisible(), false);
     assert.equal(await offline.locator('[data-world-menu]').evaluate(el => el === document.activeElement), true);
@@ -196,7 +217,13 @@ async function main() {
     await offline.locator('[data-world-menu]').click();
     await offline.locator('a[data-destination=dino]').click();
     assert.match(await offline.title(), /Dino World/);
+    await offline.locator('[data-world-menu]').click();
+    await offline.locator('a[data-destination=flowers]').click();
+    await offline.waitForURL(pathToFileURL(path.join(dist, gardenName)).href);
+    await offline.locator('[data-world-menu]').click();
+    assert.equal(await dialog.locator('[data-destination=flowers]').getAttribute('aria-current'), 'page');
     await local.close();
+    await checkFlowerGarden(browser, hub + 'flowers/');
     assert.deepEqual(errors, []);
     console.log('World chooser, keyboard, touch, simulated Xbox, saved progress, browser Back and offline links passed.');
   } finally {
