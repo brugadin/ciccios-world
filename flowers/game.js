@@ -117,9 +117,34 @@
 
   const FLOWER_BEDS = 1;
   const WATERFALL = 2;
+  const phone=window.GardenPhone, options=document.getElementById('garden-options');
+  let viewWidth=WIDTH, bedIndex=0, nurseryOrigin=0;
   let level, meadowPlayers;
   const care=window.Nursery;
   let nextCareSpeech=0, lastCareCue='';
+  function localSeat(){
+    const bound=controllers.findIndex(b=>b?.type==='touch' || b?.type==='keyboard');
+    return bound<0?preferred:bound;
+  }
+  function changeBed(step){
+    bedIndex=clamp(bedIndex+step,0,care.beds.length-1);
+    announcementUntil=0;hud();
+  }
+  document.getElementById('prev-bed').onclick=()=>changeBed(-1);
+  document.getElementById('next-bed').onclick=()=>changeBed(1);
+  const dock=document.getElementById('touch-tools');
+  care.tools.forEach((key,index)=>{
+    const button=dock.children[index], icon=document.createElement('canvas');
+    icon.width=icon.height=72;icon.setAttribute('aria-hidden','true');
+    care.drawGlyph(icon.getContext('2d'),key,36,36,70);
+    button.prepend(icon);
+    button.onclick=()=>{
+      if(paused)return;
+      const seat=bindLocal('touch');
+      if(seat>=0)care.selectTool(seat,index);
+      hud();
+    };
+  });
   function careCue(key,success){
     say(key,4);
     // Cleaning a pile takes several actions. Let the child hear the whole hint.
@@ -137,6 +162,7 @@
     level = destination;
     const entering = level === FLOWER_BEDS;
     if(entering){
+      bedIndex=0;
       meadowPlayers=players.map(p=>({...p}));
       players.forEach((p,i)=>Object.assign(p,player(p.kind,310+i*74,i?-1:1),{pollen:false}));
       if(!controllers.some(Boolean))controllers[preferred]={type:navigator.maxTouchPoints?'touch':'keyboard',provisional:true};
@@ -153,7 +179,7 @@
     const message = !started ? 'ready' : paused ? 'paused' : time < announcementUntil
       ? announcement : (level===WATERFALL && phaseMessage) || hint()[0];
     const detail = {
-      level, careCount:care.beds.filter(b=>b.stage===1 && !b.rubbish).length, message, bloomed, giant: bloomed === 3, roles: controllers.map(role),
+      level, bed:bedIndex, closeUp:viewWidth<850, tool:care.selected[localSeat()], careCount:care.beds.filter(b=>b.stage===1 && !b.rubbish).length, message, bloomed, giant: bloomed === 3, roles: controllers.map(role),
       padNumbers: controllers.map(b => b?.type === 'controller' ? b.number : null),
       joins: controllers.filter(b => b?.type === 'controller').length,
       trail: [...trail], trailStep, challenge: ['preview', 'seek'].includes(trailPhase),
@@ -171,7 +197,10 @@
 
   function say(message, seconds = 2) { announcement = message; announcementUntil = time + seconds; }
   function hint(seat=preferred) {
-    if(level===FLOWER_BEDS)return [care.hint(players[controllers[seat]?seat:1-seat])];
+    if(level===FLOWER_BEDS){
+      if(phone.matches && viewWidth<850)return [care.hint(care.beds[bedIndex])];
+      return [care.hint(players[controllers[seat]?seat:1-seat])];
+    }
     if(!started)return ['ready'];
     if(trailPhase==='preview' || trailPhase==='seek')return ['remember',...trail,'follow'];
     const region=regionAt(players[controllers[seat]?seat:1-seat].x);
@@ -377,17 +406,17 @@
     if (f && distance(p, f) < 70) { p.target = { x: f.x, y: f.y }; p.wait = Math.max(.32, p.wait); }
   }
 
-  canvas.addEventListener('pointerdown', e => {
+  function tapCanvas(e){
     if (paused || e.button !== 0 || !e.isPrimary) return;
     const box = canvas.getBoundingClientRect();
     const screenX = ((e.clientX - box.left) * canvas.width / box.width - marginX) / scale;
     const y = ((e.clientY - box.top) * canvas.height / box.height - marginY) / scale;
-    if (screenX < 0 || screenX > WIDTH || y < 0 || y > HEIGHT) return;
+    if (screenX < 0 || screenX > viewWidth || y < 0 || y > HEIGHT) return;
     const i = bindLocal('touch');
     if (i < 0) return;
     e.preventDefault();
     canvas.focus({ preventScroll: true });
-    if(level===FLOWER_BEDS){care.tap(screenX,y,players[i],i);return;}
+    if(level===FLOWER_BEDS){care.tap(screenX+nurseryOrigin,y,players[i],i);return;}
     const x=camera.at(screenX,i);
     if(x===null)return;
     const pane=camera.views().find(v=>v.seat===null || v.seat===i);
@@ -406,9 +435,25 @@
     const f = nearest(pos, scene.flowers);
     if (scene.giant > .3 && distance(pos,giantFlower) < 65) players[i].target = perch(i);
     else players[i].target = f && distance(pos, f) < 49 ? { x: f.x, y: f.y } : pos;
+  }
+  let touchStart=null;
+  canvas.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary || e.button!==0 || paused)return;
+    if(level===FLOWER_BEDS && phone.matches && viewWidth<850 && e.pointerType==='touch'){
+      touchStart={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);
+    }else tapCanvas(e);
   });
+  canvas.addEventListener('pointerup',e=>{
+    if(touchStart?.id!==e.pointerId)return;
+    const dx=e.clientX-touchStart.x,dy=e.clientY-touchStart.y;touchStart=null;
+    if(paused || level!==FLOWER_BEDS)return;
+    if(Math.abs(dx)>32 && Math.abs(dx)>Math.abs(dy))changeBed(dx<0?1:-1);
+    else if(Math.hypot(dx,dy)<20)tapCanvas(e);
+  });
+  canvas.addEventListener('lostpointercapture',()=>{touchStart=null;});
 
   window.addEventListener('keydown', e => {
+    if(options.open)return;
     if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('#world-menu')?.open) return;
     if (e.target?.closest?.('input,textarea,select,[contenteditable="true"]')) return;
     if (e.target?.closest?.('button,a') && ['Space','Enter'].includes(e.code)) return;
@@ -442,6 +487,7 @@
   const deadzone = value => Math.abs(value || 0) < .17 ? 0 : Math.sign(value) * (Math.abs(value)-.17)/.83;
 
   function pollPads() {
+    if(options.open)return;
     let pads = [];
     try { pads = Array.from(navigator.getGamepads?.() || []).filter(pad => pad && pad.connected !== false); }
     catch { return; }
@@ -616,7 +662,7 @@
   }
 
   function update(dt) {
-    if (!started || paused || document.querySelector('#world-menu')?.open) return;
+    if (!started || paused || options.open || document.querySelector('#world-menu')?.open) return;
     if(level===FLOWER_BEDS){time+=dt;players.forEach((p,i)=>updatePlayer(p,i,dt));care.tick(dt,players,careCue);return;}
     time += dt;
     if (trailPhase === 'preview') {
@@ -662,8 +708,10 @@
     const dpr = Math.min(window.devicePixelRatio || 1, 1.8, 1600/Math.max(1,box.width));
     canvas.width = Math.max(1, Math.round(box.width * dpr));
     canvas.height = Math.max(1, Math.round(box.height * dpr));
-    scale = Math.min(canvas.width/WIDTH, canvas.height/HEIGHT);
-    marginX = (canvas.width-WIDTH*scale)/2;
+    viewWidth=phone.matches ? Math.min(WIDTH,HEIGHT*canvas.width/canvas.height) : WIDTH;
+    camera.setWidth(viewWidth);
+    scale = Math.min(canvas.width/viewWidth, canvas.height/HEIGHT);
+    marginX = (canvas.width-viewWidth*scale)/2;
     marginY = (canvas.height-HEIGHT*scale)/2;
   }
   window.addEventListener('resize', resize);
@@ -682,8 +730,13 @@
     ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.setTransform(scale,0,0,scale,marginX,marginY);
     ctx.save();
-    ctx.beginPath(); ctx.rect(0,0,WIDTH,HEIGHT); ctx.clip();
-    const views=level===FLOWER_BEDS?[{origin:0,left:0,width:WIDTH,seat:null}]:camera.views();
+    ctx.beginPath(); ctx.rect(0,0,viewWidth,HEIGHT); ctx.clip();
+    if(level===FLOWER_BEDS && viewWidth<850){
+      const pilot=players.find(p=>p.steering);
+      if(pilot)bedIndex=care.beds.indexOf(nearest(pilot,care.beds));
+    }
+    nurseryOrigin=clamp(care.beds[bedIndex].x-viewWidth/2,0,WIDTH-viewWidth);
+    const views=level===FLOWER_BEDS?[{origin:nurseryOrigin,left:0,width:viewWidth,seat:null}]:camera.views();
     for(const view of views) {
       ctx.save();ctx.beginPath();ctx.rect(view.left,0,view.width,HEIGHT);ctx.clip();
       ctx.translate(view.left-view.origin,0);
@@ -691,7 +744,7 @@
       else window.FlowerArt.draw(ctx,scene,artTime,view);
       ctx.restore();
     }
-    if(views.length===2){ctx.fillStyle='#ffedc7';ctx.fillRect(498,0,4,HEIGHT);}
+    if(views.length===2){ctx.fillStyle='#ffedc7';ctx.fillRect(viewWidth/2-2,0,4,HEIGHT);}
     ctx.restore();
     domTimer -= dt;
     if (domTimer <= 0) {

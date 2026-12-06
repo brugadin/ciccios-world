@@ -27,6 +27,46 @@ async function chooseCrocodileWithController(page) {
   await page.evaluate(() => { testPad.buttons[0].pressed = false; });
 }
 
+async function checkGardenTouch(page) {
+  const canvas = page.locator('#garden');
+  const tools = page.locator('#touch-tools button');
+  const menu = page.locator('#options-button');
+  const next = page.locator('#next-bed');
+  const tapBed = async index => {
+    const box = await canvas.boundingBox();
+    // In portrait, each active bed is centred unless the camera reaches an edge.
+    const width = 620 * box.width / box.height;
+    const bedX = 228 + index * 273;
+    const left = Math.max(0, Math.min(1000 - width, bedX - width / 2));
+    await page.touchscreen.tap(box.x + (bedX - left) * box.height / 620,
+      box.y + [344, 385, 340][index] * box.height / 620);
+  };
+  for (const [width, height] of [[320,568], [393,750], [844,390], [360,740]]) {
+    await page.setViewportSize({width, height});
+    const box = await canvas.boundingBox();
+    assert.ok(box.width * box.height > width * height * .65, 'Mobile garden fills the viewport');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1));
+    for (const button of await tools.all()) {
+      const bounds = await button.boundingBox();
+      assert.ok(bounds.width >= 44 && bounds.height >= 44 && bounds.y + bounds.height <= height);
+    }
+  }
+  for (let i = 0; i < 3; i++) {
+    await page.waitForFunction(n => document.querySelector('#bed-number').textContent === n+' / 3', i + 1);
+    await tapBed(i);
+    await page.waitForFunction(n => Nursery.beds[n].rubbish === (n === 2 ? 1 : 0), i);
+    if (i < 2) await next.tap();
+  }
+  await tapBed(2);
+  await page.waitForFunction(() => Nursery.beds[2].rubbish === 0);
+  await tools.nth(1).tap();
+  assert.equal(await tools.nth(1).getAttribute('aria-pressed'), 'true');
+  await tapBed(2);
+  await page.waitForFunction(() => Nursery.beds[2].planted);
+  await menu.tap();
+  assert.ok(await page.locator('#garden-options').isVisible());
+}
+
 async function main() {
   const dist = path.join(__dirname, '../dist');
   const chooser = await readFile(path.join(dist, 'index.html'));
@@ -143,6 +183,7 @@ async function main() {
     await choice('flowers').tap();
     await page.waitForURL(hub + 'flowers/');
     await page.waitForSelector('#garden[data-level="1"][data-started="true"]');
+    await checkGardenTouch(page);
     assert.match(await page.locator('#quest-title').textContent(), /Niveau 1 · Ada’s bloembedden/);
     assert.match(await page.locator('#level').textContent(), /Niveau 2 · Waterval/);
     await page.locator('#level').tap();
@@ -151,12 +192,14 @@ async function main() {
     await page.keyboard.press('2');
     await page.waitForSelector('#garden[data-level="1"]');
     const debris = await page.evaluate(() => {
-      // One growing plant drives the gust. Two untouched beds already have litter.
+      // One growing plant drives the gust, and two other beds already have litter.
+      Nursery.beds[1].rubbish = 1; Nursery.beds[2].rubbish = 2;
       Object.assign(Nursery.beds[0], {stage: .4799, planted: true, wet: true, light: true, rubbish: 0});
       Nursery.tick(.02, [], () => {});
       return Nursery.beds.map(bed => bed.rubbish);
     });
     assert.deepEqual(debris, [1, 2, 3]);
+    await page.locator('#options-button').tap();
     await page.locator('#level').tap();
     await page.waitForSelector('#garden[data-level="2"]');
     await page.reload();

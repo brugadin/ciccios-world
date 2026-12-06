@@ -17,6 +17,14 @@
     const locales = navigator.languages?.length ? navigator.languages : [navigator.language];
     const settings = {en:['Listen again','Language'], es:['Escuchar otra vez','Idioma'], nl:['Luister nog eens','Taal'], pl:['Posłuchaj jeszcze raz','Język']};
     for(const [key,[listen,language]] of Object.entries(settings))Object.assign(copy[key],{listen,language});
+    const phone = window.GardenPhone = matchMedia('(max-width:760px) and (orientation:portrait),(max-height:500px) and (orientation:landscape)');
+    const mobileWords={
+      en:['Options','Close','Previous bed','Next bed','Clean','Plant','Water','Sun','Tap a tool, then tap a bed.','Tap a flower to fly there.'],
+      es:['Opciones','Cerrar','Parterre anterior','Parterre siguiente','Limpiar','Plantar','Regar','Sol','Toca una herramienta y luego la tierra.','Toca una flor para volar hasta ella.'],
+      nl:['Opties','Sluiten','Vorig bloembed','Volgend bloembed','Opruimen','Planten','Water','Zon','Tik op een gereedschap en dan op een bloembed.','Tik op een bloem om ernaartoe te vliegen.'],
+      pl:['Opcje','Zamknij','Poprzednia grządka','Następna grządka','Sprzątaj','Sadź','Podlej','Słońce','Dotknij narzędzia, a potem grządki.','Dotknij kwiatu, żeby do niego polecieć.']
+    };
+    for(const [key,words] of Object.entries(mobileWords))copy[key].options=words[0];
     const places={en:['Lily pond','Orchid grove'],es:['Estanque de nenúfares','Jardín de orquídeas'],nl:['Lelievijver','Orchideeëntuin'],pl:['Staw z liliami','Ogród storczyków']};
     const automatic = locales.map(value => String(value).toLowerCase().split('-')[0]).find(key => Object.hasOwn(copy,key)) || 'es';
     let lang=automatic;
@@ -27,6 +35,11 @@
     t=copy[lang];
     document.querySelectorAll('[data-t]').forEach(node => { node.textContent = t[node.dataset.t]; });
 
+    const words=mobileWords[lang];
+    for(const [i,id] of ['options-button','close-options','prev-bed','next-bed'].entries()){
+      get(id).setAttribute('aria-label',words[i]);get(id).title=words[i];
+    }
+    get('touch-tools').querySelectorAll('button span').forEach((label,i)=>setText(label,words[4+i]));
     get('garden').setAttribute('aria-label', t.canvas);
     get('worlds').setAttribute('aria-label', t.worlds);
     get('pause').setAttribute('aria-label', t.pause);
@@ -37,6 +50,29 @@
     }
     const get = id => document.getElementById(id);
     const setText = (node,value) => { if (node.textContent !== value) node.textContent = value; };
+    const sheet=get('garden-options'), dock=document.querySelector('.phone-dock');
+    // Keep one live set of controls, including focus, language and game state.
+    const moves=[
+      [get('status'),dock.querySelector('.phone-cue')],[get('listen'),dock.querySelector('.phone-cue')],
+      [get('trail-sequence'),dock],[get('language'),sheet.querySelector('.preferences')],
+      [get('sound'),sheet.querySelector('.preferences')],[document.querySelector('.side'),sheet]
+    ].map(([node,parent])=>{
+      const slot=document.createComment(node.id || 'garden controls');node.before(slot);
+      return {node,parent,slot};
+    });
+    function arrange(){
+      if(sheet.open)sheet.close();
+      for(const {node,parent,slot} of moves){if(phone.matches)parent.append(node);else slot.after(node);}
+      if(lastState)draw(lastState);
+    }
+    phone.addEventListener('change',arrange);arrange();
+    get('options-button').onclick=()=>{sheet.showModal();window.GardenGuide?.stop();};
+    get('close-options').onclick=()=>sheet.close();
+    for(const id of ['level','swap','trail','replay'])get(id).addEventListener('click',()=>{if(sheet.open)sheet.close();});
+    for(let i=0;i<4;i++){
+      const button=document.createElement('button');
+      button.type='button';button.append(document.createElement('span'));get('touch-tools').append(button);
+    }
     applyLanguage();
     get('language').addEventListener('change',()=>{
       lang=get('language').value;
@@ -98,12 +134,21 @@
       Array.from(progress.children).forEach((item,i)=>{item.hidden=i>=total;item.classList.toggle('done',i<count);});
       const tending=state.level===1;
       get('level').hidden=!!state.paused;
-      setText(get('level-label'),levels[lang][tending?1:0]+' · RB');
+      setText(get('level-label'),levels[lang][tending?1:0]+(phone.matches?'':' · RB'));
       if(tending){
         setText(get('quest-title'),levels[lang][0]);
         get('tools').hidden=true;progress.hidden=false;
         progress.setAttribute('aria-label',t.blooms+' '+state.careCount+'/3');
         Array.from(progress.children).forEach((el,i)=>{el.hidden=false;el.classList.toggle('done',i<state.careCount);});
+      }
+      get('touch-tools').hidden=!tending || !!state.paused;
+      for(const [i,button] of Array.from(get('touch-tools').children).entries())
+        button.setAttribute('aria-pressed',String(i===state.tool));
+      const nav=get('bed-nav');
+      nav.hidden=!phone.matches || !tending || !state.closeUp || !!state.paused;
+      if(!nav.hidden){
+        setText(get('bed-number'),(state.bed+1)+' / 3');
+        get('prev-bed').disabled=state.bed===0;get('next-bed').disabled=state.bed===2;
       }
       renderTrail(tending?{challenge:false}:state);
       [0,1].forEach(i=>{
@@ -112,7 +157,7 @@
         const label=!started && role==='helper' ? t[i===(state.firstSeat||0)?'p1':'p2'] : (t[role]||t.helper)+(role==='controller'&&number?' '+number:'');
         setText(get('role'+i),label);
       });
-      setText(get('hint-text'),tending?levels[lang][2]:t[state.joins>=2?'pads':started?'move':'join']);
+      setText(get('hint-text'),phone.matches?mobileWords[lang][tending?8:9]:tending?levels[lang][2]:t[state.joins>=2?'pads':started?'move':'join']);
       if(!get('overlay').hidden && get('overlay').dataset.active!=='yes'){
         get('overlay').dataset.active='yes';get('resume').focus({preventScroll:true});
       } else if(get('overlay').hidden && get('overlay').dataset.active==='yes'){

@@ -82,7 +82,7 @@
   }
   const toolX=i=>365+90*i;
   function tap(x,y,p,i){
-    if(y>=523 && y<=606){
+    if(!window.GardenPhone.matches && y>=523 && y<=606){
       const index=Math.round((x-365)/90);
       if(index>=0 && index<4 && Math.abs(x-toolX(index))<=39){
         selected[i]=index;pending[i]=null;return;
@@ -451,9 +451,9 @@
       c.restore();
     }
     foregroundSpray(c,art,t,players);
-    tray(c,roles);
+    if(!window.GardenPhone.matches)tray(c,roles);
   }
-  window.Nursery={paintBlossom,beds,need,complete,hint,use,tick,tap,draw,save,
+  window.Nursery={tools,drawGlyph,selected,selectTool(seat,index){selected[seat]=index;pending[seat]=null;},paintBlossom,beds,need,complete,hint,use,tick,tap,draw,save,
     cycle(i){selected[i]=(selected[i]+1)%tools.length;pending[i]=null;},
     leave(){save();pending.fill(null);}};
 })();
