@@ -1,6 +1,6 @@
 # Ciccio’s Worlds
 
-Paint a T-rex and take it racing. Or slip into Sunfall Lagoon as a baby crocodile and chase your first minnow. These two browser games were built for Ciccio, a preschooler who loves dinosaurs and exploring.
+Paint a T-rex and take it racing. Or slip into Sunfall Lagoon as a baby crocodile and chase your first minnow. Fly through a waterfall garden with Ciccio and Ada, then grow a bouquet together.
 
 **[Play Ciccio’s Worlds](https://ciccios-world.brugadin.com/)**
 
@@ -10,17 +10,23 @@ Paint a T-rex and take it racing. Or slip into Sunfall Lagoon as a baby crocodil
 | Paint a dinosaur, tap the heart to bring it to life, then explore the islands together. Build a track and race in the colours you painted. | Chase minnows through the lagoon or follow the beach east past crabs, birds and capybaras. Roll coconuts across the rippled sand and steer around the boulders. Grow Mighty to push heavy wood on land and in the water, then follow the golden sunfin to earn a crown. |
 | [Play Dino World](https://ciccios-world.brugadin.com/dino/) · [Dino play guide](docs/dino-world.md) | [Play Ciccio’s Crocodile](https://ciccios-world.brugadin.com/crocodile/) · [Lagoon play guide](crocodile/README.md) |
 
+## Ciccio & Ada’s Flower Garden
+
+Play as the bee or butterfly. In Level 1, wake sleepy flowers and follow the petal trail to a hidden orchid. Choose Level 2 to tend three beds on the terrace. Clear litter, plant a seed, water it and give it sunlight. Every gust drops one more piece of litter on **each** bed, even if it is already dirty or in bloom. Each cleanup removes one piece. Finish with three flowering, tidy beds.
+
+Tap a tool and a bed to tend it, or use the keyboard or a controller. A second controller lets a friend join. [Play Flower Garden](https://ciccios-world.brugadin.com/flowers/)
+
 ## Playing and switching worlds
 
 Pick a picture on the home screen. Tap or click, use the arrow keys and Enter, or choose with an Xbox controller's D-pad and A. In Dino World, use touch, mouse or keyboard to paint, build, explore and race. In the lagoon, the same controls steer on land and in water. A double arrow marks wood you can push, a padlock marks the branch you can move once you grow Mighty, and a raised hand marks fixed rocks.
 
-Choose **Worlds** in the Dino toolbar or in the lagoon’s title or pause menu to return home. Each game remembers your progress in the browser profile where you played. Both games support English, Spanish, Dutch and Polish.
+Choose **Worlds** in the Dino toolbar, in the Flower Garden header, or in the lagoon’s title or pause menu to return home. Each game remembers your progress in the browser profile where you played. All three games support English, Spanish, Dutch and Polish.
 
-**Offline play.** Save both HTML files in the same folder and keep their filenames. Open either one in your browser and use **Worlds** to switch. Offline progress is separate from progress on the website. [Download Dino World](https://ciccios-world.brugadin.com/Ciccios-Dino-World.html) · [Download Ciccio’s Crocodile](https://ciccios-world.brugadin.com/Ciccios-Crocodile.html)
+**Offline play.** Save the games you want in the same folder and keep their filenames. Open one in your browser and use **Worlds** to switch. Offline progress is separate from progress on the website. [Download Dino World](https://ciccios-world.brugadin.com/Ciccios-Dino-World.html) · [Download Ciccio’s Crocodile](https://ciccios-world.brugadin.com/Ciccios-Crocodile.html) · [Download Flower Garden](https://ciccios-world.brugadin.com/Ciccio-and-Ada-Flower-Garden.html)
 
 ## How the worlds work
 
-GitHub Pages serves three self-contained pages. The home screen loads the two picture cards. Selecting a card loads that game’s code and artwork. From then on, the player’s device handles input, game rules, graphics, audio and saves.
+GitHub Pages serves four self-contained pages. The home screen loads three illustrated cards. Selecting a card loads that game’s code and artwork. From then on, the player’s device handles input, game rules, graphics, audio and saves.
 
 ![The home screen opens either game. Each game updates its own simulation, draws the result with its renderer and reads and writes its own browser saves.](docs/architecture.png)
 
@@ -30,7 +36,7 @@ GitHub Pages serves three self-contained pages. The home screen loads the two pi
 | Rendering | WebGL 2 draws nearby terrain in chunks and batches repeated shapes. The renderer can lower its resolution when frames take longer to draw. | WebGL 2 combines painted scenery, animated water and an articulated crocodile. A Canvas 2D renderer can draw the adventure if WebGL initialization fails. |
 | Storage | A versioned JSON save holds painted friends, buildings, courses and settings. | Separate JSON saves hold adventure progress and preferences, so adjusting the sound leaves discoveries intact. |
 
-Both games use `localStorage` under the same site address. Dino World owns `ciccio.dino.world.v1`. The lagoon owns `crocodile-world.adventure.v1` and `crocodile-world.options.v1`. Reopening a world restores its own data. Clearing the site’s browser data removes those saves.
+All three games use `localStorage` under the same site address. Dino World owns `ciccio.dino.world.v1`. The lagoon owns `crocodile-world.adventure.v1` and `crocodile-world.options.v1`. Flower Garden stores meadow progress under `ciccio.flower.garden.v1` and the three nursery beds under `ciccio.flower.nursery.v1`. Reopening a world restores its own data. Clearing the site’s browser data removes those saves.
 
 ## Build and run locally
 
@@ -41,6 +47,6 @@ python build.py
 python -m http.server 8000 --directory dist
 ```
 
-Open [localhost:8000](http://localhost:8000/) to try the chooser and both games. The [shared menu](shared/), [Dino game](game/) and [lagoon game](crocodile/) live in separate source directories.
+Open [localhost:8000](http://localhost:8000/) to try the chooser and all three games. The [shared menu](shared/), [Dino game](game/), [lagoon game](crocodile/) and [Flower Garden](flowers/) live in separate source directories.
 
 On a push to `main`, GitHub Actions builds the site, tests the games and plays through world switching in Chrome. It then deploys the tested files and checks the public copies against the build. [Build and deployment guide](docs/deployment.md) · [Workflow](.github/workflows/pages.yml)

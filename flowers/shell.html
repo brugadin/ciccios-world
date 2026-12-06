@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c35">
+  <title>Ciccio &amp; Ada’s Flower Garden</title>
+  <style>
+    :root{color-scheme:dark;--forest:#163e35;--pine:#102f2a;--moss:#a3c6a9;--cream:#fff2d5;--paper:#f6ead3;--ink:#23453a;--gold:#ffda87;--coral:#ffb49a;--edge:rgba(251,233,184,.22);font:500 16px/1.35 "DM Sans","Segoe UI",system-ui,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;color:var(--cream);background:radial-gradient(ellipse at 82% 17%,#2d6551 0,transparent 36%),radial-gradient(ellipse at 14% 94%,#244e43 0,transparent 44%),#10382f}
+    button{font:inherit;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    button:focus-visible,canvas:focus-visible{outline:3px solid #fff3a4;outline-offset:3px}
+    [hidden]{display:none!important}
+    .symbols{position:absolute;width:0;height:0;overflow:hidden}
+    .icon{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .app{max-width:1710px;margin:auto;padding:clamp(10px,2.1vw,36px) clamp(10px,3vw,54px);min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(9px,1.5vh,20px)}
+    .top{display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:clamp(8px,1.1vw,16px);min-width:0}
+    .brand-mark{color:var(--coral);width:clamp(38px,4.4vw,70px);height:auto;flex:none;filter:drop-shadow(0 3px 4px #062d27)}
+    .by{display:block;color:#ffddaa;font-size:clamp(.65rem,.5rem + .35vw,.96rem);letter-spacing:.07em;font-weight:650}
+    h1{font:500 clamp(1.65rem,3.8vw,4.4rem)/1.02 "Baskervville",Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.043em;text-wrap:balance}
+    .top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+    .quiet,.action,.secondary,.little{display:inline-flex;align-items:center;justify-content:center;gap:.45em;border-radius:12px;font-weight:680;min-height:42px}
+    .quiet{color:var(--cream);border:1px solid var(--edge);background:#193e35c9;padding:.6em .85em}
+    .quiet:hover,.quiet:focus-visible{background:#2b5749}
+    .play-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(208px,19.5vw,296px);align-items:center;justify-content:center;gap:clamp(12px,1.8vw,30px)}
+    .scene{display:grid;place-items:center;min-width:0}
+    .frame{position:relative;width:min(100%,calc((100svh - 126px) * 1.6129));aspect-ratio:1000/620;border-radius:clamp(13px,1.8vw,30px);overflow:hidden;background:#497962;box-shadow:0 0 0 1px #e2d3a18a,0 5px 0 #092d25,0 20px 50px #082a245e;isolation:isolate}
+    #garden{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px;user-select:none;-webkit-user-select:none}
+    .side{align-self:center;display:flex;flex-direction:column;gap:clamp(9px,1.8vh,19px);min-width:0}
+    .quest{overflow:hidden;position:relative;padding:clamp(15px,1.6vw,25px);border:1px solid #f7daac;border-radius:20px;background:radial-gradient(ellipse at 100% 0%,#ffe4b9 0,transparent 45%),linear-gradient(125deg,#faf0dc,#f2e7cb);color:var(--ink);box-shadow:0 4px 0 #0a2e2670}
+    h2{margin:0;font:500 clamp(1.45rem,1.8vw,2rem)/1.08 "Baskervville",Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+    .quest p{font-size:clamp(.84rem,.9vw,1.02rem);line-height:1.45;margin:.55em 0 0}
+    .action{margin-top:12px;color:#fffae8;background:#215440;border:1px solid #1b4736;padding:.68em .9em;box-shadow:0 2px 0 #0c362a;width:100%}
+    .action:hover,.action:focus-visible{background:#30654c}
+    .action .icon{color:#ffe8a6}
+    .quest button:focus-visible{outline-color:#884037}
+    .progress{display:flex;gap:5px;margin:10px 0 0}
+    .petal-token{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px dashed #7f997d;color:#69856f;background:#e6e9cf}
+    .petal-token .icon{width:22px;height:22px}
+    .petal-token.done{border:1px solid #cf855d;color:#a74138;background:#fbc59d}
+    .team{border:1px solid var(--edge);border-radius:16px;background:#133e34a8;padding:11px 13px}
+    .teammate{display:flex;gap:9px;align-items:center;font-size:.88rem;font-weight:650;min-width:0}
+    .teammate+.teammate{margin-top:7px}
+    .animal{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;flex:none}
+    .animal .icon{width:18px;height:18px}
+    .bee{color:#593b1b;background:#ffdc85}.butterfly{color:#71323c;background:#f8adb0}
+    .role{font-size:.77rem;line-height:1.2;color:#d2e3cd;margin-left:auto;text-align:right;font-weight:550}
+    .team-actions{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+    .little{border:1px solid #fbe4b836;background:transparent;color:var(--cream);border-radius:8px;min-height:34px;padding:.42em .6em;font-size:.78rem}
+    .little:hover{background:#2a5548}
+    .pad-hint{margin:0;color:#d3e2cf;font-size:clamp(.76rem,.85vw,.9rem);line-height:1.4;display:flex;gap:.55em;align-items:flex-start}
+    .pad-hint>.icon{color:var(--gold);width:1.4em;height:1.4em}
+    #language{max-width:122px;font:inherit;font-size:.82rem;min-height:40px;background:#193e35;color:var(--cream);border:1px solid var(--edge);border-radius:11px;padding:4px}
+    #listen{margin-top:8px;color:var(--ink);border-color:#72917f}
+    @media(max-width:500px){#language{width:53px;font-size:.75rem} .top-actions{flex-wrap:wrap;justify-content:flex-end}}
+    .garden-tools{display:flex;gap:6px;flex-wrap:wrap}
+    .secondary{color:#ffe8b5;padding:.62em .7em;border:1px solid var(--edge);background:#224a3c;font-size:.85rem}
+    .secondary:hover{background:#325f49}
+    .trail{display:flex;gap:5px;margin-top:8px}
+    .trail-piece{width:31px;height:31px;display:grid;place-items:center;border:1px solid #b1aa84;border-radius:8px;background:#fff2d6;color:#805121;font-weight:bold}
+    .trail-piece .icon{width:19px;height:19px;stroke-width:2}
+    .trail-piece.complete{background:#c2d7ad;border-color:#789978;color:#31563e}
+    .trail-piece.masked{color:#7a825e}
+    .overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0b2f2796;z-index:2;padding:12px}
+    .pause-card{width:min(310px,100%);background:var(--paper);color:var(--ink);padding:19px;border-radius:18px;text-align:center;box-shadow:0 12px 26px #0e312c88}
+    .pause-card h2{font-size:1.5rem}
+    .pause-card .little{min-height:38px;margin-top:10px;color:var(--ink);border-color:#90a28a}
+    .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    @media(min-width:1450px){.frame{width:min(100%,calc((100svh - 160px) * 1.6129))}}
+    @media(max-width:760px) and (orientation:portrait){
+      .app{justify-content:flex-start;gap:13px;padding:16px max(11px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(11px,env(safe-area-inset-left))}
+      .play-layout{grid-template-columns:1fr;gap:14px}.frame{width:100%}
+      .side{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,.95fr);align-items:start;gap:9px}.quest{padding:13px}.team{padding:10px 9px}
+      .teammate{font-size:.76rem;gap:5px;flex-wrap:wrap}.role{font-size:.68rem}
+      .pad-hint,.garden-tools{grid-column:1 / -1}.pad-hint{font-size:.8rem}
+      .top{gap:4px}.top-actions{gap:4px}.quiet{padding:.5em;min-height:38px}.quiet .nav-text{display:none}.quiet .icon{width:1.2em;height:1.2em}
+      .action{font-size:.88rem}.little,.secondary{min-height:40px}.team-actions{margin-top:8px}
+    }
+    @media(max-height:500px) and (orientation:landscape){
+      .app{padding:5px max(8px,env(safe-area-inset-right)) 7px max(8px,env(safe-area-inset-left));gap:5px}.logo{gap:7px}.brand-mark{width:31px}
+      .by{font-size:.58rem}h1{font-size:1.32rem}.quiet{min-height:32px;padding:5px 9px;font-size:.78rem}
+      .play-layout{grid-template-columns:minmax(0,1fr) clamp(180px,26%,245px);gap:10px}.frame{width:min(100%,calc((100svh - 60px) * 1.6129))}
+      .side{gap:6px}.quest{padding:10px;border-radius:12px}h2{font-size:1.21rem}.quest p{font-size:.71rem;margin-top:4px}.action{margin-top:6px;min-height:32px;font-size:.78rem;padding:5px 8px}
+      .team{padding:7px 9px;border-radius:11px}.teammate{font-size:.75rem;gap:5px}.teammate+.teammate{margin-top:3px}.animal{width:22px;height:22px}.role{font-size:.69rem}
+      .team-actions{margin-top:5px}.little,.secondary{min-height:36px;font-size:.7rem}.pad-hint{font-size:.67rem}.progress,.trail{margin-top:5px}.petal-token,.trail-piece{width:23px;height:23px}.petal-token .icon,.trail-piece .icon{width:16px;height:16px}
+    }
+    @media(max-height:374px) and (orientation:landscape){
+      .play-layout{position:relative;grid-template-columns:minmax(0,1fr) clamp(210px,26%,245px)}
+      .scene{padding-bottom:20px}.frame{width:min(100%,calc((100svh - 79px) * 1.6129))}
+      .side{gap:4px}.quest{padding:8px}.team{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 6px}
+      .teammate{grid-column:1}.team-actions{grid-column:2;grid-row:1/3;align-self:stretch;margin:0}
+      .team-actions button{width:100%;height:100%}.team-actions button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .pad-hint{position:absolute;bottom:0;left:2px;width:calc(100% - clamp(210px,26%,245px) - 13px);font-size:.64rem;line-height:1.13}
+    }
+    @media(max-width:350px) and (orientation:portrait){
+      .app{padding-top:10px;gap:8px}.logo{gap:5px}.brand-mark{width:29px}h1{font-size:1.35rem}
+      .play-layout{gap:9px}.role{font-size:.63rem}.team{padding:8px}.quest{padding:10px}
+    }
+
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 9c-7-10-12-1-5 3-10 3-2 11 3 4 0 11 10 7 6-1 10 1 8-9 0-5 4-9-5-13-4-1Z"/><circle cx="12" cy="12" r="2.35"/></symbol>
+    <symbol id="i-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5 7 5 1 1 3-3 2 1 4-3-1m11-12-3 3 2 3 4 1m-4 3-3 2 1 4"/></symbol>
+    <symbol id="i-bee" viewBox="0 0 24 24"><path d="M10 10C4 8 5 2 8 3c3 0 4 4 4 6 1-3 3-6 5-5 3 2 0 5-3 7"/><path d="M4 13c4-5 11-5 14 0 1 5-6 8-11 5l-4-3 1-2Z"/><path d="m9 10-1 7m5-7-1 8m5-7 3-2"/><circle cx="16" cy="12" r=".65" fill="currentColor"/></symbol>
+    <symbol id="i-butterfly" viewBox="0 0 24 24"><path d="M11 13C6-2 0 2 3 10c1 3 4 5 7 5-7-1-8 5-5 6 3 1 6-3 7-6 2 4 5 7 7 5 3-2 0-6-4-6 6 0 9-9 6-11-3-2-7 5-8 9"/><path d="m12 11 .1 7m-.3-7L10 8m2 3 2-3"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 6h10c3 0 5 5 5 9 0 4-3 5-5 2l-2-2H9l-2 2c-2 3-5 2-5-2 0-4 2-9 5-9Z"/><path d="M5 10h5m-2.5-2.5v5m8-1 1 .1m1.5-2.2h.5"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8h16l-4-4M21 16H5l4 4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8L7 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm12-1q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0 5 6m0-6-5 6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 18C-1 8 11 5 21 3c1 11-4 20-14 16m-3 3 12-13"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24"><path d="m12 3 8 9-8 9-8-9Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.7 6.2 6.8.8-5.1 4.7 1.4 6.7-5.8-3.5-5.8 3.5 1.4-6.7-5.1-4.7 6.8-.8Z"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  </defs></svg>
+  <main class="app">
+    <header class="top">
+      <div class="logo">
+        <svg class="brand-mark" aria-hidden="true" viewBox="0 0 72 72" fill="none">
+          <g stroke="#325943" stroke-width="1.5"><path d="M34 59Q9 63 7 42q19-1 27 17Z" fill="#97b986"/><path d="M35 64q3-18 25-23-1 19-25 23Z" fill="#82a975"/></g>
+          <g fill="#eb927d" stroke="#ffd1a5" stroke-width="1.4"><path id="petal-brand" d="M36 35C16 26 18 10 28 8c9-2 15 13 8 27Z"/><use href="#petal-brand" transform="rotate(72 36 35)" fill="#f2a782"/><use href="#petal-brand" transform="rotate(144 36 35)"/><use href="#petal-brand" transform="rotate(216 36 35)"/><use href="#petal-brand" transform="rotate(288 36 35)"/></g>
+          <circle cx="36" cy="35" r="6" fill="#843d38"/><path d="m36 34 8-11" stroke="#ffc65f" stroke-width="3"/><g fill="#ffe397"><circle cx="43" cy="22" r="2.2"/><circle cx="46" cy="24" r="2"/></g>
+        </svg>
+        <div><span class="by" data-t="by">Ciccio &amp; Ada’s</span><h1 data-t="title">Flower Garden</h1></div>
+      </div>
+      <nav class="top-actions" aria-label="Game">
+        <button id="worlds" type="button" class="quiet" data-world-menu><svg class="icon" aria-hidden="true"><use href="#i-world"/></svg><span class="nav-text" data-t="worlds">Worlds</span></button>
+        <select id="language"><option value="en">English</option><option value="es">Español</option><option value="nl">Nederlands</option><option value="pl">Polski</option></select>
+        <button id="sound" type="button" class="quiet" aria-pressed="true"><svg class="icon" aria-hidden="true"><use id="sound-icon" href="#i-sound"/></svg></button>
+        <button id="pause" type="button" class="quiet" hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span class="nav-text" data-t="pause">Pause</span></button>
+      </nav>
+    </header>
+    <section class="play-layout">
+      <div class="scene"><div class="frame">
+        <canvas id="garden" width="1000" height="620" tabindex="0" aria-describedby="hint"></canvas>
+        <div id="overlay" class="overlay" hidden><div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
+          <h2 id="pause-heading" data-t="pausedTitle">Garden paused</h2>
+          <button type="button" class="action" id="resume"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-t="resume">Keep flying</span></button>
+        </div></div>
+      </div></div>
+      <aside class="side" aria-label="Garden controls">
+        <section class="quest"><h2 id="quest-title"></h2><p id="status" role="status" aria-live="polite"></p>
+          <button id="listen" class="little" type="button"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg><span data-t="listen"></span></button>
+          <div class="progress" id="progress" hidden></div>
+          <div class="trail" id="trail-sequence" hidden></div>
+          <button type="button" class="little" id="level" style="color:var(--ink);border-color:#79967a;margin:8px 0"><span aria-hidden="true">🌱</span><span id="level-label"></span></button>
+          <button type="button" id="start" class="action"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-t="start">Fly into the garden</span></button>
+        </section>
+        <section class="team">
+          <div class="teammate"><span class="animal bee"><svg class="icon" aria-hidden="true"><use href="#i-bee"/></svg></span><span data-t="bee">Bee</span><span class="role" id="role0"></span></div>
+          <div class="teammate"><span class="animal butterfly"><svg class="icon" aria-hidden="true"><use href="#i-butterfly"/></svg></span><span data-t="butterfly">Butterfly</span><span class="role" id="role1"></span></div>
+          <div class="team-actions"><button type="button" class="little" id="swap"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg><span data-t="swap">Swap roles</span></button></div>
+        </section>
+        <div class="garden-tools" id="tools" hidden><button type="button" class="secondary" id="trail"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><span id="trail-label"></span></button><button type="button" class="secondary" id="replay" hidden><svg class="icon" aria-hidden="true"><use href="#i-flower"/></svg><span data-t="replay"></span></button></div>
+        <p class="pad-hint" id="hint"><svg class="icon" aria-hidden="true"><use href="#i-pad"/></svg><span id="hint-text"></span></p>
+      </aside>
+    </section>
+  </main>
+  <!-- FLOWER_SCRIPTS -->
+  <!-- WORLD_MENU -->
+</body>
+</html>

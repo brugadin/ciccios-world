@@ -3,10 +3,10 @@
   const root = document.documentElement;
   const cards = Array.from(document.querySelectorAll('.postcard'));
   const words = {
-    en: { choose: 'Choose your world', dino: 'Paint, build and race', crocodile: 'Swim, catch fish and grow' },
-    es: { choose: 'Elige tu mundo', dino: 'Pinta, construye y corre', crocodile: 'Nada, pesca y crece' },
-    nl: { choose: 'Kies je wereld', dino: 'Verf, bouw en race', crocodile: 'Zwem, vang vissen en groei' },
-    pl: { choose: 'Wybierz swój świat', dino: 'Maluj, buduj i ścigaj się', crocodile: 'Pływaj, łap ryby i rośnij' },
+    en: { flowers: 'Fly, plant and grow flowers', choose: 'Choose your world', dino: 'Paint, build and race', crocodile: 'Swim, catch fish and grow' },
+    es: { flowers: 'Vuela, siembra y cuida las flores', choose: 'Elige tu mundo', dino: 'Pinta, construye y corre', crocodile: 'Nada, pesca y crece' },
+    nl: { flowers: 'Vlieg, plant en verzorg bloemen', choose: 'Kies je wereld', dino: 'Verf, bouw en race', crocodile: 'Zwem, vang vissen en groei' },
+    pl: { flowers: 'Lataj, sadź i pielęgnuj kwiaty', choose: 'Wybierz swój świat', dino: 'Maluj, buduj i ścigaj się', crocodile: 'Pływaj, łap ryby i rośnij' },
   };
   const language = [...(navigator.languages || []), navigator.language]
     .map(tag => String(tag).toLowerCase().split(/[-_]/)[0]).find(tag => Object.hasOwn(words, tag)) || 'es';

@@ -15,7 +15,7 @@ def build_home():
         "{{SCRIPT}}": SHARED / "home.js",
     }.items():
         page = page.replace(marker, path.read_text(encoding="utf-8"))
-    for world in ("dino", "crocodile"):
+    for world in ("dino", "crocodile", "flowers"):
         cover = (SHARED / "covers" / (world + ".webp")).read_bytes()
         page = page.replace("{{" + world + "}}", base64.b64encode(cover).decode("ascii"))
     return page
