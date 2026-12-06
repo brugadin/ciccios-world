@@ -1,5 +1,6 @@
 """Build the worlds as self-contained HTML for GitHub Pages and offline play."""
 import base64
+import json
 from pathlib import Path
 from shutil import copyfile
 
@@ -26,12 +27,30 @@ def build():
     copyfile(DIST / "crocodile/index.html", DIST / "Ciccios-Crocodile.html")
     garden = ROOT / "flowers"
     page = (garden / "index.template.html").read_text(encoding="utf-8")
-    for marker, filename in (("/*__ART_JS__*/", "art.js"), ("/*__GAME_JS__*/", "game.js")):
+    for filename in ("guide", "camera", "water", "art", "game"):
+        marker = f"/*__{filename.upper()}_JS__*/"
         assert page.count(marker) == 1, f"Missing or repeated garden script marker {marker}"
-        page = page.replace(marker, (garden / filename).read_text(encoding="utf-8"))
-    assert page.count("{{GARDEN_SCENE}}") == 1
-    scene = base64.b64encode((garden / "assets/garden-scene.webp").read_bytes()).decode("ascii")
-    page = page.replace("{{GARDEN_SCENE}}", "data:image/webp;base64," + scene)
+        page = page.replace(marker, (garden / (filename + ".js")).read_text(encoding="utf-8"))
+    page = page.replace("/*__LAGOON_FOAM__*/", (ROOT / "crocodile/src/foam.js").read_text(encoding="utf-8"))
+    textures = {"GARDEN_SCENE": garden / "assets/garden-scene.webp",
+                "POOL_FLOOR": ROOT / "crocodile/assets/floor.webp",
+                "POOL_BANK": ROOT / "crocodile/assets/bank.webp",
+                "POOL_FRAME": ROOT / "crocodile/assets/frame.webp",
+                "ORCHID_GROVE": ROOT / "crocodile/assets/east-glade.webp"}
+    for key, path in textures.items():
+        marker = "{{" + key + "}}"
+        assert page.count(marker) == 1
+        page = page.replace(marker, "data:image/webp;base64," + base64.b64encode(path.read_bytes()).decode("ascii"))
+    voice = garden / "voice"
+    lines = json.loads((voice / "lines.json").read_text(encoding="utf-8"))
+    timings = json.loads((voice / "timings.json").read_text(encoding="utf-8"))
+    assert set(lines) == set(timings) == {"en", "es", "nl", "pl"}
+    recordings = {}
+    for lang in lines:
+        assert set(lines[lang]) == set(timings[lang]) == set(lines["en"])
+        recordings[lang] = base64.b64encode((voice / (lang + ".mp3")).read_bytes()).decode("ascii")
+    for marker, value in (("LINES", lines), ("TIMINGS", timings), ("RECORDINGS", recordings)):
+        page = page.replace(f"/*__{marker}__*/ {{}}", json.dumps(value, ensure_ascii=False))
     icons = (source / "icons.js").read_text(encoding="utf-8")
     page = page.replace("<!-- WORLD_MENU -->", "<script>\n" + icons + "\n</script>\n<!-- WORLD_MENU -->")
     (DIST / "flowers/index.html").write_bytes(add_world_menu(page, "flowers").encode("utf-8"))

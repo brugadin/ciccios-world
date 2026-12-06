@@ -8,6 +8,8 @@
 
   const WIDTH = 1000;
   const HEIGHT = 620;
+  const camera = window.GardenCamera;
+  const guide = window.GardenGuide;
   const SAVE_KEY = 'ciccio.flower.garden.v1';
   const SHAPES = ['circle', 'diamond', 'star'];
   const SPEED = 235;
@@ -22,6 +24,11 @@
     flower(250, 425, 'plumeria', 1, 'circle'), flower(505, 480, 'ginger', 1, 'diamond'),
     flower(680, 535, 'lotus', 1, 'star')
   ];
+  const wild = [flower(1270,385,'lotus',0), flower(1585,454,'lotus',0),
+    flower(2180,360,'orchid',0), flower(2490,425,'hidden',0)];
+  const reached = new Set([0]);
+  const regionAt = x => x >= 1870 ? 2 : x >= 1020 ? 1 : 0;
+  let lastRegion=0;
   const secretOrchid = flower(380, 245, 'hidden', 0);
   const giantFlower = { x: 515, y: 190 };
   const perch = i => ({ x: giantFlower.x + (i ? 20 : -20), y: giantFlower.y - 7 });
@@ -31,13 +38,13 @@
     landed: false, landWait: 0, steering: false
   });
   const players = [player('bee', 390, 1), player('butterfly', 475, -1)];
-  const scene = { flowers: [...buds, ...stations], players, particles: [], giant: 0, together: false, giantPulse: 0 };
+  const scene = { flowers: [...buds, ...stations, ...wild], players, particles: [], giant: 0, together: false, giantPulse: 0 };
   const controllers = [null, null]; // One physical input per insect, always in bee / butterfly order.
   const padHistory = new Map();
   const previousPads = new Map();
   const keys = new Set();
   const moveKeys = new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyD','KeyW','KeyS']);
-  let progress = { buds: [false, false, false], secrets: 0 };
+  let progress = { buds: [false, false, false], wild: wild.map(()=>false), landed:false, secrets: 0 };
   let started = false, paused = false, preferred = 0, time = 0;
   let trail = [], trailStep = 0, trailPhase = 'idle', trailOwner = 0, previewLeft = 0;
   let secretVisible = false, announcement = '', announcementUntil = 0;
@@ -46,6 +53,7 @@
   try { muted = localStorage.getItem(SAVE_KEY + '.muted') === 'true'; } catch { /* Optional preference. */ }
 
   function unlockAudio() {
+    guide.unlock();
     if (muted || !window.AudioContext) return;
     try {
       if (!audio) audio = new AudioContext();
@@ -82,6 +90,8 @@
       const value = JSON.parse(localStorage.getItem(SAVE_KEY));
       if (!value || value.version !== 1) return;
       if (Array.isArray(value.buds)) progress.buds = buds.map((_, i) => value.buds[i] === true);
+      progress.landed=value.landed===true;
+      if (Array.isArray(value.wild)) progress.wild = wild.map((_,i)=>value.wild[i] === true);
       if (Number.isSafeInteger(value.secrets)) progress.secrets = clamp(value.secrets, 0, 1000000);
     } catch { /* Local storage can be unavailable in private or offline documents. */ }
   }
@@ -98,6 +108,7 @@
 
   readProgress();
   buds.forEach((f, i) => { f.open = Number(progress.buds[i]); });
+  wild.forEach((f,i)=>{f.open=Number(progress.wild[i]);f.glow=!progress.wild[i];});
   if (progress.secrets) { showOrchid(); secretOrchid.open = 1; }
   const countBlooms = () => progress.buds.filter(Boolean).length;
   scene.giant = Number(countBlooms() === 3);
@@ -108,7 +119,7 @@
     const bloomed = countBlooms();
     const phaseMessage = trailPhase === 'preview' ? 'remember' : trailPhase === 'seek' ? 'follow' : '';
     const message = !started ? 'ready' : paused ? 'paused' : time < announcementUntil
-      ? announcement : phaseMessage || (bloomed < 3 ? 'flowers' : secretVisible ? 'explore' : 'giant');
+      ? announcement : phaseMessage || hint()[0];
     const detail = {
       message, bloomed, giant: bloomed === 3, roles: controllers.map(role),
       padNumbers: controllers.map(b => b?.type === 'controller' ? b.number : null),
@@ -116,7 +127,7 @@
       trail: [...trail], trailStep, challenge: ['preview', 'seek'].includes(trailPhase),
       phase: trailPhase, hideTrail: trailPhase === 'seek', secret: secretVisible,
       hints: Math.max(0, Math.ceil(previewLeft)), remembered: progress.secrets, started, paused, muted,
-      firstSeat: preferred, together: scene.together
+      firstSeat: preferred, together: scene.together, region:lastRegion, wild:[...progress.wild]
     };
     const signature = JSON.stringify(detail);
     if (signature !== lastHud) {
@@ -127,14 +138,30 @@
   }
 
   function say(message, seconds = 2) { announcement = message; announcementUntil = time + seconds; }
+  function hint(seat=preferred) {
+    if(!started)return ['ready'];
+    if(trailPhase==='preview' || trailPhase==='seek')return ['remember',...trail,'follow'];
+    const region=regionAt(players[controllers[seat]?seat:1-seat].x);
+    if(region===2)return [progress.wild.slice(2).every(Boolean)?'done':'grove'];
+    if(region===1)return [progress.wild.slice(0,2).every(Boolean)?'groveNext':'pond'];
+    return [countBlooms()<3?'flowers':progress.landed?'east':'giant'];
+  }
+  function speakHint(seat) {guide.unlock();guide.say(hint(seat));}
   function start() {
-    if (!started) { started = true; say(countBlooms() === 3 ? 'giant' : 'flowers'); }
+    if (!started) {
+      started=true; scene.started=true;
+      const b=controllers.find(Boolean);
+      guide.say([b?.type==='controller'?'pad':b?.type==='touch'?'touch':'keyboard',...hint()]);
+      say(countBlooms()===3?'giant':'flowers');
+    }
     hud();
   }
 
   function setPause(value) {
     if (!started) return;
     paused = value;
+    guide.configure({language:document.documentElement.lang,muted,paused});
+    if(!paused)speakHint();
     keys.clear();
     hud();
   }
@@ -180,6 +207,7 @@
     padHistory.set(key, { seat: i, number });
     players[i].target = null;
     start();
+    if(controllers.every(b=>b?.type==='controller'))guide.say(['both',...hint(i)]);
     return i;
   }
 
@@ -209,13 +237,22 @@
       const local = controllers.findIndex(b => b?.type === 'keyboard' || b?.type === 'touch');
       trailOwner = local >= 0 ? local : controllers[1] ? 1 : controllers[0] ? 0 : null;
     }
-    trailPhase = 'preview';
-    previewLeft = trail.length * 1.25 + 1.1;
+    previewTrail(false);
     announcementUntil = time;
     hud();
   }
 
+  function previewTrail(retry) {
+    trailPhase='preview';
+    const spoken=[retry?'retry':'remember',...trail];
+    previewLeft=Math.max(trail.length*1.25+1.1, guide.duration(spoken)+.4);
+    guide.say(spoken);
+  }
+
   function restart() {
+    progress.landed=false; progress.wild=wild.map(()=>false);
+    wild.forEach(f=>{f.open=0;f.glow=true;});
+    reached.clear(); reached.add(0); lastRegion=0; camera.reset();
     progress.buds = [false, false, false];
     for (const f of buds) f.open = 0;
     scene.giant = 0; scene.giantPulse = 0; scene.together = false;
@@ -225,7 +262,7 @@
     save();
     paused = false;
     start();
-    say('flowers'); hud();
+    guide.say(['flowers']); say('flowers'); hud();
   }
 
   window.addEventListener('garden:action', e => {
@@ -233,6 +270,8 @@
       case 'start':
         if (!controllers.some(Boolean)) controllers[preferred] = { type: navigator.maxTouchPoints ? 'touch' : 'keyboard', provisional: true };
         start(); break;
+      case 'listen': speakHint(); break;
+      case 'language': guide.configure({language:document.documentElement.lang,muted,paused}); speakHint(); break;
       case 'swap': swap(); break;
       case 'trail': beginTrail(); break;
       case 'replay': restart(); break;
@@ -241,10 +280,16 @@
       case 'sound':
         muted = !muted;
         try { localStorage.setItem(SAVE_KEY + '.muted', String(muted)); } catch { /* Optional preference. */ }
-        if (!muted) unlockAudio();
+        guide.configure({language:document.documentElement.lang,muted,paused});
+        if (!muted) { unlockAudio();speakHint(); }
         hud(); break;
     }
   });
+
+  guide.configure({language:document.documentElement.lang,muted,paused});
+  document.addEventListener('toggle',event=>{
+    if(event.target.id==='world-menu' && event.target.open)guide.stop();
+  },true);
 
   function particles(at, type, count) {
     for (let i = 0; i < count && scene.particles.length < 95; i++) {
@@ -278,7 +323,7 @@
     const length = Math.hypot(dx, dy);
     if (!length) return;
     const stride = speed * dt / Math.max(1, length);
-    p.x = clamp(p.x + dx * stride, 42, WIDTH-42);
+    p.x = clamp(p.x + dx * stride, 42, camera.worldWidth-42);
     p.y = clamp(p.y + dy * stride, 72, HEIGHT-38);
     if (Math.abs(dx) > .09) p.facing = dx > 0 ? 1 : -1;
   }
@@ -300,14 +345,28 @@
   canvas.addEventListener('pointerdown', e => {
     if (paused || e.button !== 0 || !e.isPrimary) return;
     const box = canvas.getBoundingClientRect();
-    const x = ((e.clientX - box.left) * canvas.width / box.width - marginX) / scale;
+    const screenX = ((e.clientX - box.left) * canvas.width / box.width - marginX) / scale;
     const y = ((e.clientY - box.top) * canvas.height / box.height - marginY) / scale;
-    if (x < 0 || x > WIDTH || y < 0 || y > HEIGHT) return;
+    if (screenX < 0 || screenX > WIDTH || y < 0 || y > HEIGHT) return;
     const i = bindLocal('touch');
     if (i < 0) return;
     e.preventDefault();
     canvas.focus({ preventScroll: true });
-    const pos = { x: clamp(x, 42, WIDTH-42), y: clamp(y, 72, HEIGHT-38) };
+    const x=camera.at(screenX,i);
+    if(x===null)return;
+    const pane=camera.views().find(v=>v.seat===null || v.seat===i);
+    const local=screenX-pane.left;
+    if(Math.abs(y-310)<34) {
+      const dir=local<54 && pane.origin>12 ? -1 : local>pane.width-54 && pane.origin+pane.width<2788 ? 1 : 0;
+      if(dir) {
+        const destinations=[giantFlower,wild[0],wild[2]];
+        const region=regionAt(players[i].x);
+        const next=clamp(region+dir,0,2);
+        players[i].target=next===region ? (dir>0 ? {x:camera.worldWidth-58,y:385} : {x:58,y:385}) : destinations[next];
+        return;
+      }
+    }
+    const pos = { x: clamp(x,42,camera.worldWidth-42), y: clamp(y,72,HEIGHT-38) };
     const f = nearest(pos, scene.flowers);
     if (scene.giant > .3 && distance(pos,giantFlower) < 65) players[i].target = perch(i);
     else players[i].target = f && distance(pos, f) < 49 ? { x: f.x, y: f.y } : pos;
@@ -321,6 +380,7 @@
       e.preventDefault(); if (!e.repeat) setPause(!paused); return;
     }
     if (paused) return;
+    if(e.code==='KeyH' && !e.repeat){speakHint();return;}
     if (moveKeys.has(e.code) || ['Space','Enter','KeyX','KeyY'].includes(e.code)) {
       e.preventDefault();
       if (moveKeys.has(e.code)) {
@@ -361,7 +421,7 @@
       const key = padKey(pad), prev = previousPads.get(key) || {};
       const dx = deadzone(pad.axes[0]) || Number(btn(pad,15))-Number(btn(pad,14));
       const dy = deadzone(pad.axes[1]) || Number(btn(pad,13))-Number(btn(pad,12));
-      const curr = { a: btn(pad,0), b: btn(pad,1), x: btn(pad,2), y: btn(pad,3), menu: btn(pad,9),
+      const curr = { a: btn(pad,0), b: btn(pad,1), x: btn(pad,2), y: btn(pad,3), menu: btn(pad,9), listen:btn(pad,4),
         nav: Math.abs(dy) > .5 ? Math.sign(dy) : Math.abs(dx) > .5 ? Math.sign(dx) : 0 };
       previousPads.set(key, curr);
       if (curr.a && !prev.a) unlockAudio();
@@ -381,6 +441,7 @@
       const binding = controllers[i];
       binding.dx = dx; binding.dy = dy;
       if (dx || dy) players[i].target = null;
+      if (curr.listen && !prev.listen)speakHint(i);
       if (curr.x && !prev.x) beginTrail(i);
       if (curr.b && !prev.b && countBlooms() === 3) restart();
       if (curr.a && !prev.a) interact(i);
@@ -431,9 +492,10 @@
     }
     const together = players.every(p => p.landed);
     if (together && !scene.together) {
+      if(!progress.landed){progress.landed=true;save();}
       scene.giantPulse = 1;
       particles(giantFlower,'bloom',34);
-      chime('giant'); say('together',5);
+      chime('giant'); guide.say(['together']); say('together',5);
     }
     scene.together = together;
   }
@@ -444,7 +506,7 @@
     if (f.symbol !== trail[trailStep]) {
       trailStep = 0;
       // Show the shapes again on a miss; the main garden never loses progress.
-      trailPhase = 'preview'; previewLeft = trail.length * 1.25 + 1.1;
+      previewTrail(true);
       say('retry', 1.25); return;
     }
     trailStep++;
@@ -453,7 +515,7 @@
     trailPhase = 'solved';
     progress.secrets++; save(); showOrchid();
     particles(secretOrchid, 'bloom', 28);
-    chime('secret');
+    chime('secret'); guide.say(['secret']);
     say('secret', 5);
   }
 
@@ -467,6 +529,16 @@
     if (f.symbol && !p.markerVisited && p.wait > .38 && (!p.target || distance(p.target,f) < 40)) {
       p.markerVisited = true;
       visitMarker(p, i, f);
+    }
+    const wildIndex=wild.indexOf(f);
+    if(wildIndex>=0) {
+      if(controllers[i] && !progress.wild[wildIndex] && p.wait>.42) {
+        progress.wild[wildIndex]=true; f.glow=false; save(); particles(f,'bloom',25);chime('bloom');
+        const region=wildIndex<2?1:2;
+        const complete=progress.wild.slice((region-1)*2,region*2).every(Boolean);
+        if(complete){const cue=region===1?'groveNext':'done';say(cue,6);guide.say([cue]);}
+      }
+      return;
     }
     const budIndex = buds.indexOf(f);
     if (f.symbol || (budIndex >= 0 && progress.buds[budIndex])) {
@@ -484,6 +556,7 @@
       progress.buds[budIndex] = true; save();
       particles(f, 'bloom', 23);
       chime(countBlooms() === 3 ? 'giant' : 'bloom');
+      guide.say([countBlooms()===3?'giant':'bloom']);
       if (countBlooms() === 3) { say('giant', 5); particles({x:515, y:190}, 'bloom', 30); }
       else say('bloom', 2);
     }
@@ -509,11 +582,23 @@
     if (trailPhase === 'preview') {
       previewLeft -= dt;
       if (previewLeft <= 0) {
-        previewLeft = 0; trailPhase = 'seek'; announcementUntil = time;
+        previewLeft = 0; trailPhase = 'seek'; announcementUntil = time; guide.say(['follow']);
         // A child starting on a marked flower must leave and land deliberately.
       }
     }
     players.forEach((p,i) => updatePlayer(p,i,dt));
+    camera.update(players,controllers,dt);
+    players.forEach((p,i)=>{
+      if(!controllers[i])return;
+      const region=regionAt(p.x);
+      if(!reached.has(region)){
+        reached.add(region); lastRegion=region;
+        const cue=hint(i)[0];
+        if(!['preview','seek'].includes(trailPhase)){say(cue,5);guide.say([cue]);}
+      }
+    });
+    lastRegion=regionAt(players[controllers[preferred]?preferred:1-preferred].x);
+    wild.forEach((f,i)=>{if(progress.wild[i])f.open=Math.min(1,f.open+dt*1.3);});
     landOnGiant(dt);
     handoff();
     players.forEach((p,i) => { if (controllers[0] || controllers[1]) land(p,i,dt); });
@@ -558,11 +643,17 @@
     ctx.setTransform(scale,0,0,scale,marginX,marginY);
     ctx.save();
     ctx.beginPath(); ctx.rect(0,0,WIDTH,HEIGHT); ctx.clip();
-    window.FlowerArt?.draw(ctx, scene, artTime);
+    const views=camera.views();
+    for(const view of views) {
+      ctx.save();ctx.beginPath();ctx.rect(view.left,0,view.width,HEIGHT);ctx.clip();
+      ctx.translate(view.left-view.origin,0);window.FlowerArt.draw(ctx,scene,artTime,view);ctx.restore();
+    }
+    if(views.length===2){ctx.fillStyle='#ffedc7';ctx.fillRect(498,0,4,HEIGHT);}
     ctx.restore();
     domTimer -= dt;
     if (domTimer <= 0) {
       domTimer = .1;
+      canvas.dataset.views=JSON.stringify(views);
       canvas.dataset.players = JSON.stringify(players.map((p,i) => ({
         x: Math.round(p.x), y: Math.round(p.y), kind: p.kind, role: role(controllers[i]),
         pad: controllers[i]?.number || null, pollen: p.pollen

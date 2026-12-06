@@ -59,6 +59,18 @@ async function checkControllers(page) {
   await pressPad(page, 0, 0);
   await page.waitForFunction(() => JSON.parse(garden.dataset.players)[0].role === 'controller');
   assert.deepEqual((await readPlayers(page)).map(p => p.pad), [1, 2]);
+
+  await page.evaluate(()=>{testPads[2].axes[0]=1;});
+  await page.waitForFunction(()=>JSON.parse(garden.dataset.views).length===2,null,{timeout:15000});
+  await page.evaluate(()=>{testPads[2].axes[0]=0;});
+  const framed=await page.evaluate(()=>{
+    const views=JSON.parse(garden.dataset.views), players=JSON.parse(garden.dataset.players);
+    return views.every(v=>players[v.seat].x>=v.origin && players[v.seat].x<=v.origin+v.width);
+  });
+  assert.ok(framed,'each child stays visible while playing in different places');
+  await page.evaluate(()=>{testPads[2].axes[0]=-1;});
+  await page.waitForFunction(()=>JSON.parse(garden.dataset.views).length===1,null,{timeout:10000});
+  await page.evaluate(()=>{testPads[2].axes[0]=0;});
 }
 
 async function tapGarden(page, x, y) {
@@ -73,6 +85,8 @@ async function tapGarden(page, x, y) {
 async function checkFlowerGarden(browser, url) {
   const context = await browser.newContext({ locale: 'en-GB', hasTouch: true });
   await context.addInitScript(() => {
+    window.spoken=[];
+    window.addEventListener('garden:speaking',e=>window.spoken.push(e.detail));
     window.addEventListener('garden:hud', e => { window.gardenHud = e.detail; });
   });
   const errors = [];
@@ -86,6 +100,15 @@ async function checkFlowerGarden(browser, url) {
 
     const solo = await context.newPage();
     await solo.goto(url);
+    // Each language actually decodes and plays its embedded audio in a fresh browser.
+    for(const lang of ['en','pl','es','nl']) {
+      await solo.locator('#language').selectOption(lang);
+      await solo.locator('#listen').tap();
+      await solo.waitForFunction(lang=>spoken.some(e=>e.language===lang && e.key==='ready'),lang);
+    }
+    await solo.reload();
+    assert.equal(await solo.locator('html').getAttribute('lang'),'nl');
+    await solo.locator('#language').selectOption('en');
     await solo.locator('#start').tap();
     const buds = [[290, 335], [595, 320], [800, 395]];
     for (const [i, bud] of buds.entries()) {
@@ -101,6 +124,8 @@ async function checkFlowerGarden(browser, url) {
     const sequence = await solo.evaluate(() => [...gardenHud.trail]);
     assert.ok(sequence.length >= 3, 'trail has multiple steps');
     await solo.waitForFunction(() => gardenHud.phase === 'seek', null, { timeout: 15000 });
+    const heard=await solo.evaluate(()=>spoken.filter(s=>['circle','diamond','star'].includes(s.key)).map(s=>s.key));
+    assert.deepEqual(heard.slice(-sequence.length),sequence,'shape recordings play in the puzzle order');
     const stations = { circle: [250, 425], diamond: [505, 480], star: [680, 535] };
     const wrong = Object.keys(stations).find(shape => shape !== sequence[0]);
     await tapGarden(solo, ...stations[wrong]);
@@ -123,8 +148,37 @@ async function checkFlowerGarden(browser, url) {
       await solo.waitForFunction(initial => JSON.parse(garden.dataset.players).some((p, i) =>
         p.role === 'keyboard' && p.x < initial[i].x - 20), before);
     } finally { await solo.keyboard.up('ArrowLeft'); }
+    // Use the ordinary on-screen travel arrows and world-space landings.
+    for(const [x,y,index] of [[1270,385,0],[1585,454,1],[2180,360,2],[2490,425,3]]) {
+      let view=await solo.evaluate(()=>JSON.parse(garden.dataset.views)[0]);
+      if(index===0 || index===2) {
+        await tapGarden(solo,974,310);
+        await solo.waitForFunction(x=>Math.abs(JSON.parse(garden.dataset.players)[0].x-x)<4,x,{timeout:15000});
+      }
+      // World-space destinations are translated through the currently panned camera.
+      view=await solo.evaluate(()=>JSON.parse(garden.dataset.views)[0]);
+      if(x>view.origin+view.width-35) {
+        await solo.keyboard.down('ArrowRight');
+        await solo.waitForFunction(x=>JSON.parse(garden.dataset.players)[0].x>=x-80,x,{timeout:6000});
+        await solo.keyboard.up('ArrowRight');
+        view=await solo.evaluate(()=>JSON.parse(garden.dataset.views)[0]);
+      }
+      await tapGarden(solo,x-view.origin,y);
+      await solo.waitForFunction(i=>gardenHud.wild[i],index,{timeout:12000});
+      const colors=await solo.evaluate(()=>{
+        const sample=document.createElement('canvas'); sample.width=32;sample.height=16;
+        const ctx=sample.getContext('2d');
+        ctx.drawImage(garden,garden.width*.38,garden.height*.12,garden.width*.55,garden.height*.57,0,0,32,16);
+        const data=ctx.getImageData(0,0,32,16).data, palette=new Set();
+        for(let i=0;i<data.length;i+=4)palette.add((data[i]>>4)*256+(data[i+1]>>4)*16+(data[i+2]>>4));
+        return palette.size;
+      });
+      assert.ok(colors>40,'the painted landscape fills the newly visited area');
+    }
+    await solo.reload();
+    await solo.waitForFunction(()=>gardenHud?.wild.every(Boolean));
     assert.deepEqual(errors, []);
-    console.log('Flower Garden passed two independent Xbox inputs, rejoin, touch, keyboard, solo play, flower progression and the hidden orchid.');
+    console.log('Flower Garden passed two independent Xbox inputs, rejoin, touch, keyboard, solo play, flower progression and the hidden orchid, four recorded languages, split cameras and the two new gardens.');
   } finally { await context.close(); }
 }
 

@@ -52,6 +52,9 @@
     .little:hover{background:#2a5548}
     .pad-hint{margin:0;color:#d3e2cf;font-size:clamp(.76rem,.85vw,.9rem);line-height:1.4;display:flex;gap:.55em;align-items:flex-start}
     .pad-hint>.icon{color:var(--gold);width:1.4em;height:1.4em}
+    #language{max-width:122px;font:inherit;font-size:.82rem;min-height:40px;background:#193e35;color:var(--cream);border:1px solid var(--edge);border-radius:11px;padding:4px}
+    #listen{margin-top:8px;color:var(--ink);border-color:#72917f}
+    @media(max-width:500px){#language{width:53px;font-size:.75rem} .top-actions{flex-wrap:wrap;justify-content:flex-end}}
     .garden-tools{display:flex;gap:6px;flex-wrap:wrap}
     .secondary{color:#ffe8b5;padding:.62em .7em;border:1px solid var(--edge);background:#224a3c;font-size:.85rem}
     .secondary:hover{background:#325f49}
@@ -128,6 +131,7 @@
       </div>
       <nav class="top-actions" aria-label="Game">
         <button id="worlds" type="button" class="quiet" data-world-menu><svg class="icon" aria-hidden="true"><use href="#i-world"/></svg><span class="nav-text" data-t="worlds">Worlds</span></button>
+        <select id="language"><option value="en">English</option><option value="es">Español</option><option value="nl">Nederlands</option><option value="pl">Polski</option></select>
         <button id="sound" type="button" class="quiet" aria-pressed="true"><svg class="icon" aria-hidden="true"><use id="sound-icon" href="#i-sound"/></svg></button>
         <button id="pause" type="button" class="quiet" hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span class="nav-text" data-t="pause">Pause</span></button>
       </nav>
@@ -142,6 +146,7 @@
       </div></div>
       <aside class="side" aria-label="Garden controls">
         <section class="quest"><h2 id="quest-title"></h2><p id="status" role="status" aria-live="polite"></p>
+          <button id="listen" class="little" type="button"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg><span data-t="listen"></span></button>
           <div class="progress" id="progress" hidden></div>
           <div class="trail" id="trail-sequence" hidden></div>
           <button type="button" id="start" class="action"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-t="start">Fly into the garden</span></button>
@@ -174,17 +179,36 @@
       }
     };
     const locales = navigator.languages?.length ? navigator.languages : [navigator.language];
-    const lang = locales.map(value => String(value).toLowerCase().split('-')[0]).find(key => Object.hasOwn(copy,key)) || 'es';
-    document.documentElement.lang = lang;
-    const t = copy[lang];
+    const settings = {en:['Listen again','Language'], es:['Escuchar otra vez','Idioma'], nl:['Luister nog eens','Taal'], pl:['Posłuchaj jeszcze raz','Język']};
+    for(const [key,[listen,language]] of Object.entries(settings))Object.assign(copy[key],{listen,language});
+    const places={en:['Lily pond','Orchid grove'],es:['Estanque de nenúfares','Jardín de orquídeas'],nl:['Lelievijver','Orchideeëntuin'],pl:['Staw z liliami','Ogród storczyków']};
+    const automatic = locales.map(value => String(value).toLowerCase().split('-')[0]).find(key => Object.hasOwn(copy,key)) || 'es';
+    let lang=automatic;
+    try{const saved=localStorage.getItem('ciccio.flower.garden.v1.lang');if(copy[saved])lang=saved;}catch{}
+    let t, lastState;
+    function applyLanguage() {
+    document.documentElement.lang=lang;
+    t=copy[lang];
     document.querySelectorAll('[data-t]').forEach(node => { node.textContent = t[node.dataset.t]; });
-    const get = id => document.getElementById(id);
-    const setText = (node,value) => { if (node.textContent !== value) node.textContent = value; };
+
     get('garden').setAttribute('aria-label', t.canvas);
     get('worlds').setAttribute('aria-label', t.worlds);
     get('pause').setAttribute('aria-label', t.pause);
     get('replay').title=t.replayHelp;
     document.querySelector('.side').setAttribute('aria-label', t.team);
+    get('listen').title=t.listen+' · LB / H';
+    get('language').value=lang;get('language').setAttribute('aria-label',t.language);
+    }
+    const get = id => document.getElementById(id);
+    const setText = (node,value) => { if (node.textContent !== value) node.textContent = value; };
+    applyLanguage();
+    get('language').addEventListener('change',()=>{
+      lang=get('language').value;
+      try{localStorage.setItem('ciccio.flower.garden.v1.lang',lang);}catch{}
+      applyLanguage();previousTrail='';
+      window.dispatchEvent(new CustomEvent('garden:action',{detail:'language'}));
+      draw(lastState||initial);
+    });
     function icon(name){
       const ns = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(ns,'svg'), use = document.createElementNS(ns,'use');
@@ -213,20 +237,23 @@
     }
     const initial = {started:false,roles:['helper','helper'],message:'ready',bloomed:0};
     function draw(state){
+      lastState=state;
       const started=!!state.started, showChallenge=!!state.challenge;
       const title=!started?'welcome':showChallenge?'trailTitle':state.message==='secret'?'found':state.giant?'finished':'quest';
-      setText(get('quest-title'),t[title]);
-      setText(get('status'),t[state.message] || t[started?'flowers':'ready']);
+      setText(get('quest-title'),started && state.region && !showChallenge ? places[lang][state.region-1] : t[title]);
+      setText(get('status'),t[state.message] || window.GardenGuide?.text(state.message) || t[started?'flowers':'ready']);
       const soundLabel = state.muted ? t.unmute : t.mute;
       get('sound').setAttribute('aria-label',soundLabel);get('sound').setAttribute('title',soundLabel);get('sound').setAttribute('aria-pressed',String(!state.muted));
       get('sound-icon').setAttribute('href',state.muted?'#i-mute':'#i-sound');
+      get('listen').hidden=!!state.paused; get('listen').disabled=!!state.muted;
       get('start').hidden=started;get('pause').hidden=!started;get('overlay').hidden=!state.paused;
       get('tools').hidden=!started || !!state.paused;get('replay').hidden=!state.giant || showChallenge;
       setText(get('trail-label'),t[showChallenge?'peek':state.secret?'again':'trail']);
       progress.hidden=!started || showChallenge;
-      const count=Math.max(0,Math.min(3,Number(state.bloomed)||0));
-      progress.setAttribute('role','img');progress.setAttribute('aria-label',t.blooms+' '+count+'/3');
-      Array.from(progress.children).forEach((item,i)=>item.classList.toggle('done',i<count));
+      const total=state.region?2:3;
+      const count=state.region ? state.wild.slice((state.region-1)*2,state.region*2).filter(Boolean).length : state.bloomed||0;
+      progress.setAttribute('role','img');progress.setAttribute('aria-label',t.blooms+' '+count+'/'+total);
+      Array.from(progress.children).forEach((item,i)=>{item.hidden=i>=total;item.classList.toggle('done',i<count);});
       renderTrail(state);
       [0,1].forEach(i=>{
         const role=state.roles?.[i] || 'helper';
@@ -241,7 +268,7 @@
         get('overlay').dataset.active='';get('garden').focus({preventScroll:true});
       }
     }
-    ['start','swap','trail','pause','resume','sound','replay'].forEach(id=>get(id).addEventListener('click',()=>{
+    ['start','swap','trail','pause','resume','sound','replay','listen'].forEach(id=>get(id).addEventListener('click',()=>{
       window.dispatchEvent(new CustomEvent('garden:action',{detail:id}));
       if(id!=='pause')get('garden').focus({preventScroll:true});
     }));
@@ -249,6 +276,9 @@
     draw(initial);
   })();
   </script>
+  <script>/*__GUIDE_JS__*/</script>
+  <script>/*__CAMERA_JS__*/</script>
+  <script>/*__WATER_JS__*/</script>
   <script>/*__ART_JS__*/</script>
   <script>/*__GAME_JS__*/</script>
   <!-- WORLD_MENU -->

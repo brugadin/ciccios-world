@@ -344,9 +344,71 @@
     c.restore();
   }
 
-  function background(c,t) {
-    if(backdrop.complete && backdrop.naturalWidth)c.drawImage(backdrop,0,0,1000,620);
-    else { c.fillStyle=wash(c,0,0,0,620,'#c7e8ce','#7fc1a6','#469993'); c.fillRect(0,0,1000,620); }
+  const panels = ['{{POOL_FLOOR}}','{{POOL_BANK}}','{{POOL_FRAME}}','{{ORCHID_GROVE}}'].map(src=>{
+    const im=new Image(); im.src=src; return im;
+  });
+  let panorama=null;
+  function paintedLandscape(c,view) {
+    if(!panorama && [backdrop,...panels].every(im=>im.complete && im.naturalWidth)) {
+      panorama=document.createElement('canvas'); panorama.width=2800; panorama.height=620;
+      const paint=panorama.getContext('2d');
+      paint.drawImage(backdrop,0,0,1000,620);
+      const layer=document.createElement('canvas'); layer.width=1000; layer.height=620;
+      const tile=layer.getContext('2d');
+      function blendAt(x) {
+        const fade=tile.createLinearGradient(0,0,100,0);
+        fade.addColorStop(0,'transparent'); fade.addColorStop(1,'black');
+        tile.globalCompositeOperation='destination-in';tile.fillStyle=fade;tile.fillRect(0,0,1000,620);
+        tile.globalCompositeOperation='source-over';paint.drawImage(layer,x,0);
+        tile.clearRect(0,0,1000,620);
+      }
+      tile.drawImage(panels[0],0,0,1000,620);
+      tile.drawImage(panels[1],0,-10,1000,226);
+      tile.drawImage(panels[2],0,0,1000,620);
+      for(const [x,y,size] of [[225,286,.32],[270,277,.22],[748,248,.26],[785,242,.21],[846,478,.39],[895,474,.3]]) {
+        tile.drawImage(plantSprite('lotus',8),x-73*size,y-72*size,147*size,147*size);
+      }
+      blendAt(900);
+      tile.drawImage(panels[3],0,0,1000,620);
+      blendAt(1800);
+      // Smaller, open blossoms belong to the scenery. Playable buds glow in the clearing.
+      const plant=(kind,x,y,size)=>{
+        paint.drawImage(plantSprite(kind,8),x-73*size,y-72*size,147*size,147*size);
+      };
+      for(const [x,y,kind,size] of [
+        [1914,220,'plumeria',.52],[1937,226,'ginger',.45],[1980,209,'paradise',.55],
+        [2013,212,'orchid',.33],[2114,188,'hibiscus',.37],[2210,191,'plumeria',.36],
+        [2270,178,'orchid',.32],[2330,153,'plumeria',.28],[2498,172,'hidden',.38],
+        [2530,160,'orchid',.38],[2568,172,'plumeria',.35],[2688,186,'ginger',.53],
+        [2734,204,'paradise',.72],[2020,560,'ginger',.89],[2052,574,'hibiscus',.91],
+        [2078,582,'plumeria',.73],[2455,605,'ginger',.87],[2484,589,'paradise',1.12],
+        [2524,592,'orchid',.89],[2721,529,'hidden',1.13],[2751,550,'plumeria',.84]
+      ])plant(kind,x,y,size);
+      // A low border of leaves frames the far garden without hiding either landing.
+      for(let j=0;j<24;j++) {
+        const x=1840+j*42, y=620+7*Math.sin(j*1.6);
+        leaf(paint,x,y,-.92+.25*Math.sin(j),.65+(j%4)*.17,true);
+        leaf(paint,x+9,y,.78,.62+(j%3)*.17,false);
+      }
+    }
+    if(panorama)c.drawImage(panorama,view.origin,0,view.width,620,view.origin,0,view.width,620);
+    else if(backdrop.complete && backdrop.naturalWidth)c.drawImage(backdrop,0,0,1000,620);
+  }
+
+  function background(c,t,view) {
+    paintedLandscape(c,view);
+    const right=view.origin+view.width;
+    if(view.origin<1000)window.GardenWater(c,0,t,view.seat===null?2:0);
+    if(right>996 && view.origin<1850) {
+      c.save(); c.translate(900,0); c.beginPath(); c.rect(96,0,854,620); c.clip();
+      window.GardenWater(c,1,t+.61,view.seat===null?2:0);
+      for(let j=0;j<20;j++) {
+        const age=(t*(.53+(j%4)*.06)+j*.618)%1;
+        const x=607+(j%8-3.5)*5.6-age*14, y=12+age*164;
+        c.globalAlpha=.13*Math.sin(age*Math.PI);curve(c,[x,y,x-1,y+4,x-2,y+9,x-3,y+15],'#f4fff5',2);
+      }
+      c.restore();
+    }
     c.save();
     for(let i=0;i<14;i++) {
       const progress=(t*.46+i*.183)%1;
@@ -356,7 +418,7 @@
     }
     for(let i=0;i<19;i++) {
       const n=(t*.037+i*.113)%1;
-      const x=(i*261+Math.sin(n*5+i)*9)%940+27;
+      const x=(i*261+Math.sin(n*5+i)*9)%940+27+Math.floor(view.origin/900)*900;
       const y=610-((i*121+n*51)%580);
       const alpha=.13+.33*Math.max(0,Math.sin(t*.85+i));
       c.globalAlpha=alpha; ellipse(c,x,y,1.6,1.4,'#fff3aa');
@@ -364,12 +426,13 @@
     c.restore();
   }
 
-  function draw(c,state,t) {
-    background(c,t);
-    ledge(c);
+  function draw(c,state,t,view) {
+    background(c,t,view);
+    const visible=x=>x+80>=view.origin && x-80<=view.origin+view.width;
+    if(visible(515))ledge(c);
     const landing=Math.min(1,Math.max(0,state.giantPulse || 0));
     const bounce=landing*Math.sin((1-landing)*Math.PI*2)*4;
-    drawPlant(c,{x:515,y:190+bounce,kind:'giant',open:state.giant||0},t);
+    if(visible(515))drawPlant(c,{x:515,y:190+bounce,kind:'giant',open:state.giant||0},t);
     if(landing>0 || state.together) {
       c.save(); c.globalAlpha=state.together ? .63 : .9*landing;
       for(let i=0;i<8;i++) {
@@ -378,7 +441,7 @@
       }
       c.restore();
     }
-    for(const f of state.flowers || [])if(f && f.kind!=='giant' && f.visible!==false)drawPlant(c,f,t);
+    for(const f of state.flowers || [])if(f && visible(f.x) && f.kind!=='giant' && f.visible!==false)drawPlant(c,f,t);
     for(const p of state.particles || []) {
       if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;
       c.save();c.globalAlpha=Math.max(0,Math.min(1,p.life ?? 1));
@@ -386,7 +449,21 @@
       else gleam(c,p.x,p.y,p.type==='trail'?3:4,p.type==='trail'?'#d8fbf2':'#fff4bb');
       c.restore();
     }
-    (state.players||[]).forEach((p,i)=>drawPlayer(c,p,t,i));
+    (state.players||[]).forEach((p,i)=>{if(visible(p.x))drawPlayer(c,p,t,i);});
+    if(state.started) {
+      for(const dir of [-1,1]) {
+        if(dir<0 ? view.origin<12 : view.origin+view.width>2788)continue;
+        const x=view.origin+(dir<0 ? 27 : view.width-27);
+        c.save(); c.translate(x,310); c.scale(dir,1);
+        ellipse(c,0,0,19,21,'#17483be0');curve(c,[-4,-8,0,-5,4,-2,7,0],'#fff4c9',3);
+        curve(c,[7,0,4,3,0,6,-4,9],'#fff4c9',3);c.restore();
+      }
+    }
+    if(view.seat!==null) {
+      c.save();c.translate(view.origin+30,35);
+      ellipse(c,0,0,21,21,'#153f39e5');
+      c.scale(.72,.72); if(view.seat)butterfly(c,0,true);else bee(c,0,true);c.restore();
+    }
   }
 
   window.FlowerArt={draw};

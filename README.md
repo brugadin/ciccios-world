@@ -16,6 +16,10 @@ Pick a picture on the home screen. Tap or click, use the arrow keys and Enter, o
 
 In the garden, press **A** on each Xbox controller to join on one screen. Steer with the left stick and press **Y** to swap insects. A solo player can also use the arrow keys or tap the garden to fly. A helper takes the other insect. Wake three flowers around the waterfall and land together on the giant bloom. Press **X** to follow the optional shape trail and find the hidden orchid. Each discovery lengthens the next trail, up to five shapes.
 
+Fly right from the waterfall to wake two water lilies in the pond, then two orchids beneath the stone arch. On touchscreens, tap a side arrow to fly to the next place. The camera follows both children and splits into two views when they explore apart.
+
+The garden speaks English, Spanish, Dutch and Polish, including the shape sequences. It starts in a supported browser language and remembers changes made with the language menu. Tap the speaker beside the instructions, press **LB** on an Xbox controller or **H** on a keyboard to hear the current hint again. If a browser needs a tap to enable audio, tap that speaker once. The recordings work in the offline download.
+
 Choose **Worlds** to return home. Each game remembers progress in the browser profile where you played. Dino World and the lagoon support English, Spanish, Dutch and Polish.
 
 **Offline play.** Save the games you want in the same folder and keep their filenames. Open one in your browser and use **Worlds** to switch between the downloaded games. Offline progress is separate from progress on the website. [Download Dino World](https://ciccios-world.brugadin.com/Ciccios-Dino-World.html) · [Download Ciccio’s Crocodile](https://ciccios-world.brugadin.com/Ciccios-Crocodile.html) · [Download Flower Garden](https://ciccios-world.brugadin.com/Ciccio-and-Ada-Flower-Garden.html)
@@ -29,10 +33,10 @@ GitHub Pages serves four self-contained pages. The home screen loads three pictu
 | Inside the browser | Dino World | Ciccio’s Crocodile | Flower Garden |
 | --- | --- | --- | --- |
 | Input and rules | The active tool gives a tap its meaning. In Paint it colours a block. In the track editor it can place a flag. Build and Race read the same course, so moving a flag changes the next lap. | Steering feeds a simulation that advances 120 times per simulated second. The shoreline changes traction and blends swimming into walking. The same size rule controls the heavy branch and its on-screen sign. | Two independent insects share one garden. A helper flies alongside a solo player. |
-| Rendering | WebGL 2 draws nearby terrain in chunks and batches repeated shapes. The renderer can lower its resolution when frames take longer to draw. | WebGL 2 combines painted scenery, animated water and an articulated crocodile. A Canvas 2D renderer can draw the adventure if WebGL initialization fails. | Canvas 2D layers flowers, insects and their animation over the painted garden. |
+| Rendering | WebGL 2 draws nearby terrain in chunks and batches repeated shapes. The renderer can lower its resolution when frames take longer to draw. | WebGL 2 combines painted scenery, animated water and an articulated crocodile. A Canvas 2D renderer can draw the adventure if WebGL initialization fails. | Canvas 2D draws the visible part of a painted panorama for each camera. The waterfall and lily pond reuse the lagoon’s animated foam strokes, rings and spray. |
 | Storage | A versioned JSON save holds painted friends, buildings, courses and settings. | Separate JSON saves hold adventure progress and preferences, so adjusting the sound leaves discoveries intact. | The garden saves its discoveries under its own key. |
 
-The three games use `localStorage` under the same site address. Dino World owns `ciccio.dino.world.v1`. The lagoon owns `crocodile-world.adventure.v1` and `crocodile-world.options.v1`. The garden owns `ciccio.flower.garden.v1` and its separate mute preference. Reopening a world restores its own data. Clearing the site’s browser data removes those saves.
+The three games use `localStorage` under the same site address. Dino World owns `ciccio.dino.world.v1`. The lagoon owns `crocodile-world.adventure.v1` and `crocodile-world.options.v1`. The garden owns `ciccio.flower.garden.v1` and separate sound and language preferences. Reopening a world restores its own data. Clearing the site’s browser data removes those saves.
 
 ## Build and run locally
 
