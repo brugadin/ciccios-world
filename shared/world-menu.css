@@ -36,7 +36,8 @@
 .world-emblem { width: 65px; height: 65px; display: grid; place-items: center; border-radius: 13px; overflow: hidden; }
 .lagoon-emblem { background: #c3e4d3; } .dino-emblem { background: #ffe3a4; }
 .world-emblem img { width: 90%; height: 90%; object-fit: contain; }
-.dino-emblem svg { width: 86%; height: 86%; }
+.garden-emblem { background: #f9d6d5; }
+.dino-emblem svg, .garden-emblem svg { width: 86%; height: 86%; }
 .world-name { font-size: clamp(16px,3.8vw,21px); font-weight: 900; line-height: 1.08; letter-spacing: -.6px; }
 .world-state { display: inline-flex; align-items: center; gap: 4px; color: #496757; font-size: 12px; white-space: nowrap; }
 #world-menu :focus-visible, .world-trigger:focus-visible { outline: 3px solid #346e99; outline-offset: 2px; }

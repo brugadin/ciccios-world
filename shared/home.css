@@ -25,7 +25,7 @@ body {
 .wordmark b { display: block; margin: 4px 0 0 2px; color: #96552c; font: 900 10px/1 var(--world-ui); letter-spacing: .19em; text-transform: uppercase; }
 main { padding: clamp(30px, 8.6vh, 88px) 0 max(28px, env(safe-area-inset-bottom)); }
 h1 { margin: 0 0 clamp(20px, 3.8vh, 36px); font-size: clamp(34px, 5.1vw, 66px); line-height: 1.02; letter-spacing: -.055em; font-weight: 900; }
-.postcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(15px, 2.8vw, 30px); }
+.postcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
 .postcard {
   --accent: #ffda7b; --rim: #d2b764;
   display: block; min-width: 0; padding: 7px; border: 1.5px solid var(--world-edge); border-radius: 24px;
@@ -33,6 +33,7 @@ h1 { margin: 0 0 clamp(20px, 3.8vh, 36px); font-size: clamp(34px, 5.1vw, 66px); 
   box-shadow: 0 4px 0 #cdd2bd, 0 9px 22px #3b4c2d0c;
 }
 .postcard[data-destination="crocodile"] { --accent: #b7dfcd; --rim: #82b89d; }
+.postcard[data-destination="flowers"] { --accent: #f9c4ca; --rim: #d3929c; }
 .cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 17px; background: #c6e2ce; }
 .caption { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 12px 10px; }
 .caption h2 { margin: 0; font-size: clamp(21px, 2.2vw, 32px); font-weight: 900; line-height: 1.07; letter-spacing: -.045em; }
@@ -45,15 +46,17 @@ h1 { margin: 0 0 clamp(20px, 3.8vh, 36px); font-size: clamp(34px, 5.1vw, 66px); 
 .postcard:focus-visible, html[data-controller] .postcard:focus { outline: 4px solid #346e99; outline-offset: 4px; }
 @media (hover: hover) { .postcard:hover { border-color: var(--rim); box-shadow: 0 4px 0 var(--rim), 0 9px 22px #3b4c2d12; } }
 .postcard:active { transform: translateY(2px); }
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 760px) and (orientation: portrait) {
   .masthead { padding-bottom: 10px; } .map-stamp { width: 40px; height: 40px; } .map-stamp svg { width: 31px; height: 31px; }
   main { max-width: 420px; padding-top: clamp(18px, 3vh, 32px); }
   h1 { margin-bottom: 16px; }
   .postcards { grid-template-columns: 1fr; gap: 16px; }
-  .postcard { padding: 5px; border-radius: 19px; }
-  .cover { height: clamp(88px, 20svh, 180px); border-radius: 13px; }
-  .caption { min-height: 58px; padding: 8px 9px 5px; }
+  .postcard { display: grid; grid-template-columns: 39% 1fr; align-items: stretch; padding: 5px; border-radius: 19px; }
+  .cover { height: 100%; min-height: clamp(84px, 14svh, 126px); aspect-ratio: auto; border-radius: 13px; }
+  .caption { min-height: 58px; padding: 7px 8px 7px 12px; }
+  .caption h2 { font-size: clamp(19px, 4.7vw, 25px); }
   .caption p { margin-top: 3px; }
+  .caption .play { display: none; }
 }
 @media (max-height: 490px) and (orientation: landscape) {
   .masthead { padding-block: 6px; } .map-stamp { width: 32px; height: 32px; border-radius: 10px; } .map-stamp svg { width: 26px; height: 26px; }
@@ -61,5 +64,6 @@ h1 { margin: 0 0 clamp(20px, 3.8vh, 36px); font-size: clamp(34px, 5.1vw, 66px); 
   main { padding-block: 12px; } h1 { font-size: 30px; margin-bottom: 12px; }
   .cover { height: clamp(64px, 34svh, 163px); } .caption { min-height: 52px; padding: 7px; }
   .caption h2 { font-size: 19px; } .caption p { font-size: 12px; }
+  .caption .play { display: none; }
 }
 @media (forced-colors: active) { .play::before { border-left-color: LinkText; } }

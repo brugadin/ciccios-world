@@ -5,17 +5,23 @@ digraph Worlds {
   home [label="World chooser\n/", fillcolor="#FFE5A4"]
   dino [label="Dino World\n/dino/", fillcolor="#E8EDCA"]
   croc [label="Sunfall Lagoon\n/crocodile/", fillcolor="#CDEBDC"]
+  flowers [label="Flower Garden\n/flowers/", fillcolor="#F8D8D6"]
   edits [label="Paint, build, explore, race"]
   swim [label="Swim, catch prey, grow"]
+  fly [label="Gather pollen, wake flowers"]
   gpu [label="Voxel renderer\nWebGL 2"]
   lagoon [label="Lagoon renderer\nWebGL 2 or Canvas 2D"]
+  garden [label="Painted garden\nCanvas 2D"]
   saves [label="Browser storage\nSeparate saves per game", fillcolor="#DFEAF0"]
-  home -> {dino croc} [dir=both]
+  home -> {dino croc flowers} [dir=both]
   dino -> edits
   croc -> swim
+  flowers -> fly
   edits -> gpu
   edits -> saves [dir=both]
   swim -> saves [dir=both]
   swim -> lagoon
-  {rank=same; gpu; saves; lagoon}
+  fly -> saves [dir=both]
+  fly -> garden
+  {rank=same; gpu; saves; lagoon; garden}
 }

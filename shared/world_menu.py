@@ -1,4 +1,4 @@
-"""Build the world chooser and embed the shared menu in both games."""
+"""Build the world chooser and embed its navigation in each game."""
 import base64
 from pathlib import Path
 
@@ -15,9 +15,12 @@ def build_home():
         "{{SCRIPT}}": SHARED / "home.js",
     }.items():
         page = page.replace(marker, path.read_text(encoding="utf-8"))
-    for world in ("dino", "crocodile"):
-        cover = (SHARED / "covers" / (world + ".webp")).read_bytes()
-        page = page.replace("{{" + world + "}}", base64.b64encode(cover).decode("ascii"))
+    for world, path in {
+        "dino": SHARED / "covers/dino.webp",
+        "crocodile": SHARED / "covers/crocodile.webp",
+        "flowers": ROOT / "flowers/assets/garden-cover.webp",
+    }.items():
+        page = page.replace("{{" + world + "}}", base64.b64encode(path.read_bytes()).decode("ascii"))
     return page
 
 
