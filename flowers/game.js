@@ -115,13 +115,33 @@
   const role = binding => binding?.type || 'helper';
   const padKey = pad => pad.index + ':' + pad.id;
 
+  let level=1, meadowPlayers;
+  const care=window.Nursery;
+  function careCue(key,success){
+    say(key,4);guide.say([key]);if(success)chime(key==='bouquet'?'secret':'bloom');
+  }
+  function changeLevel(){
+    if(paused)return;
+    const entering=level===1;
+    level=entering?2:1;
+    if(entering){
+      meadowPlayers=players.map(p=>({...p}));
+      players.forEach((p,i)=>Object.assign(p,player(p.kind,310+i*74,i?-1:1),{pollen:false}));
+      if(!controllers.some(Boolean))controllers[preferred]={type:navigator.maxTouchPoints?'touch':'keyboard',provisional:true};
+      started=true;scene.started=true;
+    }else{
+      care.leave();players.forEach((p,i)=>Object.assign(p,meadowPlayers[i]));
+    }
+    keys.clear();announcementUntil=0;
+    guide.unlock();guide.say(entering?['nursery',...hint()]:hint());hud();
+  }
   function hud() {
     const bloomed = countBlooms();
     const phaseMessage = trailPhase === 'preview' ? 'remember' : trailPhase === 'seek' ? 'follow' : '';
     const message = !started ? 'ready' : paused ? 'paused' : time < announcementUntil
-      ? announcement : phaseMessage || hint()[0];
+      ? announcement : (level===1 && phaseMessage) || hint()[0];
     const detail = {
-      message, bloomed, giant: bloomed === 3, roles: controllers.map(role),
+      level, careCount:care.beds.filter(b=>b.stage===1).length, message, bloomed, giant: bloomed === 3, roles: controllers.map(role),
       padNumbers: controllers.map(b => b?.type === 'controller' ? b.number : null),
       joins: controllers.filter(b => b?.type === 'controller').length,
       trail: [...trail], trailStep, challenge: ['preview', 'seek'].includes(trailPhase),
@@ -132,13 +152,14 @@
     const signature = JSON.stringify(detail);
     if (signature !== lastHud) {
       lastHud = signature;
-      Object.assign(canvas.dataset, { started, paused, bloomed, phase: trailPhase, trailStep, secret: secretVisible, together: scene.together });
+      Object.assign(canvas.dataset, { level, started, paused, bloomed, phase: trailPhase, trailStep, secret: secretVisible, together: scene.together });
       channel('garden:hud', detail);
     }
   }
 
   function say(message, seconds = 2) { announcement = message; announcementUntil = time + seconds; }
   function hint(seat=preferred) {
+    if(level===2)return [care.hint(players[controllers[seat]?seat:1-seat])];
     if(!started)return ['ready'];
     if(trailPhase==='preview' || trailPhase==='seek')return ['remember',...trail,'follow'];
     const region=regionAt(players[controllers[seat]?seat:1-seat].x);
@@ -267,6 +288,7 @@
 
   window.addEventListener('garden:action', e => {
     switch (e.detail) {
+      case 'level': changeLevel(); break;
       case 'start':
         if (!controllers.some(Boolean)) controllers[preferred] = { type: navigator.maxTouchPoints ? 'touch' : 'keyboard', provisional: true };
         start(); break;
@@ -323,7 +345,7 @@
     const length = Math.hypot(dx, dy);
     if (!length) return;
     const stride = speed * dt / Math.max(1, length);
-    p.x = clamp(p.x + dx * stride, 42, camera.worldWidth-42);
+    p.x = clamp(p.x + dx * stride, 42, (level===2?WIDTH:camera.worldWidth)-42);
     p.y = clamp(p.y + dy * stride, 72, HEIGHT-38);
     if (Math.abs(dx) > .09) p.facing = dx > 0 ? 1 : -1;
   }
@@ -337,6 +359,7 @@
 
   function interact(i) {
     if (i < 0 || !started || paused) return;
+    if(level===2){care.use(players[i],i,careCue);return;}
     const p = players[i], f = nearest(p, scene.flowers);
     if (scene.giant > .3 && distance(p, giantFlower) < 91) { p.target = perch(i); return; }
     if (f && distance(p, f) < 70) { p.target = { x: f.x, y: f.y }; p.wait = Math.max(.32, p.wait); }
@@ -352,6 +375,7 @@
     if (i < 0) return;
     e.preventDefault();
     canvas.focus({ preventScroll: true });
+    if(level===2){care.tap(screenX,y,players[i],i);return;}
     const x=camera.at(screenX,i);
     if(x===null)return;
     const pane=camera.views().find(v=>v.seat===null || v.seat===i);
@@ -380,6 +404,7 @@
       e.preventDefault(); if (!e.repeat) setPause(!paused); return;
     }
     if (paused) return;
+    if(e.code==='Digit2' && !e.repeat){changeLevel();return;}
     if(e.code==='KeyH' && !e.repeat){speakHint();return;}
     if (moveKeys.has(e.code) || ['Space','Enter','KeyX','KeyY'].includes(e.code)) {
       e.preventDefault();
@@ -389,7 +414,7 @@
       } else if (!e.repeat) {
         if (e.code === 'KeyY') { swap(); return; }
         const i = bindLocal('keyboard');
-        if (e.code === 'KeyX') beginTrail(i);
+        if (e.code === 'KeyX') {if(level===2 && i>=0)care.cycle(i);else if(level===1)beginTrail(i);}
         else if (i >= 0) interact(i);
       }
     }
@@ -421,7 +446,7 @@
       const key = padKey(pad), prev = previousPads.get(key) || {};
       const dx = deadzone(pad.axes[0]) || Number(btn(pad,15))-Number(btn(pad,14));
       const dy = deadzone(pad.axes[1]) || Number(btn(pad,13))-Number(btn(pad,12));
-      const curr = { a: btn(pad,0), b: btn(pad,1), x: btn(pad,2), y: btn(pad,3), menu: btn(pad,9), listen:btn(pad,4),
+      const curr = { a: btn(pad,0), b: btn(pad,1), x: btn(pad,2), y: btn(pad,3), menu: btn(pad,9), listen:btn(pad,4),level:btn(pad,5),
         nav: Math.abs(dy) > .5 ? Math.sign(dy) : Math.abs(dx) > .5 ? Math.sign(dx) : 0 };
       previousPads.set(key, curr);
       if (curr.a && !prev.a) unlockAudio();
@@ -442,8 +467,9 @@
       binding.dx = dx; binding.dy = dy;
       if (dx || dy) players[i].target = null;
       if (curr.listen && !prev.listen)speakHint(i);
-      if (curr.x && !prev.x) beginTrail(i);
-      if (curr.b && !prev.b && countBlooms() === 3) restart();
+      if(curr.level && !prev.level)changeLevel();
+      if (curr.x && !prev.x){if(level===2)care.cycle(i);else beginTrail(i);}
+      if (level===1 && curr.b && !prev.b && countBlooms() === 3) restart();
       if (curr.a && !prev.a) interact(i);
     }
   }
@@ -461,6 +487,7 @@
       else if (p.target) flyTo(p, p.target, dt, SPEED+35);
     } else if (controllers[1-i]) {
       const friend = players[1-i];
+      if(level===2){flyTo(p,{x:friend.x-43,y:friend.y-24},dt,218);return;}
       // The helper fetches pollen while the child explores and brings it to their waiting flower.
       const source = nearest(p, stations);
       const waiting = buds.some((f, j) => !progress.buds[j] && distance(f, friend) < 48);
@@ -578,6 +605,7 @@
 
   function update(dt) {
     if (!started || paused || document.querySelector('#world-menu')?.open) return;
+    if(level===2){time+=dt;players.forEach((p,i)=>updatePlayer(p,i,dt));care.tick(dt,players,careCue);return;}
     time += dt;
     if (trailPhase === 'preview') {
       previewLeft -= dt;
@@ -643,10 +671,13 @@
     ctx.setTransform(scale,0,0,scale,marginX,marginY);
     ctx.save();
     ctx.beginPath(); ctx.rect(0,0,WIDTH,HEIGHT); ctx.clip();
-    const views=camera.views();
+    const views=level===2?[{origin:0,left:0,width:WIDTH,seat:null}]:camera.views();
     for(const view of views) {
       ctx.save();ctx.beginPath();ctx.rect(view.left,0,view.width,HEIGHT);ctx.clip();
-      ctx.translate(view.left-view.origin,0);window.FlowerArt.draw(ctx,scene,artTime,view);ctx.restore();
+      ctx.translate(view.left-view.origin,0);
+      if(level===2)window.FlowerArt.nursery(ctx,artTime,players,controllers);
+      else window.FlowerArt.draw(ctx,scene,artTime,view);
+      ctx.restore();
     }
     if(views.length===2){ctx.fillStyle='#ffedc7';ctx.fillRect(498,0,4,HEIGHT);}
     ctx.restore();

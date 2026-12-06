@@ -18,6 +18,10 @@ In the garden, press **A** on each Xbox controller to join on one screen. Steer 
 
 Fly right from the waterfall to wake two water lilies in the pond, then two orchids beneath the stone arch. On touchscreens, tap a side arrow to fly to the next place. The camera follows both children and splits into two views when they explore apart.
 
+**Level 1 · Waterfall** is the original flying adventure. Choose **Level 2 · Ada’s flower beds** for a garden-care challenge. Three beds grow hibiscus, orchid and bird of paradise. Clear the litter, plant a seed, water it and move the shading leaf. Watch each bed while tending the others. Two gusts during each plant’s growth bring litter back, and larger plants need fresh water or more light. Growth pauses until the bed is healthy. Each flower keeps the growth it has earned. Bring all three into bloom to reveal the celebration garden.
+
+Tap a tool and then a bed, or fly beside a bed and use **X** to choose a tool and **A** to apply it (**Space** on keyboard). Xbox players choose tools independently. **RB** or **2** switches levels. The nursery saves separately and waits while you are away.
+
 The garden speaks English, Spanish, Dutch and Polish, including the shape sequences. It starts in a supported browser language and remembers changes made with the language menu. Tap the speaker beside the instructions, press **LB** on an Xbox controller or **H** on a keyboard to hear the current hint again. If a browser needs a tap to enable audio, tap that speaker once. The recordings work in the offline download.
 
 Choose **Worlds** to return home. Each game remembers progress in the browser profile where you played. Dino World and the lagoon support English, Spanish, Dutch and Polish.

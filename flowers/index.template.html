@@ -149,6 +149,7 @@
           <button id="listen" class="little" type="button"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg><span data-t="listen"></span></button>
           <div class="progress" id="progress" hidden></div>
           <div class="trail" id="trail-sequence" hidden></div>
+          <button type="button" class="little" id="level" style="color:var(--ink);border-color:#79967a;margin:8px 0"><span aria-hidden="true">🌱</span><span id="level-label"></span></button>
           <button type="button" id="start" class="action"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-t="start">Fly into the garden</span></button>
         </section>
         <section class="team">
@@ -236,6 +237,12 @@
       trailSeq.setAttribute('aria-label',t.shape);
     }
     const initial = {started:false,roles:['helper','helper'],message:'ready',bloomed:0};
+    const levels={
+      en:['Level 1 · Waterfall','Level 2 · Ada’s flower beds','Flower beds','X selects a tool. A uses it. On a keyboard use X and Space. RB or 2 changes levels.'],
+      es:['Nivel 1 · Cascada','Nivel 2 · El jardín de Ada','El jardín de Ada','Elige con X y usa A. En el teclado usa X y espacio. Cambia de nivel con RB o 2.'],
+      nl:['Niveau 1 · Waterval','Niveau 2 · Ada’s bloembedden','Ada’s bloembedden','Kies met X en gebruik A. Op het toetsenbord gebruik je X en spatie. Wissel van niveau met RB of 2.'],
+      pl:['Poziom 1 · Wodospad','Poziom 2 · Grządki Ady','Grządki Ady','Wybierz narzędzie iksem i użyj go przyciskiem A. Na klawiaturze użyj X i spacji. RB lub 2 zmienia poziom.']
+    };
     function draw(state){
       lastState=state;
       const started=!!state.started, showChallenge=!!state.challenge;
@@ -254,21 +261,30 @@
       const count=state.region ? state.wild.slice((state.region-1)*2,state.region*2).filter(Boolean).length : state.bloomed||0;
       progress.setAttribute('role','img');progress.setAttribute('aria-label',t.blooms+' '+count+'/'+total);
       Array.from(progress.children).forEach((item,i)=>{item.hidden=i>=total;item.classList.toggle('done',i<count);});
-      renderTrail(state);
+      const tending=state.level===2;
+      get('level').hidden=!!state.paused;
+      setText(get('level-label'),levels[lang][tending?0:1]+' · RB');
+      if(tending){
+        setText(get('quest-title'),levels[lang][2]);
+        get('tools').hidden=true;progress.hidden=false;
+        progress.setAttribute('aria-label',t.blooms+' '+state.careCount+'/3');
+        Array.from(progress.children).forEach((el,i)=>{el.hidden=false;el.classList.toggle('done',i<state.careCount);});
+      }
+      renderTrail(tending?{challenge:false}:state);
       [0,1].forEach(i=>{
         const role=state.roles?.[i] || 'helper';
         const number=state.padNumbers?.[i];
         const label=!started && role==='helper' ? t[i===(state.firstSeat||0)?'p1':'p2'] : (t[role]||t.helper)+(role==='controller'&&number?' '+number:'');
         setText(get('role'+i),label);
       });
-      setText(get('hint-text'),t[state.joins>=2?'pads':started?'move':'join']);
+      setText(get('hint-text'),tending?levels[lang][3]:t[state.joins>=2?'pads':started?'move':'join']);
       if(!get('overlay').hidden && get('overlay').dataset.active!=='yes'){
         get('overlay').dataset.active='yes';get('resume').focus({preventScroll:true});
       } else if(get('overlay').hidden && get('overlay').dataset.active==='yes'){
         get('overlay').dataset.active='';get('garden').focus({preventScroll:true});
       }
     }
-    ['start','swap','trail','pause','resume','sound','replay','listen'].forEach(id=>get(id).addEventListener('click',()=>{
+    ['start','swap','trail','pause','resume','sound','replay','listen','level'].forEach(id=>get(id).addEventListener('click',()=>{
       window.dispatchEvent(new CustomEvent('garden:action',{detail:id}));
       if(id!=='pause')get('garden').focus({preventScroll:true});
     }));
@@ -280,6 +296,7 @@
   <script>/*__CAMERA_JS__*/</script>
   <script>/*__WATER_JS__*/</script>
   <script>/*__ART_JS__*/</script>
+  <script>/*__NURSERY_JS__*/</script>
   <script>/*__GAME_JS__*/</script>
   <!-- WORLD_MENU -->
 </body>

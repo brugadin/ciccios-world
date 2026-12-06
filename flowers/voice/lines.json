@@ -21,7 +21,15 @@
     "star": "Star.",
     "secret": "You found the secret orchid! Can you spot the ladybug?",
     "both": "You're both flying! Each of you can explore.",
-    "waterfall": "You're back at the waterfall."
+    "waterfall": "You're back at the waterfall.",
+    "nursery": "Match your tool to the picture above the soil. Tap the tool, then the bed. On a controller, choose with X and help with A.",
+    "litter": "Pick up the rubbish. Roots need clean soil.",
+    "seed": "Plant a seed in the clean soil.",
+    "water": "The soil is dry. Give the roots some water.",
+    "sun": "Move the big leaf aside so sunlight reaches the plant.",
+    "grow": "It's growing! Check the other beds while you wait.",
+    "gust": "Whoosh! The wind blew rubbish back. Clear it so the flower can grow again.",
+    "bouquet": "You grew a whole garden! Look at your hibiscus, orchid and bird of paradise!"
   },
   "es": {
     "ready": "¡Bienvenidos al jardín! Toca la flecha para jugar, o pulsa A en tu mando.",
@@ -45,7 +53,15 @@
     "star": "Estrella.",
     "secret": "¡Encontraste la orquídea secreta! ¿Ves la mariquita?",
     "both": "¡Los dos están volando! Cada uno puede explorar el jardín.",
-    "waterfall": "Ya estás de vuelta en la cascada."
+    "waterfall": "Ya estás de vuelta en la cascada.",
+    "nursery": "Elige la herramienta del dibujo. Toca la herramienta y luego la tierra. Con el mando, elige con equis y ayuda con A.",
+    "litter": "Recoge la basura. Las raíces necesitan tierra limpia.",
+    "seed": "Planta una semilla en la tierra limpia.",
+    "water": "La tierra está seca. Riega las raíces.",
+    "sun": "Aparta la hoja grande para que la planta reciba luz.",
+    "grow": "¡Está creciendo! Mira cómo van las otras plantas.",
+    "gust": "¡Qué viento! Volvió la basura. Recógela para que la flor siga creciendo.",
+    "bouquet": "¡Cultivaste un jardín entero! ¡Mira el hibisco, la orquídea y el ave del paraíso!"
   },
   "nl": {
     "ready": "Welkom in de bloementuin! Tik op de pijl, of druk op A op je controller.",
@@ -69,7 +85,15 @@
     "star": "Ster.",
     "secret": "Je hebt de geheime orchidee gevonden! Zie je het lieveheersbeestje?",
     "both": "Jullie vliegen allebei! Ieder mag zelf op ontdekking gaan.",
-    "waterfall": "Je bent terug bij de waterval."
+    "waterfall": "Je bent terug bij de waterval.",
+    "nursery": "Kies hetzelfde gereedschap als op het plaatje. Tik erop en dan op de aarde. Op je controller kies je met X en help je met A.",
+    "litter": "Ruim het afval op. Wortels hebben schone grond nodig.",
+    "seed": "Plant een zaadje in de schone aarde.",
+    "water": "De grond is droog. Geef de wortels water.",
+    "sun": "Schuif het grote blad opzij zodat de plant zonlicht krijgt.",
+    "grow": "Het groeit! Kijk intussen bij de andere bloembedden.",
+    "gust": "Woei! Er is afval teruggewaaid. Ruim het op, dan groeit de bloem verder.",
+    "bouquet": "Jullie tuin staat in bloei! Kijk naar de hibiscus, de orchidee en de paradijsvogelbloem!"
   },
   "pl": {
     "ready": "Witajcie w ogrodzie! Dotknij strzałki albo naciśnij A na padzie.",
@@ -93,6 +117,14 @@
     "star": "Gwiazda.",
     "secret": "Tajemniczy storczyk! Widzisz na nim biedronkę?",
     "both": "Już oboje latacie! Każde z was może zwiedzać ogród.",
-    "waterfall": "Znowu jesteś przy wodospadzie."
+    "waterfall": "Znowu jesteś przy wodospadzie.",
+    "nursery": "Wybierz narzędzie z obrazka. Dotknij narzędzia, a potem grządki. Na padzie wybierz narzędzie iksem i użyj go przyciskiem A.",
+    "litter": "Zbierz śmieci. Korzenie potrzebują czystej ziemi.",
+    "seed": "Posadź nasionko w czystej ziemi.",
+    "water": "Ziemia jest sucha. Podlej korzenie.",
+    "sun": "Odsuń wielki liść, żeby do roślinki dotarło słońce.",
+    "grow": "Rośnie! Zajrzyj teraz do innych grządek.",
+    "gust": "Ale wiatr! Znów przyniósł śmieci. Posprzątaj, żeby kwiat mógł dalej rosnąć.",
+    "bouquet": "Cały ogród rozkwitł! Spójrz na hibiskus, storczyk i strelicję!"
   }
 }

@@ -83,6 +83,7 @@ async function tapGarden(page, x, y) {
 }
 
 async function checkFlowerGarden(browser, url) {
+  require('./nursery.cjs').checkNursery();
   const context = await browser.newContext({ locale: 'en-GB', hasTouch: true });
   await context.addInitScript(() => {
     window.spoken=[];
@@ -96,6 +97,11 @@ async function checkFlowerGarden(browser, url) {
     await pads.addInitScript(installPads);
     await pads.goto(url);
     await checkControllers(pads);
+    await pressPad(pads,0,5);
+    await pads.waitForFunction(()=>garden.dataset.level==='2');
+    await pressPad(pads,2,2);
+    await pressPad(pads,0,5);
+    await pads.waitForFunction(()=>garden.dataset.level==='1');
     await pads.close();
 
     const solo = await context.newPage();

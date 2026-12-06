@@ -466,5 +466,9 @@
     }
   }
 
-  window.FlowerArt={draw};
+  function nursery(c,t,players,controllers) {
+    c.save();c.translate(-1800,0);background(c,t,{origin:1800,width:1000,seat:null});c.restore();
+    window.Nursery.draw(c,t,players,controllers,{plant:drawPlant,player:drawPlayer});
+  }
+  window.FlowerArt={draw,nursery};
 })();

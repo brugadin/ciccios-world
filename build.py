@@ -27,7 +27,7 @@ def build():
     copyfile(DIST / "crocodile/index.html", DIST / "Ciccios-Crocodile.html")
     garden = ROOT / "flowers"
     page = (garden / "index.template.html").read_text(encoding="utf-8")
-    for filename in ("guide", "camera", "water", "art", "game"):
+    for filename in ("guide", "camera", "water", "art", "nursery", "game"):
         marker = f"/*__{filename.upper()}_JS__*/"
         assert page.count(marker) == 1, f"Missing or repeated garden script marker {marker}"
         page = page.replace(marker, (garden / (filename + ".js")).read_text(encoding="utf-8"))
