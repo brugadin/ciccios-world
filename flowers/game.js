@@ -115,7 +115,9 @@
   const role = binding => binding?.type || 'helper';
   const padKey = pad => pad.index + ':' + pad.id;
 
-  let level=1, meadowPlayers;
+  const FLOWER_BEDS = 1;
+  const WATERFALL = 2;
+  let level, meadowPlayers;
   const care=window.Nursery;
   let nextCareSpeech=0, lastCareCue='';
   function careCue(key,success){
@@ -129,9 +131,11 @@
     if(success)chime(key==='bouquet'?'secret':'bloom');
   }
   function changeLevel(){
-    if(paused)return;
-    const entering=level===1;
-    level=entering?2:1;
+    if (!paused) openLevel(level === FLOWER_BEDS ? WATERFALL : FLOWER_BEDS);
+  }
+  function openLevel(destination){
+    level = destination;
+    const entering = level === FLOWER_BEDS;
     if(entering){
       meadowPlayers=players.map(p=>({...p}));
       players.forEach((p,i)=>Object.assign(p,player(p.kind,310+i*74,i?-1:1),{pollen:false}));
@@ -141,13 +145,13 @@
       care.leave();players.forEach((p,i)=>Object.assign(p,meadowPlayers[i]));
     }
     keys.clear();announcementUntil=0;lastCareCue='';
-    guide.unlock();guide.say(entering?['nursery',...hint()]:hint());hud();
+    guide.say(entering?['nursery',...hint()]:hint());hud();
   }
   function hud() {
     const bloomed = countBlooms();
     const phaseMessage = trailPhase === 'preview' ? 'remember' : trailPhase === 'seek' ? 'follow' : '';
     const message = !started ? 'ready' : paused ? 'paused' : time < announcementUntil
-      ? announcement : (level===1 && phaseMessage) || hint()[0];
+      ? announcement : (level===WATERFALL && phaseMessage) || hint()[0];
     const detail = {
       level, careCount:care.beds.filter(b=>b.stage===1 && !b.rubbish).length, message, bloomed, giant: bloomed === 3, roles: controllers.map(role),
       padNumbers: controllers.map(b => b?.type === 'controller' ? b.number : null),
@@ -167,7 +171,7 @@
 
   function say(message, seconds = 2) { announcement = message; announcementUntil = time + seconds; }
   function hint(seat=preferred) {
-    if(level===2)return [care.hint(players[controllers[seat]?seat:1-seat])];
+    if(level===FLOWER_BEDS)return [care.hint(players[controllers[seat]?seat:1-seat])];
     if(!started)return ['ready'];
     if(trailPhase==='preview' || trailPhase==='seek')return ['remember',...trail,'follow'];
     const region=regionAt(players[controllers[seat]?seat:1-seat].x);
@@ -353,7 +357,7 @@
     const length = Math.hypot(dx, dy);
     if (!length) return;
     const stride = speed * dt / Math.max(1, length);
-    p.x = clamp(p.x + dx * stride, 42, (level===2?WIDTH:camera.worldWidth)-42);
+    p.x = clamp(p.x + dx * stride, 42, (level===FLOWER_BEDS?WIDTH:camera.worldWidth)-42);
     p.y = clamp(p.y + dy * stride, 72, HEIGHT-38);
     if (Math.abs(dx) > .09) p.facing = dx > 0 ? 1 : -1;
   }
@@ -367,7 +371,7 @@
 
   function interact(i) {
     if (i < 0 || !started || paused) return;
-    if(level===2){care.use(players[i],i,careCue);return;}
+    if(level===FLOWER_BEDS){care.use(players[i],i,careCue);return;}
     const p = players[i], f = nearest(p, scene.flowers);
     if (scene.giant > .3 && distance(p, giantFlower) < 91) { p.target = perch(i); return; }
     if (f && distance(p, f) < 70) { p.target = { x: f.x, y: f.y }; p.wait = Math.max(.32, p.wait); }
@@ -383,7 +387,7 @@
     if (i < 0) return;
     e.preventDefault();
     canvas.focus({ preventScroll: true });
-    if(level===2){care.tap(screenX,y,players[i],i);return;}
+    if(level===FLOWER_BEDS){care.tap(screenX,y,players[i],i);return;}
     const x=camera.at(screenX,i);
     if(x===null)return;
     const pane=camera.views().find(v=>v.seat===null || v.seat===i);
@@ -422,7 +426,7 @@
       } else if (!e.repeat) {
         if (e.code === 'KeyY') { swap(); return; }
         const i = bindLocal('keyboard');
-        if (e.code === 'KeyX') {if(level===2 && i>=0)care.cycle(i);else if(level===1)beginTrail(i);}
+        if (e.code === 'KeyX') {if(level===FLOWER_BEDS && i>=0)care.cycle(i);else if(level===WATERFALL)beginTrail(i);}
         else if (i >= 0) interact(i);
       }
     }
@@ -476,8 +480,8 @@
       if (dx || dy) players[i].target = null;
       if (curr.listen && !prev.listen)speakHint(i);
       if(curr.level && !prev.level)changeLevel();
-      if (curr.x && !prev.x){if(level===2)care.cycle(i);else beginTrail(i);}
-      if (level===1 && curr.b && !prev.b && countBlooms() === 3) restart();
+      if (curr.x && !prev.x){if(level===FLOWER_BEDS)care.cycle(i);else beginTrail(i);}
+      if (level===WATERFALL && curr.b && !prev.b && countBlooms() === 3) restart();
       if (curr.a && !prev.a) interact(i);
     }
   }
@@ -495,7 +499,7 @@
       else if (p.target) flyTo(p, p.target, dt, SPEED+35);
     } else if (controllers[1-i]) {
       const friend = players[1-i];
-      if(level===2){flyTo(p,{x:friend.x-43,y:friend.y-24},dt,218);return;}
+      if(level===FLOWER_BEDS){flyTo(p,{x:friend.x-43,y:friend.y-24},dt,218);return;}
       // The helper fetches pollen while the child explores and brings it to their waiting flower.
       const source = nearest(p, stations);
       const waiting = buds.some((f, j) => !progress.buds[j] && distance(f, friend) < 48);
@@ -613,7 +617,7 @@
 
   function update(dt) {
     if (!started || paused || document.querySelector('#world-menu')?.open) return;
-    if(level===2){time+=dt;players.forEach((p,i)=>updatePlayer(p,i,dt));care.tick(dt,players,careCue);return;}
+    if(level===FLOWER_BEDS){time+=dt;players.forEach((p,i)=>updatePlayer(p,i,dt));care.tick(dt,players,careCue);return;}
     time += dt;
     if (trailPhase === 'preview') {
       previewLeft -= dt;
@@ -679,11 +683,11 @@
     ctx.setTransform(scale,0,0,scale,marginX,marginY);
     ctx.save();
     ctx.beginPath(); ctx.rect(0,0,WIDTH,HEIGHT); ctx.clip();
-    const views=level===2?[{origin:0,left:0,width:WIDTH,seat:null}]:camera.views();
+    const views=level===FLOWER_BEDS?[{origin:0,left:0,width:WIDTH,seat:null}]:camera.views();
     for(const view of views) {
       ctx.save();ctx.beginPath();ctx.rect(view.left,0,view.width,HEIGHT);ctx.clip();
       ctx.translate(view.left-view.origin,0);
-      if(level===2)window.FlowerArt.nursery(ctx,artTime,players,controllers);
+      if(level===FLOWER_BEDS)window.FlowerArt.nursery(ctx,artTime,players,controllers);
       else window.FlowerArt.draw(ctx,scene,artTime,view);
       ctx.restore();
     }
@@ -701,6 +705,6 @@
     }
     requestAnimationFrame(frame);
   }
-  hud();
+  openLevel(FLOWER_BEDS);
   requestAnimationFrame(frame);
 })();

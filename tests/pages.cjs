@@ -142,8 +142,14 @@ async function main() {
     }
     await choice('flowers').tap();
     await page.waitForURL(hub + 'flowers/');
+    await page.waitForSelector('#garden[data-level="1"][data-started="true"]');
+    assert.match(await page.locator('#quest-title').textContent(), /Niveau 1 · Ada’s bloembedden/);
+    assert.match(await page.locator('#level').textContent(), /Niveau 2 · Waterval/);
     await page.locator('#level').tap();
     await page.waitForSelector('#garden[data-level="2"]');
+    assert.match(await page.locator('#level').textContent(), /Niveau 1 · Ada’s bloembedden/);
+    await page.keyboard.press('2');
+    await page.waitForSelector('#garden[data-level="1"]');
     const debris = await page.evaluate(() => {
       // One growing plant drives the gust. Two untouched beds already have litter.
       Object.assign(Nursery.beds[0], {stage: .4799, planted: true, wet: true, light: true, rubbish: 0});
@@ -151,7 +157,10 @@ async function main() {
       return Nursery.beds.map(bed => bed.rubbish);
     });
     assert.deepEqual(debris, [1, 2, 3]);
+    await page.locator('#level').tap();
+    await page.waitForSelector('#garden[data-level="2"]');
     await page.reload();
+    await page.waitForSelector('#garden[data-level="1"][data-started="true"]');
     assert.deepEqual(await page.evaluate(() => Nursery.beds.map(bed => bed.rubbish)), debris);
     const secondGust = await page.evaluate(() => {
       Object.assign(Nursery.beds[0], {stage: 1});
@@ -218,6 +227,7 @@ async function main() {
     await offline.keyboard.press('ArrowDown');
     await offline.keyboard.press('Enter');
     await offline.waitForURL(/Ciccio-and-Ada-Flower-Garden\.html$/);
+    await offline.waitForSelector('#garden[data-level="1"][data-started="true"]');
     await offline.locator('[data-world-menu]').click();
     await offline.locator('a[data-destination=crocodile]').click();
     await offline.waitForFunction(() => window.livingCanvas?.ready());

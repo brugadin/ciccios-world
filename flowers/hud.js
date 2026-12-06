@@ -73,10 +73,10 @@
     }
     const initial = {started:false,roles:['helper','helper'],message:'ready',bloomed:0};
     const levels={
-      en:['Level 1 · Waterfall','Level 2 · Ada’s flower beds','Flower beds','X selects a tool. A uses it. On a keyboard use X and Space. RB or 2 changes levels.'],
-      es:['Nivel 1 · Cascada','Nivel 2 · El jardín de Ada','El jardín de Ada','Elige con X y usa A. En el teclado usa X y espacio. Cambia de nivel con RB o 2.'],
-      nl:['Niveau 1 · Waterval','Niveau 2 · Ada’s bloembedden','Ada’s bloembedden','Kies met X en gebruik A. Op het toetsenbord gebruik je X en spatie. Wissel van niveau met RB of 2.'],
-      pl:['Poziom 1 · Wodospad','Poziom 2 · Grządki Ady','Grządki Ady','Wybierz narzędzie iksem i użyj go przyciskiem A. Na klawiaturze użyj X i spacji. RB lub 2 zmienia poziom.']
+      en:['Level 1 · Ada’s flower beds','Level 2 · Waterfall','X selects a tool. A uses it. On a keyboard use X and Space. RB or 2 changes levels.'],
+      es:['Nivel 1 · El jardín de Ada','Nivel 2 · Cascada','Elige con X y usa A. En el teclado usa X y espacio. Cambia de nivel con RB o 2.'],
+      nl:['Niveau 1 · Ada’s bloembedden','Niveau 2 · Waterval','Kies met X en gebruik A. Op het toetsenbord gebruik je X en spatie. Wissel van niveau met RB of 2.'],
+      pl:['Poziom 1 · Grządki Ady','Poziom 2 · Wodospad','Wybierz narzędzie iksem i użyj go przyciskiem A. Na klawiaturze użyj X i spacji. RB lub 2 zmienia poziom.']
     };
     function draw(state){
       lastState=state;
@@ -96,11 +96,11 @@
       const count=state.region ? state.wild.slice((state.region-1)*2,state.region*2).filter(Boolean).length : state.bloomed||0;
       progress.setAttribute('role','img');progress.setAttribute('aria-label',t.blooms+' '+count+'/'+total);
       Array.from(progress.children).forEach((item,i)=>{item.hidden=i>=total;item.classList.toggle('done',i<count);});
-      const tending=state.level===2;
+      const tending=state.level===1;
       get('level').hidden=!!state.paused;
-      setText(get('level-label'),levels[lang][tending?0:1]+' · RB');
+      setText(get('level-label'),levels[lang][tending?1:0]+' · RB');
       if(tending){
-        setText(get('quest-title'),levels[lang][2]);
+        setText(get('quest-title'),levels[lang][0]);
         get('tools').hidden=true;progress.hidden=false;
         progress.setAttribute('aria-label',t.blooms+' '+state.careCount+'/3');
         Array.from(progress.children).forEach((el,i)=>{el.hidden=false;el.classList.toggle('done',i<state.careCount);});
@@ -112,7 +112,7 @@
         const label=!started && role==='helper' ? t[i===(state.firstSeat||0)?'p1':'p2'] : (t[role]||t.helper)+(role==='controller'&&number?' '+number:'');
         setText(get('role'+i),label);
       });
-      setText(get('hint-text'),tending?levels[lang][3]:t[state.joins>=2?'pads':started?'move':'join']);
+      setText(get('hint-text'),tending?levels[lang][2]:t[state.joins>=2?'pads':started?'move':'join']);
       if(!get('overlay').hidden && get('overlay').dataset.active!=='yes'){
         get('overlay').dataset.active='yes';get('resume').focus({preventScroll:true});
       } else if(get('overlay').hidden && get('overlay').dataset.active==='yes'){

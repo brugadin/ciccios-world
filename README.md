@@ -12,7 +12,7 @@ Paint a T-rex and take it racing. Or slip into Sunfall Lagoon as a baby crocodil
 
 ## Ciccio & Ada’s Flower Garden
 
-Play as the bee or butterfly. In Level 1, wake sleepy flowers and follow the petal trail to a hidden orchid. Choose Level 2 to tend three beds on the terrace. Clear litter, plant a seed, water it and give it sunlight. Every gust drops one more piece of litter on **each** bed, even if it is already dirty or in bloom. Each cleanup removes one piece. Finish with three flowering, tidy beds.
+Play as the bee or butterfly. The garden opens directly in Level 1, Ada’s flower beds. Tend three beds on the terrace. Clear litter, plant a seed, water it and give it sunlight. Every gust drops one more piece of litter on **each** bed, even if it is already dirty or in bloom. Each cleanup removes one piece. Finish with three flowering, tidy beds. Switch to Level 2, Waterfall, to wake sleepy flowers and follow the petal trail to a hidden orchid.
 
 Tap a tool and a bed to tend it, or use the keyboard or a controller. A second controller lets a friend join. [Play Flower Garden](https://ciccios-world.brugadin.com/flowers/)
 

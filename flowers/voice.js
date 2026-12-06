@@ -47,7 +47,10 @@
     const Audio=window.AudioContext||window.webkitAudioContext;
     if(!Audio)return;
     try {
-      if(!ctx)ctx=new Audio();
+      if(!ctx){
+        ctx=new Audio();
+        if(ctx.state==='running' && latest.length)play();
+      }
       if(ctx.state!=='running')ctx.resume().then(()=>{if(!active && latest.length)play();}).catch(()=>{});
     } catch {}
   }
